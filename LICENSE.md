@@ -25,7 +25,9 @@ Copyright (c) 2026 頻子 (Subara3) https://subara3.com
 
 ### 遊んでくださるみなさまへ
 
-ツールで作った画像は、SNSへの投稿や配信などにご自由にお使いください。ツールの紹介やリンクも歓迎です。
+ツールで作った画像は、SNSへの投稿や配信などにご自由にお使いください。ただし、画像に入っているキャラクターのアイコンには、公式の素材を使用しています（下の「お借りしているもの」をご覧ください）。
+
+ツールの紹介やリンクも歓迎です。
 
 ### お借りしているもの
 
@@ -57,7 +59,9 @@ Copyright (c) 2026 頻子 (Subara3) https://subara3.com
 
 ### 致遊玩的各位
 
-用這個工具做出的圖片，歡迎自由用於社群貼文、直播等。也歡迎介紹或連結這個工具。
+用這個工具做出的圖片，歡迎自由用於社群貼文、直播等。不過，圖片裡的角色頭像使用的是官方素材（請參考下面的「借用的素材」）。
+
+也歡迎介紹或連結這個工具。
 
 ### 借用的素材
 
@@ -89,7 +93,9 @@ Conversely, if anything about this tool is a problem, I will fix it or take it d
 
 ### To players
 
-Please feel free to post the images you make with this tool on social media, use them in streams, and so on. Introducing or linking to the tool is welcome too.
+Please feel free to post the images you make with this tool on social media, use them in streams, and so on. Please note, however, that the character icons in those images are official material (see "Borrowed material" below).
+
+Introducing or linking to the tool is welcome too.
 
 ### Borrowed material
 
