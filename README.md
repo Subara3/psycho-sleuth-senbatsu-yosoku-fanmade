@@ -2,7 +2,7 @@
 
 **※このツールはファンメイドです。公式のツールではありません。**
 
-『病能探偵』（Psycho-Sleuth／開発：PHOSEPO INC.）の12人の病能者を「生き残る」「脱落する」「狼」に振り分けて、予測を1枚の画像にするツールです。
+『病能探偵』（Psycho-Sleuth／開発：PHOSEPO INC.）の12人の病能者を「生き残る」「脱落する」「人狼」に振り分けて、予測を1枚の画像にするツールです。
 
 - 遊ぶ：https://subara3.github.io/psycho-sleuth-senbatsu-yosoku-fanmade/
 - 対応言語：日本語／简体中文／繁體中文／English／한국어（ブラウザの言語設定から自動で選びます）
