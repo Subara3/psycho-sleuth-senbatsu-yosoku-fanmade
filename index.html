@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+SC:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+SC:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&family=Noto+Sans+KR:wght@500;700;900&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0a0d13; --panel:#11151d; --panel2:#171c26; --line:#e9eef2; --soft:rgba(233,238,242,.28);
@@ -25,6 +25,7 @@
 }
 html[lang=zh-Hans]{--jp:"Noto Sans SC","Noto Sans JP",sans-serif}
 html[lang=zh-Hant]{--jp:"Noto Sans TC","Noto Sans JP",sans-serif}
+html[lang=ko]{--jp:"Noto Sans KR","Noto Sans JP",sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{
@@ -144,7 +145,7 @@ h2.sec .en{font-family:var(--tech);color:var(--dim);font-size:11px;letter-spacin
 .finish{display:grid;grid-template-columns:7fr 5fr;gap:30px;margin-top:56px;align-items:start}
 @media (max-width:900px){.finish{grid-template-columns:1fr}}
 .cardbox{padding:8px}
-.cardbox canvas{display:block;width:100%;height:auto}
+.cardbox canvas{display:block;height:auto}
 .form{display:grid;gap:12px}
 .form label{font-size:12px;color:var(--dim);letter-spacing:.06em;display:grid;gap:5px}
 input[type=text]{background:rgba(10,13,19,.9);border:1px solid var(--soft);padding:9px 11px;width:100%;transition:border-color .25s ease-out;font-weight:700}
@@ -165,6 +166,38 @@ input:focus{outline:none;border-color:var(--mint)}
 .share{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .share .wide{grid-column:1/-1}
 @media (pointer:coarse){ .share #shNative{order:-1;background:var(--mint);color:#04140f;border-color:var(--mint)} .share #shX{background:rgba(10,13,19,.9);color:var(--text);border-color:rgba(233,238,242,.72)} }
+
+/* カードの形・大きく表示 */
+.cardbox canvas{width:auto!important;max-width:100%;max-height:84vh;margin:0 auto}
+.cardtools{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:10px;flex-wrap:wrap}
+.seg.seg2{display:inline-grid;grid-template-columns:repeat(2,auto)}
+.seg.seg2 button{padding:5px 16px}
+.bigview{position:fixed;inset:0;z-index:45;background:#05070b;display:grid;place-items:center;cursor:zoom-out}
+.bigview img{max-width:100vw;max-height:100vh;object-fit:contain;display:block}
+.bigview span{position:absolute;right:14px;bottom:10px;color:var(--dim);font-size:12px}
+/* 比べる */
+.cmpbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--mint);background:rgba(59,232,196,.08);padding:8px 12px;margin:0 0 26px;font-weight:700;font-size:13.5px}
+.cmpbox{padding:30px 14px 18px;margin:28px 0 26px}
+.cmpbox>.plate{position:absolute;left:14px;top:-14px;font-size:13.5px}
+.cmpbox .rate{display:flex;align-items:baseline;gap:14px;margin:4px 0 14px}
+.cmpbox .rate b{font-family:var(--tech);font-size:54px;line-height:1;color:var(--mint);text-shadow:-3px 0 var(--pink)}
+.cmpbox .rate b i{font-style:normal;font-size:22px;margin-left:2px}
+.cmpbox .rate small{color:var(--dim);font-size:12.5px}
+.cmpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}
+.cm{display:grid;grid-template-columns:44px 1fr;column-gap:8px;align-items:center;padding:6px 8px;background:#141922;border:1px solid transparent;opacity:.6}
+.cm.ok{opacity:1;border-color:var(--mint)}
+.cm img{width:44px;height:44px;grid-row:1/4}
+.cm b{font-size:13.5px}
+.chip{font-size:11px;color:var(--dim);display:flex;gap:6px}
+.chip em{font-style:normal;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:4.6em;flex:none}
+.chip.g-l{color:var(--mint)} .chip.g-w{color:var(--pink)} .chip.g-d{color:var(--text)}
+/* 作品情報の下の小さな欄 */
+.sub2{margin-top:18px;padding-top:14px;border-top:1px solid rgba(233,238,242,.14)}
+.sub2 h3,.sub2 summary{font-size:14px;font-weight:900;margin:0 0 6px}
+details.sub2 summary{cursor:pointer;color:var(--mint)}
+.sub2 p{margin:0 0 10px;color:var(--dim);font-size:13px}
+.sub2 ol{margin:8px 0 12px;padding-left:1.5em;font-size:13px}
+.sub2 li{margin:5px 0}
 
 /* 封印の演出 */
 .rite{position:fixed;inset:0;z-index:40;background:#05070b;display:grid;place-items:center;overflow:hidden;cursor:pointer;
@@ -253,7 +286,7 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
 <div class="top">
   <span><span class="tag" data-t="tag"></span><span class="note" data-t="ribbon"></span></span>
   <span class="langs" id="langs">
-    <button data-l="ja">日本語</button><button data-l="zhs">简体中文</button><button data-l="zht">繁體中文</button><button data-l="en">English</button>
+    <button data-l="ja">日本語</button><button data-l="zhs">简体中文</button><button data-l="zht">繁體中文</button><button data-l="en">English</button><button data-l="ko">한국어</button>
   </span>
 </div>
 
@@ -269,6 +302,8 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
   </header>
 
   <div class="warnbar"><div class="k">FAN MADE</div><div class="b"><strong data-t="warn"></strong><span data-t="warn_sub"></span></div></div>
+
+  <div class="cmpbar" id="cmpBar" hidden><span id="cmpBarText"></span><button class="btn small ghost" id="cmpCancel" data-t="cmp_cancel"></button></div>
 
   <section id="bench">
     <h2 class="sec"><span class="no">01</span><span data-t="sec1"></span><span class="en">SORT THE TWELVE</span></h2>
@@ -288,6 +323,7 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
     <div>
       <h2 class="sec"><span class="no">02</span><span data-t="sec2"></span><span class="en">MAKE &amp; SHARE</span></h2>
       <div class="hud cardbox"><canvas id="card" width="1600" height="900"></canvas><i class="notch"></i></div>
+      <div class="cardtools"><div class="seg seg2" id="segShape"></div><button class="btn small" id="btnBig" data-t="big"></button></div>
     </div>
     <aside class="sidecol">
       <div class="form" id="form">
@@ -311,6 +347,7 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
           <button class="btn" id="shLink" data-t="sh_link"></button>
           <button class="btn wide" id="shNative" data-t="sh_native"></button>
         </div>
+        <button class="btn" id="btnCmpGo" hidden style="width:100%;margin-top:8px;border-color:var(--mint);color:var(--mint)"></button>
         <div class="tools">
           <button class="btn small ghost" id="btnAgain" data-t="again"></button>
           <button class="btn small ghost" id="btnReplay" data-t="replay"></button>
@@ -331,6 +368,8 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
         <a class="btn" target="_blank" rel="noopener" href="https://x.com/PHOSEPO_INC" data-t="l_x"></a>
       </div>
       <p class="note" data-t="i_note"></p>
+      <div class="sub2"><h3 data-t="rev_title"></h3><p data-t="rev_text"></p><a class="btn" target="_blank" rel="noopener" href="https://store.steampowered.com/app/3432860/#app_reviews_hash" data-t="rev_btn"></a></div>
+      <details class="sub2"><summary data-t="st_title"></summary><ol id="stList"></ol><a class="btn small" target="_blank" rel="noopener" href="https://store.steampowered.com/news/app/3432860/view/684144008188919976" data-t="st_link"></a></details>
       <i class="notch"></i>
     </div>
   </section>
@@ -342,8 +381,10 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
   <p class="hint" id="vSub"></p>
   <div class="hud cardbox"><canvas id="vcard" width="1600" height="900"></canvas><i class="notch"></i></div>
   <p class="ok" id="vOk"></p>
+  <div class="hud cmpbox" id="cmpBox" hidden></div>
   <div class="cta">
-    <a class="btn primary" style="width:auto" href="./" data-t="v_make"></a>
+    <button class="btn primary" style="width:auto" id="vCmp" data-t="cmp_make"></button>
+    <a class="btn" href="./" data-t="v_make"></a>
     <a class="btn" target="_blank" rel="noopener" href="https://store.steampowered.com/app/3432860/" data-t="v_steam"></a>
   </div>
 </main>
@@ -548,11 +589,104 @@ const TAG = {
   tool:{ja:'#病能探偵選抜予測', zhs:'#异病侦探选拔预测', zht:'#異病偵探選拔預測', en:'#PsychoSleuthForecast'},
   fan:{ja:'#異病偵探同人', zhs:'#异病侦探同人', zht:'#異病偵探同人', en:'#PsychoSleuthFanWorks'},
 };
-const HTMLLANG = {ja:'ja', zhs:'zh-Hans', zht:'zh-Hant', en:'en'};
+/* ================= 韓国語 ================= */
+T.ko = {
+  tag:'비공식', ribbon:'《사이코 슬루스》 팬이 만든 예측 도구입니다.',
+  title:'선발 예측 메이커', title_sub:'사이코 슬루스 팬메이드', game:'사이코 슬루스',
+  warn:'※이 도구는 팬메이드입니다!　공식 도구가 아닙니다!',
+  warn_sub:'《사이코 슬루스》를 좋아하는 개인이 만들었습니다. 이 도구에 대해 개발팀이나 퍼블리셔에 문의하지 말아 주세요.',
+  catch:'누가 선발에서 살아남고, 누가 탈락할까.<br><em>예측할 수 있는 건 사이코 슬루스를 플레이하기 전뿐!</em>',
+  lead1:'《사이코 슬루스》의 병능자 12명을 「생존」「탈락」「늑대」로 예측해 보세요.',
+  lead2:'상상을 뛰어넘는 눈부신 결말을 꼭 본편에서 확인해 보세요! (Steam 판매 중)',
+  sec1:'12명을 예측하기', sec2:'이미지로 만들어 공유', sec3:'《사이코 슬루스》에 대하여',
+  g:{l:'생존', d:'탈락', w:'늑대', o:'신경 쓰임'},
+  say:{l:'<b>생존</b>할 것 같은 캐릭터를 탭하세요.', d:'<b>탈락</b>할 것 같은 캐릭터를 탭하세요.', w:'<b>늑대</b>일 것 같은 캐릭터를 탭하세요.', o:'<b>신경 쓰이는</b> 캐릭터를 탭하세요. 어느 칸에 있어도 고를 수 있습니다.'},
+  say_tip:'다시 탭하면 취소됩니다. 드래그로도 옮길 수 있습니다.',
+  pool:'미정', empty:'아직 아무도 없습니다', left:n=>`${n}명 남음`,
+  f_name:'이름', f_name_ph:'카드에 표시됩니다', f_note:'한마디 (선택)', f_note_ph:'예: 끝까지 살아남았으면 좋겠다',
+  memo_hint:'한마디를 쓰지 않으면 카드의 그 자리는 빈칸으로 남습니다. 이미지를 저장한 뒤 그림판 등으로 자유롭게 써넣을 수 있습니다.',
+  f_tags:'게시글에 붙일 태그', tag_fan:'공식 2차 창작 이벤트 태그',
+  seal:'이미지 만들기', need_pick:'3명 이상 분류해 주세요.', need_name:'이름을 입력해 주세요.',
+  sealed_at:'만든 시각', sealed_big:'예측 확정',
+  share_hint:'게시 화면에는 이미지가 자동으로 첨부되지 않습니다. 버튼을 누르면 이미지가 복사되니, 게시 화면에서 붙여넣어 주세요.',
+  sh_x:'X에 게시', sh_bsky:'Bluesky에 게시', sh_threads:'Threads에 게시', sh_native:'이미지와 함께 공유', sh_save:'이미지 저장', sh_copyimg:'이미지 복사', sh_link:'링크 복사', sh_text:'문구 복사',
+  again:'예측 다시 만들기', replay:'연출 다시 보기',
+  dice:'랜덤으로 분류', clear:'초기화',
+  card_sub:'사이코 슬루스｜선발 예측', card_by:'예측한 사람', card_no:'예측 ID', card_unsealed:'작성 전',
+  card_foot:'※팬메이드(비공식) 도구로 제작', card_answer:'정답은 본편에서.', card_steam:'Steam 판매 중 / 무료 체험판 있음', none:'없음',
+  share_text:()=>`《사이코 슬루스》 선발 예측을 만들었습니다.\n정답은 본편에서!`,
+  copied_img:'이미지를 복사했습니다. 게시 화면에서 붙여넣어 주세요.', copied_link:'링크를 복사했습니다.', copied_text:'문구를 복사했습니다.', saved:'이미지를 저장했습니다.', no_clip:'이 브라우저에서는 이미지를 복사할 수 없습니다. 「이미지 저장」을 이용해 주세요.',
+  v_title:n=>`${n} 님의 선발 예측`, v_sub:d=>`${d} 작성`, v_ok:no=>`예측 ID ${no} (작성 후 내용이 바뀌지 않았음을 확인했습니다)`,
+  v_make:'나도 예측 만들기', v_steam:'Steam에서 무료 체험판 플레이',
+  i_blurb:'인지 이상 「병능」을 지닌 13명이, 교단이 지배하는 대성당에서 목숨을 건 선발에 도전하는 추리 어드벤처. 규칙은 하나. 「아무에게도 들키지 않고 살인에 성공한 자는 신이 될 수 있다」.',
+  i:[['제목','사이코 슬루스 (Psycho-Sleuth)'],['장르','미스터리 / 사이콜로지컬 / 비주얼 노벨'],['플랫폼','PC (Steam)'],['지원 언어','일본어, 영어, 번체 중국어, 간체 중국어, 한국어 (음성은 일본어)'],['출시일','2026년 11월 5일 (무료 체험판 배포 중)'],['개발','PHOSEPO INC. (대만)']],
+  i_note:'이 항목은 공식이 공개한 정보를 팬이 정리한 것입니다. 최신 정보는 Steam 상점 페이지에서 확인해 주세요.',
+  l_steam:'Steam 상점 페이지', l_demo:'체험판 (무료)', l_pv:'트레일러 보기', l_x:'공식 X', l_chibi:'아이콘 출처',
+  foot1:'이 도구는 《사이코 슬루스》 팬이 개인적으로 만든 비공식 도구입니다. 개발사·퍼블리셔와는 아무 관계가 없습니다.',
+  foot2:'캐릭터 아이콘은 개발팀이 X에서 「자유롭게 다운로드해서 사용하세요」라며 배포한 이미지를 사용했습니다. 저작권은 각 권리자에게 있습니다.',
+  foot3:'예측 내용은 사용 중인 기기와 공유 링크 안에만 저장됩니다.',
+};
+{ const KO={lyle:'라일', lena:'레나', eirys:'모토', fayse:'페이스', raze:'라이카', silas:'사모리', cotari:'코타리에', hyper:'하이퍼', elian:'마히로', kizuna:'키즈나', alice:'앨리스', dada:'다다'}; CAST.forEach(c=>c.ko=KO[c.id]); }
+TAG.game.ko='#사이코슬루스'; TAG.tool.ko='#사이코슬루스선발예측'; TAG.fan.ko='#사이코슬루스팬아트';
+
+/* ================= 追加機能の文言（カードの形・大きく表示・比べる・レビュー・配信） ================= */
+const TX = {
+ja:{
+  shape_w:'横長', shape_t:'縦長', big:'カードを大きく表示', big_close:'クリックで閉じる',
+  locked_tip:'作り直すときは、下の「予測を作り直す」ボタンを押してください。',
+  cmp_banner:n=>`${n} さんの予測と比べます。まず自分の予測を作ってください。`, cmp_cancel:'比べるのをやめる',
+  cmp_go:n=>`${n} さんの予測と比べる`, cmp_title:n=>`${n} さんとあなたの予測`, cmp_rate:'一致率', cmp_you:'あなた',
+  cmp_make:'自分も予測して比べる', cmp_share:'結果を X にポスト', cmp_post:(n,p)=>`${n}さんと『病能探偵』の選抜予測を比べたら、一致率は${p}%でした。`,
+  rev_title:'クリアした方へ', rev_text:'Steamのレビューは、開発チームの大きな力になります。遊んで気に入ったら、ぜひ感想を書いてみてください。', rev_btn:'Steamでレビューを書く',
+  st_title:'配信で使う方へ', st_link:'公式の配信ガイドライン（Steam）',
+  st:['配信の最初に、視聴者と相談しながら12人を振り分けます。','「カードを大きく表示」を押すと、カードだけが画面いっぱいに出ます。配信画面に映すときに便利です。','名前の欄にチャンネル名や配信の回（例：○○ch 第1回）を入れておくと、あとで見返しやすくなります。','公式は、4章と5章のネタバレに配慮するようお願いしています。配信の前に、公式の配信ガイドラインをご確認ください。'],
+},
+zhs:{
+  shape_w:'横版', shape_t:'竖版', big:'放大显示卡片', big_close:'点击关闭',
+  locked_tip:'想重新预测的话，请点下面的「重新预测」按钮。',
+  cmp_banner:n=>`将与 ${n} 的预测进行比较，请先做出你自己的预测。`, cmp_cancel:'取消比较',
+  cmp_go:n=>`和 ${n} 的预测比一比`, cmp_title:n=>`${n} 和你的预测`, cmp_rate:'一致率', cmp_you:'你',
+  cmp_make:'我也预测，比一比', cmp_share:'把结果发到 X', cmp_post:(n,p)=>`我和 ${n} 比了《异病侦探》的选拔预测，一致率是 ${p}%。`,
+  rev_title:'致已通关的玩家', rev_text:'Steam 的评测对开发团队是很大的支持。如果你喜欢这款游戏，欢迎写下你的感想。', rev_btn:'去 Steam 写评测',
+  st_title:'致主播', st_link:'官方直播规范（Steam）',
+  st:['在直播开头，和观众一起商量着给 12 人分组。','点「放大显示卡片」，卡片会铺满整个画面，方便放进直播画面。','在名字栏填上频道名或直播回数（例：○○频道 第1回），之后回看更方便。','官方希望大家注意第4章和第5章的剧透。直播前请先确认官方的直播规范。'],
+},
+zht:{
+  shape_w:'橫式', shape_t:'直式', big:'放大顯示卡片', big_close:'點一下關閉',
+  locked_tip:'想重新預測的話，請按下面的「重新預測」按鈕。',
+  cmp_banner:n=>`將與 ${n} 的預測比較，請先做出你自己的預測。`, cmp_cancel:'取消比較',
+  cmp_go:n=>`和 ${n} 的預測比一比`, cmp_title:n=>`${n} 和你的預測`, cmp_rate:'一致率', cmp_you:'你',
+  cmp_make:'我也預測，比一比', cmp_share:'把結果發到 X', cmp_post:(n,p)=>`我和 ${n} 比了《異病偵探》的選拔預測，一致率是 ${p}%。`,
+  rev_title:'致已通關的玩家', rev_text:'Steam 的評論對開發團隊是很大的支持。如果你喜歡這款遊戲，歡迎寫下你的感想。', rev_btn:'到 Steam 寫評論',
+  st_title:'致實況主', st_link:'官方實況規範（Steam）',
+  st:['在實況開頭，和觀眾一起討論著替 12 人分組。','按「放大顯示卡片」，卡片會鋪滿整個畫面，方便放進實況畫面。','在名字欄填上頻道名或實況回數（例：○○頻道 第1回），之後回顧更方便。','官方希望大家留意第4章和第5章的劇透。實況前請先確認官方的實況規範。'],
+},
+en:{
+  shape_w:'Landscape', shape_t:'Portrait', big:'Show the card full screen', big_close:'Click to close',
+  locked_tip:'To change your prediction, press “Start over” below.',
+  cmp_banner:n=>`You are comparing with ${n}. Make your own prediction first.`, cmp_cancel:'Stop comparing',
+  cmp_go:n=>`Compare with ${n}`, cmp_title:n=>`${n} and you`, cmp_rate:'Match', cmp_you:'You',
+  cmp_make:'Make mine and compare', cmp_share:'Post the result on X', cmp_post:(n,p)=>`I compared Psycho-Sleuth selection forecasts with ${n}. We matched ${p}%.`,
+  rev_title:'If you have finished the game', rev_text:'Steam reviews mean a great deal to the development team. If you enjoyed the game, consider writing one.', rev_btn:'Write a Steam review',
+  st_title:'For streamers', st_link:'Official streaming guidelines (Steam)',
+  st:['At the start of your stream, sort the twelve together with your viewers.','Press “Show the card full screen” to fill the screen with just the card, which is handy for your stream layout.','Put your channel name or the episode (e.g. “MyChannel #1”) in the name field so it is easy to look back on later.','The developers ask everyone to be careful about spoilers for Chapters 4 and 5. Please read the official streaming guidelines before you go live.'],
+},
+ko:{
+  shape_w:'가로형', shape_t:'세로형', big:'카드 크게 보기', big_close:'클릭하면 닫힙니다',
+  locked_tip:'다시 만들려면 아래의 「예측 다시 만들기」 버튼을 눌러 주세요.',
+  cmp_banner:n=>`${n} 님의 예측과 비교합니다. 먼저 자신의 예측을 만들어 주세요.`, cmp_cancel:'비교 그만하기',
+  cmp_go:n=>`${n} 님의 예측과 비교하기`, cmp_title:n=>`${n} 님과 나의 예측`, cmp_rate:'일치율', cmp_you:'나',
+  cmp_make:'나도 예측하고 비교하기', cmp_share:'결과를 X에 게시', cmp_post:(n,p)=>`${n} 님과 《사이코 슬루스》 선발 예측을 비교했더니 일치율은 ${p}%였습니다.`,
+  rev_title:'클리어하신 분께', rev_text:'Steam 리뷰는 개발팀에게 큰 힘이 됩니다. 재미있게 플레이하셨다면 꼭 감상을 남겨 주세요.', rev_btn:'Steam에서 리뷰 쓰기',
+  st_title:'방송에서 쓰시는 분께', st_link:'공식 방송 가이드라인 (Steam)',
+  st:['방송을 시작할 때 시청자와 상의하면서 12명을 분류합니다.','「카드 크게 보기」를 누르면 카드만 화면 가득 표시됩니다. 방송 화면에 띄울 때 편리합니다.','이름 칸에 채널명이나 방송 회차(예: ○○채널 1회)를 넣어 두면 나중에 다시 보기 쉽습니다.','공식은 4장과 5장의 스포일러에 주의해 달라고 부탁하고 있습니다. 방송 전에 공식 방송 가이드라인을 확인해 주세요.'],
+}};
+Object.keys(TX).forEach(l=>Object.assign(T[l], TX[l]));
+const HTMLLANG = {ja:'ja', zhs:'zh-Hans', zht:'zh-Hant', en:'en', ko:'ko'};
 
 /* ================= 状態 ================= */
 const LS = 'senbatsu-yosouki-v5';
-const blank = () => ({v:5, name:'', prog:0, note:'', memo:false, grp:Array(N).fill(null), oshi:Array(N).fill(false), sealedAt:null, sealNo:null});
+const blank = () => ({v:5, name:'', prog:0, note:'', memo:false, shape:'w', grp:Array(N).fill(null), oshi:Array(N).fill(false), sealedAt:null, sealNo:null});
 const tagOn = {game:true, tool:true, fan:false, alt:false};
 let S = blank(), lang = 'ja', brush = 'l';
 const $ = id => document.getElementById(id);
@@ -562,8 +696,9 @@ function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){} }
 // ブラウザの言語設定を上から順に見て、対応している最初の言語を使う（?lang= で指定もできる）
 function pickLang(){ const q=new URLSearchParams(location.search).get('lang'); if(T[q]) return q;
   for(const raw of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'])){ const n=String(raw).toLowerCase();
-    if(n.startsWith('ja')) return 'ja'; if(n.startsWith('zh')) return /tw|hk|mo|hant/.test(n)?'zht':'zhs'; if(n.startsWith('en')) return 'en'; }
+    if(n.startsWith('ja')) return 'ja'; if(n.startsWith('zh')) return /tw|hk|mo|hant/.test(n)?'zht':'zhs'; if(n.startsWith('ko')) return 'ko'; if(n.startsWith('en')) return 'en'; }
   return 'en'; }
+const esc = v => String(v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(m){ const el=$('toast'); el.textContent=m; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),2600); }
 const members = (s,g) => s.grp.map((x,i)=>x===g?i:-1).filter(i=>i>=0);
 const placed = s => s.grp.filter(Boolean).length;
@@ -581,9 +716,9 @@ function canon(s){ return ['v5', s.name, s.prog, grpStr(s), oshiStr(s), s.note, 
 async function sealNumber(s){ const h=hex(await crypto.subtle.digest('SHA-256', enc.encode(canon(s)))).toUpperCase(); return `PS-${h.slice(0,4)}-${h.slice(4,8)}`; }
 function b64u(str){ const b=enc.encode(str); let s=''; b.forEach(x=>s+=String.fromCharCode(x)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function unb64u(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); return new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))); }
-function packShare(){ return b64u(JSON.stringify({v:5,n:S.name,p:S.prog,c:S.note,m:S.memo?1:0,g:grpStr(S),o:oshiStr(S),t:S.sealedAt})); }
+function packShare(){ return b64u(JSON.stringify({v:5,n:S.name,p:S.prog,c:S.note,m:S.memo?1:0,g:grpStr(S),o:oshiStr(S),sh:S.shape,t:S.sealedAt})); }
 function unpackShare(p){ const j=JSON.parse(unb64u(p)); if(j.v!==5||j.g.length!==N||j.o.length!==N) throw 0; const s=blank(); s.name=String(j.n).slice(0,20); s.prog=Math.min(5,Math.max(0,+j.p||0)); s.note=String(j.c||'').slice(0,40);
-  s.grp=[...j.g].map(ch=>GROUPS.includes(ch)?ch:null); s.oshi=[...j.o].map(ch=>ch==='1'); s.memo=!!j.m; s.sealedAt=+j.t; return s; }
+  s.grp=[...j.g].map(ch=>GROUPS.includes(ch)?ch:null); s.oshi=[...j.o].map(ch=>ch==='1'); s.memo=!!j.m; s.shape=j.sh==='t'?'t':'w'; s.sealedAt=+j.t; return s; }
 function shareUrl(){ return (SITE_URL || (location.origin+location.pathname)) + '#s=' + packShare(); }
 
 /* ================= 組み分け ================= */
@@ -611,6 +746,8 @@ $('bench').addEventListener('click',e=>{
   if(brush==='o'){ S.oshi[i]=!S.oshi[i]; save(); renderBoard(i); queueCard(); return; }
   assign(i, S.grp[i]===brush ? null : brush);
 });
+// 画像を作ったあとに動かそうとしたら、作り直しのボタンを案内する
+$('bench').addEventListener('pointerdown',e=>{ if(S.sealedAt && e.target.closest('.zone,.brushes')) toast(t('locked_tip')); });
 // つかんで動かす（パソコン向け）
 let dragI = null;
 $('bench').addEventListener('dragstart',e=>{ const f=e.target.closest('.fc'); if(!f||S.sealedAt) return e.preventDefault(); dragI=+f.dataset.i; e.dataTransfer.effectAllowed='move'; try{e.dataTransfer.setData('text/plain',String(dragI));}catch(_){} });
@@ -640,6 +777,32 @@ function renderSide(){
   $('shNative').hidden=!navigator.share;
   document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=t(el.dataset.ph));
   renderTags();
+  $('segShape').innerHTML=[['w',t('shape_w')],['t',t('shape_t')]].map(([k,v])=>`<button type="button" data-sh="${k}" class="${S.shape===k?'on':''}">${v}</button>`).join('');
+  renderCmpBar();
+}
+$('segShape').onclick=e=>{ const b=e.target.closest('[data-sh]'); if(!b) return; S.shape=b.dataset.sh; save(); renderSide(); drawCard($('card'),S); };
+$('btnBig').onclick=async()=>{ await drawCard($('card'),S); const el=document.createElement('div'); el.className='bigview'; const im=new Image(); im.src=$('card').toDataURL('image/png'); im.alt=''; el.appendChild(im);
+  const tip=document.createElement('span'); tip.textContent=t('big_close'); el.appendChild(tip); const close=()=>{ el.remove(); removeEventListener('keydown',onKey); }; const onKey=e=>{ if(e.key==='Escape') close(); };
+  el.onclick=close; addEventListener('keydown',onKey); document.body.appendChild(el); };
+
+/* ================= 比べる ================= */
+const CMP = LS+'-cmp';
+function getCmp(){ try{ const p=localStorage.getItem(CMP); return p ? {p, s:unpackShare(p)} : null; }catch(e){ return null; } }
+function compare(a,b){ let both=0, same=0; const rows=[]; for(let i=0;i<N;i++){ const x=a.grp[i], y=b.grp[i]; if(x&&y){ both++; if(x===y) same++; } rows.push({x,y,ok:!!x&&x===y}); } return {both, same, rate: both?Math.round(same/both*100):null, rows}; }
+function renderCmpBar(){ const c=getCmp(); $('cmpBar').hidden=!c||!!S.sealedAt; if(c) $('cmpBarText').textContent=t('cmp_banner')(c.s.name);
+  $('btnCmpGo').hidden=!(c&&S.sealedAt); if(c) $('btnCmpGo').textContent=t('cmp_go')(c.s.name); }
+$('cmpCancel').onclick=()=>{ try{localStorage.removeItem(CMP);}catch(e){} renderCmpBar(); };
+$('btnCmpGo').onclick=()=>{ const c=getCmp(); if(c) location.hash='#s='+c.p; };
+function renderCompare(theirs, payload){ const box=$('cmpBox'), mine=S.sealedAt?S:null;
+  $('vCmp').hidden=!!mine; $('vCmp').onclick=()=>{ try{localStorage.setItem(CMP,payload);}catch(e){} location.href=location.pathname+location.search; };
+  if(!mine){ box.hidden=true; return; }
+  const r=compare(theirs,mine), who=esc(theirs.name), chip=(g,w)=>`<span class="chip g-${g||'n'}"><em>${w}</em>${g?t('g')[g]:'—'}</span>`;
+  box.hidden=false;
+  box.innerHTML=`<span class="plate">${t('cmp_title')(who)}</span><div class="rate"><small>${t('cmp_rate')}</small><b>${r.rate===null?'—':r.rate}<i>%</i></b><small>${r.same} / ${r.both}</small></div>
+    <div class="cmpgrid">${CAST.map((c,i)=>{ const q=r.rows[i]; return `<div class="cm ${q.ok?'ok':''}"><img src="assets/chibi/${c.id}.png" alt=""><b>${c[lang]}</b>${chip(q.x,who)}${chip(q.y,t('cmp_you'))}</div>`; }).join('')}</div>
+    <div class="tools"><button class="btn small" id="cmpPost">${t('cmp_share')}</button></div><i class="notch"></i>`;
+  $('cmpPost').onclick=()=>openIntent('https://x.com/intent/post?text='+encodeURIComponent(t('cmp_post')(theirs.name, r.rate??0)+'\n'+tagList().join(' '))+'&url='+encodeURIComponent(SITE_URL||(location.origin+location.pathname)));
+  try{localStorage.removeItem(CMP);}catch(e){}
 }
 function tagList(){ const out=[]; if(tagOn.game) out.push(TAG.game[lang]); if(tagOn.tool) out.push(TAG.tool[lang]); if(tagOn.alt) out.push(lang==='en'?TAG.game.ja:TAG.game.en); if(tagOn.fan) out.push(TAG.fan[lang]); return [...new Set(out)]; }
 function renderTags(){ const alt = lang==='en'?TAG.game.ja:TAG.game.en;
@@ -678,7 +841,7 @@ function rite(){
 
 /* ================= カード画像 ================= */
 const K = {bg:'#0a0d13', panel:'#11151d', line:'#e9eef2', text:'#f2f5f7', dim:'#8b95a5', plate1:'#f3f5f7', plate2:'#c4cad3', ink:'#12151b', mint:'#3be8c4', pink:'#ff3ea5'};
-const fontJP = L => L==='zhs' ? '"Noto Sans SC","Noto Sans JP",sans-serif' : L==='zht' ? '"Noto Sans TC","Noto Sans JP",sans-serif' : '"Noto Sans JP","Noto Sans SC",sans-serif';
+const fontJP = L => L==='ko' ? '"Noto Sans KR","Noto Sans JP",sans-serif' : L==='zhs' ? '"Noto Sans SC","Noto Sans JP",sans-serif' : L==='zht' ? '"Noto Sans TC","Noto Sans JP",sans-serif' : '"Noto Sans JP","Noto Sans SC",sans-serif';
 const TECH = '"Chakra Petch","Noto Sans JP",sans-serif';
 async function ensureFonts(L, text){ const f=fontJP(L).split(',')[0]; try{ await Promise.all([document.fonts.load(`900 40px ${f}`,text), document.fonts.load(`700 40px ${f}`,text), document.fonts.load(`500 20px ${f}`,text), document.fonts.load(`900 40px "Noto Sans JP"`,text), document.fonts.load(`700 30px "Chakra Petch"`,'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/.:'), document.fonts.load(`500 20px "Chakra Petch"`,'ABC')]); }catch(e){} }
 function fit(x,text,maxW,size,font,weight){ let s=size; do{ x.font=`${weight} ${s}px ${font}`; if(x.measureText(text).width<=maxW) break; s-=1; }while(s>10); return s; }
@@ -699,15 +862,71 @@ function hudFrame(x, px, py, w, h, color){
 function brackets(x, px, py, w, h, color, len=12){ x.strokeStyle=color; x.lineWidth=1.5; x.beginPath();
   x.moveTo(px,py+len); x.lineTo(px,py); x.lineTo(px+len,py); x.moveTo(px+w-len,py); x.lineTo(px+w,py); x.lineTo(px+w,py+len);
   x.moveTo(px+w,py+h-len); x.lineTo(px+w,py+h); x.lineTo(px+w-len,py+h); x.moveTo(px+len,py+h); x.lineTo(px,py+h); x.lineTo(px,py+h-len); x.stroke(); }
-async function drawCard(cv, s, o={}){
-  const L=o.lang||lang, tt=k=>(T[L][k]??T.ja[k]), JP=fontJP(L);
-  await ensureFonts(L, CAST.map(c=>c[L]).join('')+tt('title')+tt('card_sub')+s.name+s.note+tt('card_answer')+tt('card_steam')+Object.values(tt('g')).join('')+tt('stamp').join('')+tt('card_foot')+TAG.game[L]+TAG.tool[L]+tt('card_by')+tt('card_no')+tt('card_unsealed')+tt('none')+tt('game')+'「」“”0123456789');
-  const W=1600,H=900,x=cv.getContext('2d'); cv.width=W; cv.height=H;
+function paintBg(x,W,H){
   x.fillStyle=K.bg; x.fillRect(0,0,W,H);
   let g=x.createRadialGradient(W*.92,-40,0,W*.92,-40,760); g.addColorStop(0,'rgba(59,232,196,.2)'); g.addColorStop(1,'rgba(59,232,196,0)'); x.fillStyle=g; x.fillRect(0,0,W,H);
   g=x.createRadialGradient(-40,H+40,0,-40,H+40,620); g.addColorStop(0,'rgba(255,62,165,.12)'); g.addColorStop(1,'rgba(255,62,165,0)'); x.fillStyle=g; x.fillRect(0,0,W,H);
   x.strokeStyle='rgba(255,255,255,.022)'; x.lineWidth=2; for(let d=-H; d<W; d+=11){ x.beginPath(); x.moveTo(d,H); x.lineTo(d+H,0); x.stroke(); }
   brackets(x,22,22,W-44,H-44,K.line,34);
+}
+function drawGroups(x,s,L,GX,GR,top,rh,gapY){
+  /* 三つの組 */
+  const GW=GR-GX, tt=k=>(T[L][k]??T.ja[k]), JP=fontJP(L);
+  const acc={l:K.mint, d:null, w:K.pink}, fcol={l:K.mint, d:K.line, w:K.pink};
+  GROUPS.forEach((gk,r)=>{
+    const py=top+r*(rh+gapY), m=members(s,gk);
+    hudFrame(x,GX,py,GW,rh,fcol[gk]);
+    x.font=`900 26px ${JP}`; const pw=Math.min(360, x.measureText(tt('g')[gk]).width+96);
+    plate(x,GX+18,py-22,pw,44,tt('g')[gk],JP,acc[gk]);
+    x.fillStyle=K.dim; x.textAlign='right'; x.font=`500 15px ${TECH}`; x.fillText(`${GEN[gk]} / ${String(m.length).padStart(2,'0')}`,GR-16,py+24); x.textAlign='left';
+    if(!m.length){ x.fillStyle=K.dim; x.font=`500 22px ${JP}`; x.fillText(tt('none'),GX+34,py+rh/2+16); return; }
+    const availW=GW-48, availH=rh-40, nameH=30;
+    const cell=Math.min(availW/m.length, (availH-nameH)+8, 168), isz=Math.min(cell-8, availH-nameH);
+    const y0=py+30+(availH-nameH-isz)/2;
+    m.forEach((ci,k)=>{ const c=CAST[ci], cx=GX+24+k*cell, mid=cx+cell/2;
+      if(ICON[c.id]){ if(gk==='d'){ x.save(); x.filter='grayscale(1) brightness(.82)'; x.drawImage(ICON[c.id],mid-isz/2,y0,isz,isz); x.restore(); } else x.drawImage(ICON[c.id],mid-isz/2,y0,isz,isz); }
+      x.textAlign='center'; x.fillStyle=K.text; const fs=fit(x,c[L],cell-6,Math.min(26,isz*.22+6),JP,900); x.font=`900 ${fs}px ${JP}`; x.fillText(c[L],mid,y0+isz+24);
+      if(s.oshi[ci]){ const lb=tt('g').o; x.font=`900 15px ${JP}`; const lw=x.measureText(lb).width+22, lx=mid+isz/2-lw+6, ly=y0-4;
+        x.fillStyle=K.plate1; x.beginPath(); x.moveTo(lx,ly); x.lineTo(lx+lw,ly); x.lineTo(lx+lw-8,ly+24); x.lineTo(lx,ly+24); x.closePath(); x.fill(); x.fillStyle=K.ink; x.textAlign='left'; x.fillText(lb,lx+8,ly+18);
+        brackets(x,mid-isz/2-2,y0-2,isz+4,isz+4,K.line,10); }
+      x.textAlign='left';
+    });
+  });
+}
+// 縦長のカード（Instagram・小紅書など向け）
+async function drawCardTall(cv, s, o={}){
+  const L=o.lang||lang, tt=k=>(T[L][k]??T.ja[k]), JP=fontJP(L);
+  await ensureFonts(L, CAST.map(c=>c[L]).join('')+tt('title')+tt('card_sub')+s.name+s.note+tt('card_answer')+tt('card_steam')+Object.values(tt('g')).join('')+tt('card_foot')+TAG.game[L]+TAG.tool[L]+tt('card_by')+tt('card_no')+tt('card_unsealed')+tt('none')+tt('game')+'「」“”0123456789');
+  const W=1080,H=1350,x=cv.getContext('2d'); cv.width=W; cv.height=H; paintBg(x,W,H);
+  const LX=56, RX=W-56; x.textAlign='left'; x.textBaseline='alphabetic';
+  const title=L==='en'?tt('title').toUpperCase():tt('title'), tf=L==='en'?TECH:JP, tw=L==='en'?700:900, ts=fit(x,title,600,L==='en'?50:66,tf,tw);
+  [[-4,K.pink],[4,K.mint],[0,K.text]].forEach(([dx,c])=>{ x.fillStyle=c; x.font=`${tw} ${ts}px ${tf}`; x.fillText(title,LX+dx,120); });
+  x.fillStyle=K.line; x.fillRect(LX,142,30,1.5); x.fillStyle=K.text; x.font=`700 20px ${JP}`; x.fillText(tt('card_sub'),LX+42,149);
+  x.textAlign='right'; x.fillStyle=K.dim; x.font=`500 14px ${JP}`; x.fillText(tt('card_no'),RX,86);
+  x.fillStyle=K.mint; x.font=`700 26px ${TECH}`; x.fillText(s.sealedAt?(o.sealNo||s.sealNo||''):'—',RX,118);
+  x.fillStyle=K.dim; x.font=`500 14px ${TECH}`; x.fillText(s.sealedAt?fmtDate(s.sealedAt):tt('card_unsealed'),RX,142); x.textAlign='left';
+  x.fillStyle=K.dim; x.font=`500 15px ${JP}`; x.fillText(tt('card_by'),LX,198);
+  x.fillStyle=K.text; const ns=fit(x,s.name||'—',RX-LX,42,JP,900); x.font=`900 ${ns}px ${JP}`; x.fillText(s.name||'—',LX,244);
+  drawGroups(x,s,L,LX,RX,304,232,50);
+  const by=1146, bh=150, mw=520;
+  brackets(x,LX,by,mw,bh,'rgba(233,238,242,.55)',12);
+  if(s.note){ x.fillStyle=K.text; x.font=`700 22px ${JP}`; const q=L==='en'?`“${s.note}”`:`「${s.note}」`; let line='', ly=by+38, lines=0;
+    for(const ch of q){ if(x.measureText(line+ch).width>mw-28 && line){ x.fillText(line,LX+14,ly); line=ch; ly+=31; if(++lines>=4) break; } else line+=ch; }
+    if(lines<4 && line) x.fillText(line,LX+14,ly); }
+  else { x.fillStyle='rgba(139,149,165,.6)'; x.font=`500 13px ${TECH}`; x.fillText('MEMO',LX+10,by+22); }
+  const rx=LX+mw+30, rw=RX-rx;
+  x.fillStyle=K.text; const as=fit(x,tt('card_answer'),rw,30,JP,900); x.font=`900 ${as}px ${JP}`; x.fillText(tt('card_answer'),rx,by+40);
+  x.fillStyle=K.mint; const s2=fit(x,tt('card_steam'),rw,17,JP,700); x.font=`700 ${s2}px ${JP}`; x.fillText(tt('card_steam'),rx,by+72);
+  x.fillStyle=K.pink; const f2=fit(x,tt('card_foot'),rw,15,JP,700); x.font=`700 ${f2}px ${JP}`; x.fillText(tt('card_foot'),rx,by+108);
+  x.fillStyle=K.dim; const tg=TAG.game[L]+'  '+TAG.tool[L], t2=fit(x,tg,rw,13,JP,500); x.font=`500 ${t2}px ${JP}`; x.fillText(tg,rx,by+134);
+  if(!s.sealedAt){ x.save(); x.globalAlpha=.13; x.translate(W/2,H/2+40); x.rotate(-12*Math.PI/180); x.fillStyle=K.text; x.font=`900 150px ${JP}`; x.textAlign='center'; x.fillText(tt('card_unsealed'),0,50); x.restore(); }
+}
+async function drawCard(cv, s, o={}){
+  if((o.shape||s.shape)==='t') return drawCardTall(cv,s,o);
+  const L=o.lang||lang, tt=k=>(T[L][k]??T.ja[k]), JP=fontJP(L);
+  await ensureFonts(L, CAST.map(c=>c[L]).join('')+tt('title')+tt('card_sub')+s.name+s.note+tt('card_answer')+tt('card_steam')+Object.values(tt('g')).join('')+tt('stamp').join('')+tt('card_foot')+TAG.game[L]+TAG.tool[L]+tt('card_by')+tt('card_no')+tt('card_unsealed')+tt('none')+tt('game')+'「」“”0123456789');
+  const W=1600,H=900,x=cv.getContext('2d'); cv.width=W; cv.height=H;
+  paintBg(x,W,H);
 
   /* 左の柱 */
   const LX=58, LW=356;
@@ -736,28 +955,7 @@ async function drawCard(cv, s, o={}){
   x.fillStyle=K.pink; const fs2=fit(x,tt('card_foot'),LW,16,JP,700); x.font=`700 ${fs2}px ${JP}`; x.fillText(tt('card_foot'),LX,H-62);
   x.fillStyle=K.dim; x.font=`500 14px ${JP}`; x.fillText(TAG.game[L]+'  '+TAG.tool[L],LX,H-40);
 
-  /* 三つの組 */
-  const GX=452, GR=W-58, GW=GR-GX, top=74, gapY=44, rh=(H-top-52-gapY*2)/3;
-  const acc={l:K.mint, d:null, w:K.pink}, fcol={l:K.mint, d:K.line, w:K.pink};
-  GROUPS.forEach((gk,r)=>{
-    const py=top+r*(rh+gapY), m=members(s,gk);
-    hudFrame(x,GX,py,GW,rh,fcol[gk]);
-    x.font=`900 26px ${JP}`; const pw=Math.min(360, x.measureText(tt('g')[gk]).width+96);
-    plate(x,GX+18,py-22,pw,44,tt('g')[gk],JP,acc[gk]);
-    x.fillStyle=K.dim; x.textAlign='right'; x.font=`500 15px ${TECH}`; x.fillText(`${GEN[gk]} / ${String(m.length).padStart(2,'0')}`,GR-16,py+24); x.textAlign='left';
-    if(!m.length){ x.fillStyle=K.dim; x.font=`500 22px ${JP}`; x.fillText(tt('none'),GX+34,py+rh/2+16); return; }
-    const availW=GW-48, availH=rh-40, nameH=30;
-    const cell=Math.min(availW/m.length, (availH-nameH)+8, 168), isz=Math.min(cell-8, availH-nameH);
-    const y0=py+30+(availH-nameH-isz)/2;
-    m.forEach((ci,k)=>{ const c=CAST[ci], cx=GX+24+k*cell, mid=cx+cell/2;
-      if(ICON[c.id]){ if(gk==='d'){ x.save(); x.filter='grayscale(1) brightness(.82)'; x.drawImage(ICON[c.id],mid-isz/2,y0,isz,isz); x.restore(); } else x.drawImage(ICON[c.id],mid-isz/2,y0,isz,isz); }
-      x.textAlign='center'; x.fillStyle=K.text; const fs=fit(x,c[L],cell-6,Math.min(26,isz*.22+6),JP,900); x.font=`900 ${fs}px ${JP}`; x.fillText(c[L],mid,y0+isz+24);
-      if(s.oshi[ci]){ const lb=tt('g').o; x.font=`900 15px ${JP}`; const lw=x.measureText(lb).width+22, lx=mid+isz/2-lw+6, ly=y0-4;
-        x.fillStyle=K.plate1; x.beginPath(); x.moveTo(lx,ly); x.lineTo(lx+lw,ly); x.lineTo(lx+lw-8,ly+24); x.lineTo(lx,ly+24); x.closePath(); x.fill(); x.fillStyle=K.ink; x.textAlign='left'; x.fillText(lb,lx+8,ly+18);
-        brackets(x,mid-isz/2-2,y0-2,isz+4,isz+4,K.line,10); }
-      x.textAlign='left';
-    });
-  });
+  drawGroups(x,s,L,452,W-58,74,(H-74-52-44*2)/3,44);
   if(!s.sealedAt){ x.save(); x.globalAlpha=.13; x.translate(W/2+200,H/2); x.rotate(-12*Math.PI/180); x.fillStyle=K.text; x.font=`900 170px ${JP}`; x.textAlign='center'; x.fillText(tt('card_unsealed'),0,56); x.restore(); }
 }
 let cardTimer=null;
@@ -786,6 +984,7 @@ async function showViewer(payload){
   $('vSub').textContent=t('v_sub')(fmtDate(s.sealedAt));
   $('vOk').textContent=t('v_ok')(no);
   await drawCard($('vcard'), s, {sealNo:no});
+  renderCompare(s, payload);
 }
 
 /* ================= 言語と全体 ================= */
@@ -795,6 +994,7 @@ function applyLang(){
   document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
   document.title=`${t('title')}｜${t('game')} ${t('tag')}`;
   $('infoDl').innerHTML=t('i').map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+  $('stList').innerHTML=t('st').map(v=>`<li>${v}</li>`).join('');
 }
 $('langs').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; lang=b.dataset.l; try{localStorage.setItem(LS+'-lang',lang);}catch(e){} applyLang(); route(); };
 function renderAll(first){ renderBoard(first?undefined:-1); renderSide(); queueCard(); }
