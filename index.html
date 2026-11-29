@@ -349,7 +349,6 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
         <label><span data-t="f_name"></span><input type="text" id="inName" maxlength="20" data-ph="f_name_ph"></label>
         <label><span data-t="f_note"></span><input type="text" id="inNote" maxlength="40" data-ph="f_note_ph"></label>
         <div class="hint" style="margin:-6px 0 0" data-t="memo_hint"></div>
-        <div id="aggBox" hidden><label class="ck"><input type="checkbox" id="ckAgg"><span data-t="agg_ck"></span></label><div class="hint" style="margin:2px 0 0 22px;font-size:11.5px" data-t="agg_note"></div></div>
         <button class="btn primary" id="btnSeal" data-t="seal"></button>
         <div class="msg" id="sealMsg"></div>
       </div>
@@ -727,9 +726,7 @@ ja:{
   stats_sort:{w:'狼だと思われている順', l:'生き残ると思われている順', d:'脱落すると思われている順'},
   stats_top:{w:(n,p)=>`いちばん狼だと疑われているのは <b>${n}</b>（${p}%）`, l:(n,p)=>`いちばん生き残ると思われているのは <b>${n}</b>（${p}%）`, o:(n,p)=>`いちばん気になられているのは <b>${n}</b>（${p}%）`},
   stats_share:'この集計を X にポスト', stats_post:(n,name,p)=>`『病能探偵』みんなの選抜予測（${n}人）：いちばん狼だと疑われているのは${name}（${p}%）でした。`,
-  agg_ck:'みんなの予測の集計に参加する',
-  agg_note:'送るのは振り分けの内容だけです。名前やひとことは送りません。集計結果の公開は準備中です。',
-  foot3:'予測の内容は、お使いの端末と共有リンクの中に保存されます。集計に参加した場合だけ、振り分けの内容が集計用のサーバーに送られます（名前・ひとことは送りません）。',
+  foot3:'予測の内容は、お使いの端末と共有リンクの中に保存されます。画像を作ると、振り分けの内容だけが集計用に送られます（名前・ひとことは送りません）。',
 },
 zhs:{
   sec_stats:'大家的预测', stats_n:n=>`正在统计 ${n} 人的预测`,
@@ -739,9 +736,7 @@ zhs:{
   stats_sort:{w:'按被怀疑是狼的程度', l:'按被认为会存活的程度', d:'按被认为会退场的程度'},
   stats_top:{w:(n,p)=>`最被怀疑是狼的是 <b>${n}</b>（${p}%）`, l:(n,p)=>`最被看好能存活的是 <b>${n}</b>（${p}%）`, o:(n,p)=>`最让人在意的是 <b>${n}</b>（${p}%）`},
   stats_share:'把这份统计发到 X', stats_post:(n,name,p)=>`《异病侦探》大家的选拔预测（${n}人）：最被怀疑是狼的是${name}（${p}%）。`,
-  agg_ck:'参加「大家的预测」统计',
-  agg_note:'只会发送分组内容，不会发送名字和留言。统计结果的公开还在准备中。',
-  foot3:'预测内容保存在你的设备和分享链接里。只有参加统计时，分组内容才会发送到统计用的服务器（不发送名字和留言）。',
+  foot3:'预测内容保存在你的设备和分享链接里。生成图片时，只有分组内容会被发送用于统计（不发送名字和留言）。',
 },
 zht:{
   sec_stats:'大家的預測', stats_n:n=>`正在統計 ${n} 人的預測`,
@@ -751,9 +746,7 @@ zht:{
   stats_sort:{w:'依被懷疑是狼的程度', l:'依被認為會存活的程度', d:'依被認為會退場的程度'},
   stats_top:{w:(n,p)=>`最被懷疑是狼的是 <b>${n}</b>（${p}%）`, l:(n,p)=>`最被看好能存活的是 <b>${n}</b>（${p}%）`, o:(n,p)=>`最讓人在意的是 <b>${n}</b>（${p}%）`},
   stats_share:'把這份統計發到 X', stats_post:(n,name,p)=>`《異病偵探》大家的選拔預測（${n}人）：最被懷疑是狼的是${name}（${p}%）。`,
-  agg_ck:'參加「大家的預測」統計',
-  agg_note:'只會傳送分組內容，不會傳送名字和留言。統計結果的公開還在準備中。',
-  foot3:'預測內容保存在你的裝置和分享連結裡。只有參加統計時，分組內容才會傳送到統計用的伺服器（不傳送名字和留言）。',
+  foot3:'預測內容保存在你的裝置和分享連結裡。產生圖片時，只有分組內容會被傳送用於統計（不傳送名字和留言）。',
 },
 en:{
   sec_stats:'Everyone’s forecast', stats_n:n=>`Counting ${n} forecasts`,
@@ -763,9 +756,7 @@ en:{
   stats_sort:{w:'Most suspected as wolf', l:'Most expected to survive', d:'Most expected to drop out'},
   stats_top:{w:(n,p)=>`Most suspected as a wolf: <b>${n}</b> (${p}%)`, l:(n,p)=>`Most expected to survive: <b>${n}</b> (${p}%)`, o:(n,p)=>`Most people are curious about: <b>${n}</b> (${p}%)`},
   stats_share:'Post these totals on X', stats_post:(n,name,p)=>`Psycho-Sleuth selection forecasts so far (${n} people): the most suspected wolf is ${name} (${p}%).`,
-  agg_ck:'Add my forecast to “Everyone’s forecast”',
-  agg_note:'Only your sorting is sent. Your name and note are never sent. The totals are not public yet.',
-  foot3:'Your prediction is stored on your device and inside the share link. Only if you join the totals is your sorting sent to the counting server (never your name or note).',
+  foot3:'Your prediction is stored on your device and inside the share link. When you make the image, only your sorting is sent for counting (never your name or note).',
 },
 ko:{
   sec_stats:'모두의 예측', stats_n:n=>`${n}명의 예측을 집계하고 있습니다`,
@@ -775,9 +766,7 @@ ko:{
   stats_sort:{w:'늑대로 의심받는 순', l:'생존할 것 같은 순', d:'탈락할 것 같은 순'},
   stats_top:{w:(n,p)=>`가장 늑대로 의심받는 사람은 <b>${n}</b> (${p}%)`, l:(n,p)=>`가장 생존할 것 같은 사람은 <b>${n}</b> (${p}%)`, o:(n,p)=>`가장 신경 쓰이는 사람은 <b>${n}</b> (${p}%)`},
   stats_share:'이 집계를 X에 게시', stats_post:(n,name,p)=>`《사이코 슬루스》 모두의 선발 예측(${n}명): 가장 늑대로 의심받는 사람은 ${name}(${p}%)였습니다.`,
-  agg_ck:'「모두의 예측」 집계에 참여하기',
-  agg_note:'보내는 것은 분류 내용뿐입니다. 이름과 한마디는 보내지 않습니다. 집계 결과 공개는 준비 중입니다.',
-  foot3:'예측 내용은 사용 중인 기기와 공유 링크 안에 저장됩니다. 집계에 참여한 경우에만 분류 내용이 집계용 서버로 전송됩니다 (이름·한마디는 전송하지 않습니다).',
+  foot3:'예측 내용은 사용 중인 기기와 공유 링크 안에 저장됩니다. 이미지를 만들면 분류 내용만 집계용으로 전송됩니다 (이름·한마디는 전송하지 않습니다).',
 }};
 Object.keys(TS).forEach(l=>Object.assign(T[l], TS[l]));
 const HTMLLANG = {ja:'ja', zhs:'zh-Hans', zht:'zh-Hant', en:'en', ko:'ko'};
@@ -877,7 +866,6 @@ function renderSide(){
   renderTags();
   $('segShape').innerHTML=[['w',t('shape_w')],['t',t('shape_t')]].map(([k,v])=>`<button type="button" data-sh="${k}" class="${S.shape===k?'on':''}">${v}</button>`).join('');
   renderCmpBar();
-  $('aggBox').hidden=!API_URL; $('ckAgg').checked=aggOn;
 }
 $('segShape').onclick=e=>{ const b=e.target.closest('[data-sh]'); if(!b) return; S.shape=b.dataset.sh; save(); renderSide(); drawCard($('card'),S); };
 $('btnBig').onclick=async()=>{ await drawCard($('card'),S); const el=document.createElement('div'); el.className='bigview'; const im=new Image(); im.src=$('card').toDataURL('image/png'); im.alt=''; el.appendChild(im);
@@ -887,7 +875,6 @@ $('btnBig').onclick=async()=>{ await drawCard($('card'),S); const el=document.cr
 /* ================= みんなの予測（集計） ================= */
 const AGG = LS+'-agg', TOK = LS+'-tok';
 let aggOn = true, STATS = null, statsSort = 'w', statsState = 'idle';
-try{ aggOn = localStorage.getItem(AGG)!=='0'; }catch(e){}
 let memTok = null;
 function token(){ if(memTok) return memTok; let v=null; try{ v=localStorage.getItem(TOK); }catch(e){}
   if(!/^[0-9a-f]{32}$/.test(v||'')){ v=hex(crypto.getRandomValues(new Uint8Array(16))); try{ localStorage.setItem(TOK,v); }catch(e){} }
@@ -919,7 +906,6 @@ function renderStats(){ if(!API_URL||!SHOW_STATS) return; const el=$('statsBody'
   $('statsPost').onclick=()=>openIntent('https://x.com/intent/post?text='+encodeURIComponent(t('stats_post')(n,CAST[tw][lang],pct('w',tw))+'\n'+tagList().join(' '))+'&url='+encodeURIComponent(SITE_URL||(location.origin+location.pathname)));
 }
 $('statsBody').addEventListener('click',e=>{ const b=e.target.closest('[data-sort]'); if(!b) return; statsSort=b.dataset.sort; renderStats(); });
-$('ckAgg').onchange=e=>{ aggOn=e.target.checked; try{localStorage.setItem(AGG, aggOn?'1':'0');}catch(_){} };
 
 /* ================= 比べる ================= */
 const CMP = LS+'-cmp';
