@@ -616,10 +616,14 @@ en:{
   foot3:'Your prediction is stored only on your device and inside the share link.',
 }};
 // 投稿に付けるタグ
+const TOOL_TAG = '#病能探偵選抜予測';
 const TAG = {
   game:{ja:'#病能探偵', zhs:'#异病侦探', zht:'#異病偵探', en:'#PsychoSleuth'},
-  tool:{ja:'#病能探偵選抜予測', zhs:'#异病侦探选拔预测', zht:'#異病偵探選拔預測', en:'#PsychoSleuthForecast'},
-  fan:{ja:'#異病偵探同人', zhs:'#异病侦探同人', zht:'#異病偵探同人', en:'#PsychoSleuthFanWorks'},
+  // ツールのタグは全言語で同じ（みんなの予測を1か所で見られるように）
+  tool:{ja:TOOL_TAG, zhs:TOOL_TAG, zht:TOOL_TAG, en:TOOL_TAG, ko:TOOL_TAG},
+  // 公式の二次創作企画のタグ。募集要項にある組み合わせ（日本語版・繁体字版／英語版）だけを使う
+  fan:{ja:'#異病偵探同人', zhs:'#異病偵探同人', zht:'#異病偵探同人', en:'#PsychoSleuthFanWorks', ko:'#PsychoSleuthFanWorks'},
+  fanGame:{ja:'#異病偵探', zhs:'#異病偵探', zht:'#異病偵探', en:'#PsychoSleuth', ko:'#PsychoSleuth'},
 };
 /* ================= 韓国語 ================= */
 T.ko = {
@@ -659,7 +663,7 @@ T.ko = {
   foot3:'예측 내용은 사용 중인 기기와 공유 링크 안에만 저장됩니다.',
 };
 { const KO={lyle:'라일', lena:'레나', eirys:'모토', fayse:'페이스', raze:'라이카', silas:'사모리', cotari:'코타리에', hyper:'하이퍼', elian:'마히로', kizuna:'키즈나', alice:'앨리스', dada:'다다'}; CAST.forEach(c=>c.ko=KO[c.id]); }
-TAG.game.ko='#사이코슬루스'; TAG.tool.ko='#사이코슬루스선발예측'; TAG.fan.ko='#사이코슬루스팬아트';
+TAG.game.ko='#사이코슬루스';
 
 /* ================= 追加機能の文言（カードの形・大きく表示・比べる・レビュー・配信） ================= */
 const TX = {
@@ -926,9 +930,9 @@ function renderCompare(theirs, payload){ const box=$('cmpBox'), mine=S.sealedAt?
   $('cmpPost').onclick=()=>openIntent('https://x.com/intent/post?text='+encodeURIComponent(t('cmp_post')(theirs.name, r.rate??0)+'\n'+tagList().join(' '))+'&url='+encodeURIComponent(SITE_URL||(location.origin+location.pathname)));
   try{localStorage.removeItem(CMP);}catch(e){}
 }
-function tagList(){ const out=[]; if(tagOn.game) out.push(TAG.game[lang]); if(tagOn.tool) out.push(TAG.tool[lang]); if(tagOn.alt) out.push(lang==='en'?TAG.game.ja:TAG.game.en); if(tagOn.fan) out.push(TAG.fan[lang]); return [...new Set(out)]; }
+function tagList(){ const out=[]; if(tagOn.game) out.push(TAG.game[lang]); if(tagOn.tool) out.push(TAG.tool[lang]); if(tagOn.alt) out.push(lang==='en'?TAG.game.ja:TAG.game.en); if(tagOn.fan) out.push(TAG.fanGame[lang], TAG.fan[lang]); return [...new Set(out)]; }
 function renderTags(){ const alt = lang==='en'?TAG.game.ja:TAG.game.en;
-  $('tagsel').innerHTML=[['game',TAG.game[lang]],['tool',TAG.tool[lang]],['alt',alt],['fan',TAG.fan[lang]]].map(([k,v])=>`<button type="button" data-tag="${k}" class="${tagOn[k]?'on':''}">${v}</button>`).join('')+`<small>${TAG.fan[lang]}：${t('tag_fan')}</small>`; }
+  $('tagsel').innerHTML=[['game',TAG.game[lang]],['tool',TAG.tool[lang]],['alt',alt],['fan',TAG.fanGame[lang]+' '+TAG.fan[lang]]].map(([k,v])=>`<button type="button" data-tag="${k}" class="${tagOn[k]?'on':''}">${v}</button>`).join('')+`<small>${TAG.fanGame[lang]} ${TAG.fan[lang]}：${t('tag_fan')}</small>`; }
 $('tagsel').onclick=e=>{ const b=e.target.closest('[data-tag]'); if(!b) return; e.preventDefault(); tagOn[b.dataset.tag]=!tagOn[b.dataset.tag]; renderTags(); };
 $('inName').oninput=e=>{ S.name=e.target.value.trim(); save(); queueCard(); };
 $('inNote').oninput=e=>{ S.note=e.target.value.trim(); save(); queueCard(); };
@@ -966,7 +970,9 @@ function rite(){
 const K = {bg:'#0a0d13', panel:'#11151d', line:'#e9eef2', text:'#f2f5f7', dim:'#8b95a5', plate1:'#f3f5f7', plate2:'#c4cad3', ink:'#12151b', mint:'#3be8c4', pink:'#ff3ea5'};
 const fontJP = L => L==='ko' ? '"Noto Sans KR","Noto Sans JP",sans-serif' : L==='zhs' ? '"Noto Sans SC","Noto Sans JP",sans-serif' : L==='zht' ? '"Noto Sans TC","Noto Sans JP",sans-serif' : '"Noto Sans JP","Noto Sans SC",sans-serif';
 const TECH = '"Chakra Petch","Noto Sans JP",sans-serif';
-async function ensureFonts(L, text){ const f=fontJP(L).split(',')[0]; try{ await Promise.all([document.fonts.load(`900 40px ${f}`,text), document.fonts.load(`700 40px ${f}`,text), document.fonts.load(`500 20px ${f}`,text), document.fonts.load(`900 40px "Noto Sans JP"`,text), document.fonts.load(`700 30px "Chakra Petch"`,'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/.:'), document.fonts.load(`500 20px "Chakra Petch"`,'ABC')]); }catch(e){} }
+async function ensureFonts(L, text){ const f=fontJP(L).split(',')[0]; try{ await Promise.all([document.fonts.load(`900 40px ${f}`,text), document.fonts.load(`700 40px ${f}`,text), document.fonts.load(`500 20px ${f}`,text), document.fonts.load(`900 40px "Noto Sans JP"`,text), document.fonts.load(`500 20px "Noto Sans JP"`,TOOL_TAG), document.fonts.load(`700 30px "Chakra Petch"`,'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/.:'), document.fonts.load(`500 20px "Chakra Petch"`,'ABC')]); }catch(e){} }
+const FJ = '"Noto Sans JP",sans-serif';
+function drawTags(x,L,px,py,size,font){ const a=TAG.game[L]+'  '; x.font=`500 ${size}px ${font}`; x.fillText(a,px,py); const w=x.measureText(a).width; x.font=`500 ${size}px ${FJ}`; x.fillText(TOOL_TAG,px+w,py); }
 function fit(x,text,maxW,size,font,weight){ let s=size; do{ x.font=`${weight} ${s}px ${font}`; if(x.measureText(text).width<=maxW) break; s-=1; }while(s>10); return s; }
 function plate(x, px, py, w, h, text, font, accent){
   const g=x.createLinearGradient(px,0,px+w,0); g.addColorStop(0,K.plate1); g.addColorStop(1,K.plate2);
@@ -1042,7 +1048,7 @@ async function drawCardTall(cv, s, o={}){
   x.fillStyle=K.text; const as=fit(x,tt('card_answer'),rw,30,JP,900); x.font=`900 ${as}px ${JP}`; x.fillText(tt('card_answer'),rx,by+40);
   x.fillStyle=K.mint; const s2=fit(x,tt('card_steam'),rw,17,JP,700); x.font=`700 ${s2}px ${JP}`; x.fillText(tt('card_steam'),rx,by+72);
   x.fillStyle=K.pink; const f2=fit(x,tt('card_foot'),rw,15,JP,700); x.font=`700 ${f2}px ${JP}`; x.fillText(tt('card_foot'),rx,by+108);
-  x.fillStyle=K.dim; const tg=TAG.game[L]+'  '+TAG.tool[L], t2=fit(x,tg,rw,13,JP,500); x.font=`500 ${t2}px ${JP}`; x.fillText(tg,rx,by+134);
+  x.fillStyle=K.dim; const tg=TAG.game[L]+'  '+TAG.tool[L], t2=fit(x,tg,rw,13,JP,500); drawTags(x,L,rx,by+134,t2,JP);
   if(!s.sealedAt){ x.save(); x.globalAlpha=.13; x.translate(W/2,H/2+40); x.rotate(-12*Math.PI/180); x.fillStyle=K.text; x.font=`900 150px ${JP}`; x.textAlign='center'; x.fillText(tt('card_unsealed'),0,50); x.restore(); }
 }
 async function drawCard(cv, s, o={}){
@@ -1078,7 +1084,7 @@ async function drawCard(cv, s, o={}){
   x.fillStyle=K.text; const as=fit(x,tt('card_answer'),LW,31,JP,900); x.font=`900 ${as}px ${JP}`; x.fillText(tt('card_answer'),LX,H-128);
   x.fillStyle=K.mint; const s2=fit(x,tt('card_steam'),LW,18,JP,700); x.font=`700 ${s2}px ${JP}`; x.fillText(tt('card_steam'),LX,H-98);
   x.fillStyle=K.pink; const fs2=fit(x,tt('card_foot'),LW,16,JP,700); x.font=`700 ${fs2}px ${JP}`; x.fillText(tt('card_foot'),LX,H-62);
-  x.fillStyle=K.dim; x.font=`500 14px ${JP}`; x.fillText(TAG.game[L]+'  '+TAG.tool[L],LX,H-40);
+  x.fillStyle=K.dim; drawTags(x,L,LX,H-40,14,JP);
 
   drawGroups(x,s,L,452,W-58,74,(H-74-52-44*2)/3,44);
   if(!s.sealedAt){ x.save(); x.globalAlpha=.13; x.translate(W/2+200,H/2); x.rotate(-12*Math.PI/180); x.fillStyle=K.text; x.font=`900 170px ${JP}`; x.textAlign='center'; x.fillText(tt('card_unsealed'),0,56); x.restore(); }
