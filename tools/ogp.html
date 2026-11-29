@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>リンクのプレビュー画像を作り直す</title>
+<style>
+body{margin:0;padding:24px;background:#0a0d13;color:#f2f5f7;font-family:sans-serif;line-height:1.7}
+a{color:#3be8c4}
+#out{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px;margin-top:18px}
+#out img{width:100%;display:block;border:1px solid rgba(233,238,242,.3)}
+#frame{position:absolute;left:-9999px;width:1200px;height:800px;border:0}
+</style>
+</head>
+<body>
+<h1 style="font-size:18px;margin:0 0 6px">リンクのプレビュー画像（1200×630）を作り直す</h1>
+<p style="margin:0;font-size:13px;color:#8b95a5">
+  題名・導入文・キャラクターを変えたあとに開くページです。ツール本体（../index.html）の文言とアイコンから、5言語ぶんの画像を描きます。<br>
+  画像の下のリンクから保存して、リポジトリのいちばん上の階層に同じ名前で置いてください。<br>
+  ファイルを直接開くと動きません。<code>python -m http.server</code> などで手元にサーバーを立てて開いてください。
+</p>
+<div id="out"></div>
+<iframe id="frame" src="../index.html"></iframe>
+<script>
+'use strict';
+// ツール本体の中で実行する描画の処理（本体の T・CAST・ICON・描画用の関数をそのまま使う）
+const DRAW = `(async function(L){
+  const W=1200,H=630, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d');
+  const JP=fontJP(L), tt=k=>T[L][k];
+  const lines=tt('catch').split(/<br\\s*\\/?>/).map(v=>v.replace(/<[^>]+>/g,''));
+  const title=L==='en'?tt('title').toUpperCase():tt('title');
+  await ensureFonts(L, title+tt('title_sub')+lines.join('')+tt('warn')+tt('tag'));
+  x.fillStyle=K.bg; x.fillRect(0,0,W,H);
+  let g=x.createRadialGradient(W*.92,-40,0,W*.92,-40,640); g.addColorStop(0,'rgba(59,232,196,.24)'); g.addColorStop(1,'rgba(59,232,196,0)'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(-40,H+40,0,-40,H+40,520); g.addColorStop(0,'rgba(255,62,165,.14)'); g.addColorStop(1,'rgba(255,62,165,0)'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(255,255,255,.022)'; x.lineWidth=2; for(let d=-H; d<W; d+=11){ x.beginPath(); x.moveTo(d,H); x.lineTo(d+H,0); x.stroke(); }
+  brackets(x,20,20,W-40,H-40,K.line,30);
+  // 「非公式」の札
+  x.font='900 22px '+JP; const bw=x.measureText(tt('tag')).width+52;
+  x.fillStyle=K.pink; x.beginPath(); x.moveTo(64,58); x.lineTo(64+bw,58); x.lineTo(64+bw-12,94); x.lineTo(64,94); x.closePath(); x.fill();
+  x.fillStyle='#12060d'; x.textBaseline='middle'; x.fillText(tt('tag'),80,77); x.textBaseline='alphabetic';
+  x.fillStyle=K.dim; x.font='500 18px '+TECH; x.fillText('PSYCHO-SLEUTH  FAN MADE TOOL',64+bw+18,84);
+  // 題名
+  const tf=L==='en'?TECH:JP, tw=L==='en'?700:900, ts=fit(x,title,W-128,104,tf,tw); x.font=tw+' '+ts+'px '+tf;
+  x.fillStyle=K.pink; x.fillText(title,59,214); x.fillStyle=K.mint; x.fillText(title,69,214); x.fillStyle=K.text; x.fillText(title,64,214);
+  x.fillStyle=K.line; x.fillRect(64,246,44,2); x.fillStyle=K.text; x.font='700 26px '+JP; x.letterSpacing=L==='en'?'3px':'8px'; x.fillText(tt('title_sub'),124,256); x.letterSpacing='0px';
+  // 導入文
+  x.fillStyle=K.line; x.fillRect(64,292,4,84);
+  const cs=Math.min(fit(x,lines[0],W-160,34,JP,900), fit(x,lines[1]||'',W-160,34,JP,900)); x.font='900 '+cs+'px '+JP;
+  x.fillStyle='#c9d0d9'; x.fillText(lines[0],86,322); x.fillStyle=K.mint; x.fillText(lines[1]||'',86,368);
+  // キャラクター
+  const n=CAST.length, cw=(W-128)/n, isz=Math.min(cw-6,110);
+  CAST.forEach((c,i)=>{ if(ICON[c.id]) x.drawImage(ICON[c.id],64+i*cw+(cw-isz)/2,408,isz,isz); });
+  x.fillStyle=K.pink; const ws=fit(x,tt('warn'),W-128,22,JP,700); x.font='700 '+ws+'px '+JP; x.fillText(tt('warn'),64,H-58);
+  return cv.toDataURL('image/png');
+})`;
+const FILES = {ja:'ogp.png', zhs:'ogp-zh-hans.png', zht:'ogp-zh-hant.png', en:'ogp-en.png', ko:'ogp-ko.png'};
+document.getElementById('frame').addEventListener('load', async e=>{
+  const w=e.target.contentWindow;
+  await new Promise(r=>setTimeout(r,1500)); // アイコンの読み込みを待つ
+  for(const L of Object.keys(FILES)){
+    const url=await w.eval(DRAW)(L);
+    const box=document.createElement('div');
+    box.innerHTML=`<img alt=""><div><a download="${FILES[L]}">${FILES[L]} を保存</a></div>`;
+    box.querySelector('img').src=url; box.querySelector('a').href=url;
+    document.getElementById('out').appendChild(box);
+  }
+});
+</script>
+</body>
+</html>

@@ -83,6 +83,20 @@ html[lang=en] .logo .t{font-family:var(--tech);font-size:clamp(26px,5.2vw,44px);
 .info dt,.info dd{margin:0;padding:7px 0;border-bottom:1px solid rgba(233,238,242,.14)}
 .info dt{color:var(--dim)} .info dd{font-weight:700}
 .info .links{display:flex;gap:8px;flex-wrap:wrap}
+.media{display:grid;gap:12px;margin:4px 0 16px}
+.pv{position:relative;aspect-ratio:16/9;background:#000;border:1px solid rgba(233,238,242,.28)}
+.pv button{all:unset;display:block;width:100%;height:100%;cursor:pointer;position:relative}
+.pv img{width:100%;height:100%;object-fit:cover;display:block;opacity:.86;transition:opacity .3s ease-out}
+.pv button:hover img,.pv button:focus-visible img{opacity:1}
+.pv button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.pv .play{position:absolute;left:50%;top:50%;width:74px;height:52px;margin:-26px 0 0 -37px;background:rgba(10,13,19,.88);border:1px solid var(--line);display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);transition:background .3s ease-out}
+.pv .play i{width:0;height:0;border-left:16px solid var(--mint);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px;transition:border-left-color .3s ease-out}
+.pv button:hover .play{background:var(--mint)} .pv button:hover .play i{border-left-color:#04140f}
+.pv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.steamw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.sw{height:190px;overflow:hidden}
+.sw iframe{width:100%;height:190px;border:0;display:block;background:#16202d;transform-origin:0 0}
+@media (max-width:640px){.steamw{grid-template-columns:1fr}}
 .info .note{color:var(--dim);font-size:12px;margin:14px 0 0}
 
 /* 枠 */
@@ -360,6 +374,9 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
           <button class="btn wide hot" id="shX" data-t="sh_x"></button>
           <button class="btn" id="shBsky" data-t="sh_bsky"></button>
           <button class="btn" id="shThreads" data-t="sh_threads"></button>
+          <button class="btn" id="shPlurk" data-t="sh_plurk" hidden></button>
+          <button class="btn" id="shFb" data-t="sh_fb" hidden></button>
+          <button class="btn wide" id="shWeibo" data-t="sh_weibo" hidden></button>
           <button class="btn" id="shSave" data-t="sh_save"></button>
           <button class="btn" id="shCopyImg" data-t="sh_copyimg"></button>
           <button class="btn" id="shText" data-t="sh_text"></button>
@@ -385,6 +402,13 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
     <div class="hud">
       <p class="blurb" data-t="i_blurb"></p>
       <dl id="infoDl"></dl>
+      <div class="media">
+        <div class="pv" id="pv"><button type="button" id="pvBtn"><img src="https://i.ytimg.com/vi/iOMIUa27Daw/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play"><i></i></span></button></div>
+        <div class="steamw" id="steamBox">
+          <div class="sw"><iframe id="steamW" title="Steam: Psycho-Sleuth" loading="lazy" scrolling="no"></iframe></div>
+          <div class="sw"><iframe id="steamD" title="Steam: Psycho-Sleuth Demo" loading="lazy" scrolling="no"></iframe></div>
+        </div>
+      </div>
       <div class="links">
         <a class="btn hot" target="_blank" rel="noopener" href="https://store.steampowered.com/app/3432860/" data-t="l_steam"></a>
         <a class="btn" target="_blank" rel="noopener" href="https://store.steampowered.com/app/3753800" data-t="l_demo"></a>
@@ -418,6 +442,7 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
   <div data-t="foot3"></div>
   <div class="links">
     <a target="_blank" rel="noopener" href="https://x.com/PHOSEPO_INC/status/2123767038732833149" data-t="l_chibi"></a>
+    <a target="_blank" rel="noopener" href="https://github.com/Subara3/psycho-sleuth-senbatsu-yosoku-fanmade" data-t="l_src"></a>
   </div>
 </footer>
 </div>
@@ -495,7 +520,7 @@ ja:{
   i_note:'この欄は、公式が公開している情報をファンがまとめたものです。最新の情報はSteamのストアページでご確認ください。',
   l_steam:'Steamストアページ', l_demo:'体験版（無料）', l_pv:'トレーラーを見る', l_x:'公式X', l_chibi:'アイコンの配布元',
   foot1:'このツールは『病能探偵』のファンが個人で制作した非公式のものです。開発元・販売元とは一切関係ありません。',
-  foot2:'キャラクターのアイコンは、開発チームがXで「自由にダウンロードして使ってください」と配布している画像を使用しています。著作権は各権利者に帰属します。',
+  foot2:'キャラクターのアイコンは、開発チームがXで「ご希望の方はご自由にお使いください！」と配布している画像を使用しています。著作権は各権利者に帰属します。',
   foot3:'予測の内容は、お使いの端末と共有リンクの中にだけ保存されます。',
 },
 zhs:{
@@ -773,7 +798,22 @@ ko:{
 }};
 Object.keys(TS).forEach(l=>Object.assign(T[l], TS[l]));
 { const D={ja:'作成日', zhs:'制作日期', zht:'製作日期', en:'Made on', ko:'만든 날'}; Object.keys(D).forEach(l=>T[l].card_date=D[l]); }
+/* ================= 追加の共有先・動画の文言 ================= */
+const TM = {
+ja:{ sh_plurk:'Plurk に投稿', sh_fb:'Facebook でシェア', sh_weibo:'微博に投稿', pv_play:'トレーラーを再生する', l_src:'ソースコード' },
+zhs:{ sh_plurk:'发到 Plurk', sh_fb:'分享到 Facebook', sh_weibo:'发到微博', pv_play:'播放预告片', l_src:'源代码' },
+zht:{ sh_plurk:'發到 Plurk', sh_fb:'分享到 Facebook', sh_weibo:'發到微博', pv_play:'播放預告片', l_src:'原始碼' },
+en:{ sh_plurk:'Post on Plurk', sh_fb:'Share on Facebook', sh_weibo:'Post on Weibo', pv_play:'Play the trailer', l_src:'Source code' },
+ko:{ sh_plurk:'Plurk에 게시', sh_fb:'Facebook에 공유', sh_weibo:'Weibo에 게시', pv_play:'트레일러 재생', l_src:'소스 코드' },
+};
+Object.keys(TM).forEach(l=>Object.assign(T[l], TM[l]));
 const HTMLLANG = {ja:'ja', zhs:'zh-Hans', zht:'zh-Hant', en:'en', ko:'ko'};
+// 言語ごとの入口ページ。リンクを貼ったときのプレビュー（画像と説明）がその言語になる
+const LANGDIR = {ja:'', zhs:'zh-hans/', zht:'zh-hant/', en:'en/', ko:'ko/'};
+// その言語でよく使われている共有先だけを足す
+const EXTRA_SHARE = {zht:['shPlurk','shFb'], zhs:['shWeibo']};
+const STEAM_LANG = {ja:'japanese', zhs:'schinese', zht:'tchinese', en:'english', ko:'koreana'};
+const PV_ID = 'iOMIUa27Daw';
 
 /* ================= 状態 ================= */
 const LS = 'senbatsu-yosouki-v5';
@@ -810,7 +850,8 @@ function unb64u(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); return new TextDeco
 function packShare(){ return b64u(JSON.stringify({v:5,n:S.name,p:S.prog,c:S.note,m:S.memo?1:0,g:grpStr(S),o:oshiStr(S),sh:S.shape,t:S.sealedAt})); }
 function unpackShare(p){ const j=JSON.parse(unb64u(p)); if(j.v!==5||j.g.length!==N||j.o.length!==N) throw 0; const s=blank(); s.name=String(j.n).slice(0,20); s.prog=Math.min(5,Math.max(0,+j.p||0)); s.note=String(j.c||'').slice(0,40);
   s.grp=[...j.g].map(ch=>GROUPS.includes(ch)?ch:null); s.oshi=[...j.o].map(ch=>ch==='1'); s.memo=!!j.m; s.shape=j.sh==='t'?'t':'w'; s.sealedAt=+j.t; return s; }
-function shareUrl(){ return (SITE_URL || (location.origin+location.pathname)) + '#s=' + packShare(); }
+function siteUrl(){ return (SITE_URL || (location.origin+location.pathname.replace(/index\.html$/,''))) + LANGDIR[lang]; }
+function shareUrl(){ return siteUrl() + '#s=' + packShare(); }
 
 /* ================= 組み分け ================= */
 function faceHtml(i, pop){ const c=CAST[i]; return `<button class="fc ${S.oshi[i]?'oshi':''} ${pop===i?'pop':''}" data-i="${i}" data-o="${t('g').o}" draggable="true" style="${pop===undefined?`animation-delay:${i*25}ms`:(pop===i?'':'animation:none')}"><img src="assets/chibi/${c.id}.png" alt=""><span class="nm">${c[lang]}</span><span class="la">${lang==='en'?'':c.en}</span></button>`; }
@@ -907,7 +948,7 @@ function renderStats(){ if(!API_URL||!SHOW_STATS) return; const el=$('statsBody'
     <div class="slegend"><span style="--c:var(--mint)">${t('g').l}</span><span style="--c:#aab2be">${t('g').d}</span><span style="--c:var(--pink)">${t('g').w}</span></div>
     <p class="note">${t('stats_note')}</p>
     <div class="tools"><button class="btn small" id="statsPost">${t('stats_share')}</button></div>`;
-  $('statsPost').onclick=()=>openIntent('https://x.com/intent/post?text='+encodeURIComponent(t('stats_post')(n,CAST[tw][lang],pct('w',tw))+'\n'+tagList().join(' '))+'&url='+encodeURIComponent(SITE_URL||(location.origin+location.pathname)));
+  $('statsPost').onclick=()=>openIntent('https://x.com/intent/post?text='+encodeURIComponent(t('stats_post')(n,CAST[tw][lang],pct('w',tw))+'\n'+tagList().join(' '))+'&url='+encodeURIComponent(siteUrl()));
 }
 $('statsBody').addEventListener('click',e=>{ const b=e.target.closest('[data-sort]'); if(!b) return; statsSort=b.dataset.sort; renderStats(); });
 
@@ -927,7 +968,7 @@ function renderCompare(theirs, payload){ const box=$('cmpBox'), mine=S.sealedAt?
   box.innerHTML=`<span class="plate">${t('cmp_title')(who)}</span><div class="rate"><small>${t('cmp_rate')}</small><b>${r.rate===null?'—':r.rate}<i>%</i></b><small>${r.same} / ${r.both}</small></div>
     <div class="cmpgrid">${CAST.map((c,i)=>{ const q=r.rows[i]; return `<div class="cm ${q.ok?'ok':''}"><img src="assets/chibi/${c.id}.png" alt=""><b>${c[lang]}</b>${chip(q.x,who)}${chip(q.y,t('cmp_you'))}</div>`; }).join('')}</div>
     <div class="tools"><button class="btn small" id="cmpPost">${t('cmp_share')}</button></div><i class="notch"></i>`;
-  $('cmpPost').onclick=()=>openIntent('https://x.com/intent/post?text='+encodeURIComponent(t('cmp_post')(theirs.name, r.rate??0)+'\n'+tagList().join(' '))+'&url='+encodeURIComponent(SITE_URL||(location.origin+location.pathname)));
+  $('cmpPost').onclick=()=>openIntent('https://x.com/intent/post?text='+encodeURIComponent(t('cmp_post')(theirs.name, r.rate??0)+'\n'+tagList().join(' '))+'&url='+encodeURIComponent(siteUrl()));
   try{localStorage.removeItem(CMP);}catch(e){}
 }
 function tagList(){ const out=[]; if(tagOn.game) out.push(TAG.game[lang]); if(tagOn.tool) out.push(TAG.tool[lang]); if(tagOn.alt) out.push(lang==='en'?TAG.game.ja:TAG.game.en); if(tagOn.fan) out.push(TAG.fanGame[lang], TAG.fan[lang]); return [...new Set(out)]; }
@@ -1100,6 +1141,13 @@ const openIntent = u => window.open(u,'_blank','noopener');
 $('shX').onclick=async()=>{ await copyImage(); openIntent('https://x.com/intent/post?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(shareUrl())); };
 $('shBsky').onclick=async()=>{ await copyImage(); openIntent('https://bsky.app/intent/compose?text='+encodeURIComponent(shareText()+'\n'+shareUrl())); };
 $('shThreads').onclick=async()=>{ await copyImage(); openIntent('https://www.threads.net/intent/post?text='+encodeURIComponent(shareText()+'\n'+shareUrl())); };
+// Plurk は文字数に上限があるので、長くなるときは予測つきのリンクではなくツールのURLを付ける
+$('shPlurk').onclick=async()=>{ await copyImage(); const tx=shareText().replace(/\n/g,' '); const u=(tx.length+shareUrl().length<330)?shareUrl():siteUrl();
+  const coarse=matchMedia('(pointer:coarse)').matches; openIntent(coarse ? 'https://www.plurk.com/m/?qualifier=shares&content='+encodeURIComponent(u+' '+tx) : 'https://www.plurk.com/?qualifier=shares&status='+encodeURIComponent(u+' '+tx)); };
+// Facebook は文章をあらかじめ入れられない（付けられるのはタグ1つだけ）
+$('shFb').onclick=async()=>{ await copyImage(); const tg=tagList()[0]; openIntent('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(shareUrl())+(tg?'&hashtag='+encodeURIComponent(tg):'')); };
+// 微博のタグは「#タグ#」の形
+$('shWeibo').onclick=async()=>{ await copyImage(); const tg=tagList().map(v=>v+'#').join(' '); openIntent('https://service.weibo.com/share/share.php?url='+encodeURIComponent(shareUrl())+'&title='+encodeURIComponent(t('share_text')().replace(/\n/g,' ')+(tg?' '+tg:''))); };
 $('shCopyImg').onclick=()=>copyImage();
 $('shSave').onclick=async()=>{ const b=await cardBlob(); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=`senbatsu-yosoku-${fmtDay(S.sealedAt||Date.now()).replace(/\./g,'')}.png`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); toast(t('saved')); };
 $('shLink').onclick=async()=>{ try{ await navigator.clipboard.writeText(shareUrl()); toast(t('copied_link')); }catch(e){ toast(shareUrl()); } };
@@ -1124,7 +1172,18 @@ function applyLang(){
   document.title=`${t('title')}｜${t('game')} ${t('tag')}`;
   $('infoDl').innerHTML=t('i').map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
   $('stList').innerHTML=t('st').map(v=>`<li>${v}</li>`).join('');
+  ['shPlurk','shFb','shWeibo'].forEach(id=>{ $(id).hidden=!(EXTRA_SHARE[lang]||[]).includes(id); });
+  $('pvBtn')?.setAttribute('aria-label',t('pv_play'));
+  [['steamW','3432860'],['steamD','3753800']].forEach(([id,app])=>{ const u=`https://store.steampowered.com/widget/${app}/?l=${STEAM_LANG[lang]}`; if($(id).dataset.u!==u){ $(id).dataset.u=u; $(id).src=u; } });
 }
+// Steam のウィジェットは幅が狭いと文字が重なるので、狭いときは 480px ぶんの幅で描かせて縮める
+const SW_MIN = 480;
+function fitSteam(){ document.querySelectorAll('.sw').forEach(w=>{ const f=w.firstElementChild, cw=w.clientWidth; if(!cw) return;
+  if(cw<SW_MIN){ const k=cw/SW_MIN; f.style.width=SW_MIN+'px'; f.style.transform=`scale(${k})`; w.style.height=Math.round(190*k)+'px'; }
+  else { f.style.width=''; f.style.transform=''; w.style.height=''; } }); }
+if(window.ResizeObserver) new ResizeObserver(fitSteam).observe($('steamBox'));
+// トレーラーは、押されたときにだけ YouTube の埋め込みを読み込む
+$('pvBtn').onclick=()=>{ $('pv').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${PV_ID}?autoplay=1&rel=0&hl=${HTMLLANG[lang]}" title="Psycho-Sleuth trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; };
 $('langs').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; lang=b.dataset.l; try{localStorage.setItem(LS+'-lang',lang);}catch(e){} applyLang(); route(); };
 function renderAll(first){ renderBoard(first?undefined:-1); renderSide(); queueCard(); renderStats(); }
 function route(first){
