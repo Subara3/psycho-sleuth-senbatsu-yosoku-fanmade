@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>選抜予測メーカー｜病能探偵 非公式ファンメイド</title>
+<meta name="description" content="『病能探偵』の12人の病能者を「生き残る」「脱落する」「狼」で予測して、1枚の画像に。ファンメイドの非公式ツールです。">
+<meta property="og:title" content="選抜予測メーカー｜病能探偵 非公式ファンメイド">
+<meta property="og:description" content="誰が選抜を生き残り、誰が脱落するのか。予測できるのは、病能探偵を遊ぶ前だけ！">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://subara3.github.io/senbatsu-yosoku/">
+<meta property="og:image" content="https://subara3.github.io/senbatsu-yosoku/ogp.png">
+<meta property="og:site_name" content="選抜予測メーカー（病能探偵 非公式ファンメイド）">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%230a0d13%27/%3E%3Cpath d=%27M4 11V4h7M21 4h7v7M28 21v7h-7M11 28H4v-7%27 fill=%27none%27 stroke=%27%23e9eef2%27 stroke-width=%272%27/%3E%3Crect x=%2711%27 y=%2711%27 width=%2710%27 height=%2710%27 fill=%27%233be8c4%27/%3E%3C/svg%3E">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+SC:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0d13; --panel:#11151d; --panel2:#171c26; --line:#e9eef2; --soft:rgba(233,238,242,.28);
+  --text:#f2f5f7; --dim:#8b95a5; --plate1:#f3f5f7; --plate2:#c4cad3; --plateink:#12151b;
+  --mint:#3be8c4; --pink:#ff3ea5;
+  --jp:"Noto Sans JP","Noto Sans SC","Noto Sans TC",sans-serif; --tech:"Chakra Petch","Noto Sans JP",sans-serif;
+}
+html[lang=zh-Hans]{--jp:"Noto Sans SC","Noto Sans JP",sans-serif}
+html[lang=zh-Hant]{--jp:"Noto Sans TC","Noto Sans JP",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  color:var(--text); font-family:var(--jp); font-weight:500; font-size:14.5px; line-height:1.7; overflow-x:hidden;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(900px 520px at 88% -8%, rgba(59,232,196,.13), transparent 70%),
+    radial-gradient(700px 420px at -6% 104%, rgba(255,62,165,.07), transparent 70%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.018) 0 2px, transparent 2px 8px);
+  background-attachment:fixed;
+}
+button,input{font:inherit;color:inherit}
+a{color:var(--mint)}
+[hidden]{display:none!important}
+.tech{font-family:var(--tech);letter-spacing:.14em;text-transform:uppercase}
+
+/* 上の帯 */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 16px;border-bottom:1px solid var(--soft);font-size:12.5px;background:rgba(10,13,19,.8)}
+.top .tag{background:var(--pink);color:#12060d;font-weight:900;padding:1px 14px 1px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);margin-right:10px;letter-spacing:.1em}
+.top .note{color:var(--dim)}
+.langs{display:flex;gap:4px}
+.langs button{background:none;border:1px solid var(--soft);padding:1px 10px;cursor:pointer;font-size:12px;color:var(--dim);transition:all .25s ease-out}
+.langs button.on{background:var(--plate1);color:var(--plateink);border-color:var(--plate1);font-weight:700}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 90px}
+
+/* 題字 */
+.mast{padding:30px 0 24px;display:grid;grid-template-columns:1fr;gap:24px}
+.logo{margin:0;line-height:1;animation:rise .45s ease-out both}
+.logo .t{display:block;font-weight:900;font-size:clamp(30px,6vw,52px);letter-spacing:.04em;position:relative;text-shadow:-3px 0 var(--pink),3px 0 var(--mint);animation:jit 5.5s steps(1) infinite}
+html[lang=en] .logo .t{font-family:var(--tech);font-size:clamp(26px,5.2vw,44px);letter-spacing:.02em;text-transform:uppercase}
+.logo .s{display:flex;align-items:center;gap:14px;margin-top:10px;font-weight:700;letter-spacing:.4em;font-size:12px}
+.logo .s::before,.logo .s::after{content:"";height:1px;width:38px;background:var(--line)}
+@keyframes jit{0%,91%,100%{text-shadow:-3px 0 var(--pink),3px 0 var(--mint);transform:none}92%{text-shadow:-7px 0 var(--pink),7px 0 var(--mint);transform:translateX(3px) skewX(-4deg)}94%{text-shadow:6px 0 var(--pink),-6px 0 var(--mint);transform:translateX(-2px)}96%{text-shadow:-2px 0 var(--pink),2px 0 var(--mint);transform:none}}
+.lead{animation:rise .45s .08s ease-out both;border-left:3px solid var(--line);padding-left:18px}
+.lead .catch{font-weight:900;font-size:clamp(15.5px,1.8vw,19px);line-height:1.6;margin:0 0 8px;word-break:keep-all;overflow-wrap:anywhere}
+.lead .catch em{font-style:normal;color:var(--mint)}
+.lead p{margin:0 0 4px;color:var(--dim);font-size:13.5px}
+
+/* ファンメイドの注意書き */
+.warnbar{display:grid;grid-template-columns:auto 1fr;gap:0;margin:0 0 34px;border:1px solid var(--pink);background:rgba(255,62,165,.08);animation:rise .45s .12s ease-out both}
+.warnbar .k{background:var(--pink);color:#12060d;font-family:var(--tech);font-weight:700;letter-spacing:.1em;font-size:10.5px;writing-mode:vertical-rl;text-align:center;padding:8px 5px}
+.warnbar .b{padding:9px 14px;align-self:center}
+.warnbar strong{display:block;font-weight:900;font-size:clamp(14.5px,1.7vw,18px);letter-spacing:.04em;line-height:1.5}
+.warnbar span{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+/* 手書きメモ・タグ */
+.tagsel{display:flex;gap:6px;flex-wrap:wrap}
+.tagsel button{background:rgba(10,13,19,.9);border:1px solid var(--soft);color:var(--dim);padding:3px 10px;font-size:12.5px;cursor:pointer;transition:all .25s ease-out}
+.tagsel button.on{border-color:var(--mint);color:var(--mint)}
+.tagsel small{flex-basis:100%;color:var(--dim);font-size:11px;margin-top:2px}
+/* 作品情報 */
+.info{margin-top:64px}
+.info .hud{padding:22px 22px 26px}
+.info .blurb{font-weight:700;font-size:14px;margin:0 0 16px;max-width:46em}
+.info dl{display:grid;grid-template-columns:8em 1fr;gap:0;margin:0 0 16px;font-size:13.5px}
+.info dt,.info dd{margin:0;padding:7px 0;border-bottom:1px solid rgba(233,238,242,.14)}
+.info dt{color:var(--dim)} .info dd{font-weight:700}
+.info .links{display:flex;gap:8px;flex-wrap:wrap}
+.info .note{color:var(--dim);font-size:12px;margin:14px 0 0}
+
+/* 枠 */
+.hud{position:relative;border:1px solid rgba(233,238,242,.72);background:rgba(15,19,27,.86);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.028) 0 2px,transparent 2px 7px)}
+.hud::before,.hud::after{content:"";position:absolute;top:-3px;width:5px;height:5px;background:var(--line)}
+.hud::before{left:-3px}.hud::after{right:-3px}
+.hud>.notch{position:absolute;right:-1px;bottom:-5px;width:34%;height:9px;background:var(--bg);border-top:3px solid var(--line);clip-path:polygon(10px 0,100% 0,100% 100%,0 100%);pointer-events:none}
+.plate{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--plate1),var(--plate2));color:var(--plateink);font-weight:900;padding:5px 34px 5px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);letter-spacing:.08em}
+.plate::before{content:"";border:6px solid transparent;border-top:9px solid var(--plateink);border-bottom:0}
+h2.sec{display:flex;align-items:baseline;gap:14px;margin:0 0 12px;font-size:17px;font-weight:900;letter-spacing:.08em;flex-wrap:wrap}
+h2.sec .no{font-family:var(--tech);color:var(--mint);font-size:15px;letter-spacing:.2em}
+h2.sec .en{font-family:var(--tech);color:var(--dim);font-size:11px;letter-spacing:.24em;font-weight:500}
+.hint{color:var(--dim);font-size:13px;margin:0 0 12px}
+
+/* 筆（どの組に入れるか） */
+.brushes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px;position:sticky;top:0;z-index:6;background:var(--bg);padding:6px 0}
+.brush{position:relative;background:rgba(15,19,27,.9);border:1px solid var(--soft);padding:9px 12px 7px;cursor:pointer;text-align:left;transition:all .25s ease-out}
+.brush b{display:block;font-weight:900;font-size:14.5px;letter-spacing:.06em}
+.brush .tech{font-size:10px;color:var(--dim)}
+.brush .n{position:absolute;right:10px;top:8px;font-family:var(--tech);font-weight:700;font-size:17px}
+.brush::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--c);transform:scaleX(.18);transform-origin:left;transition:transform .3s ease-out}
+.brush:hover{border-color:var(--line)}
+.brush.on{background:linear-gradient(90deg,var(--plate1),var(--plate2));color:var(--plateink);border-color:var(--plate1)}
+.brush.on .tech{color:#4b5563}.brush.on::after{transform:scaleX(1)}
+.say{font-weight:700;font-size:13.5px;margin:6px 0 20px;min-height:1.7em}
+.say b{color:var(--mint)}
+
+/* 盤 */
+.board{display:grid;grid-template-columns:5fr 7fr;gap:26px;align-items:start}
+.board:has(#poolZone[hidden]){grid-template-columns:1fr}
+@media (max-width:900px){.board{grid-template-columns:1fr}}
+.zone{padding:30px 14px 16px;min-height:120px;transition:border-color .25s ease-out,background-color .25s ease-out}
+.zone>.plate{position:absolute;left:14px;top:-14px;font-size:13.5px}
+.zone>.cnt{position:absolute;right:14px;top:6px;font-family:var(--tech);font-size:12px;color:var(--dim);letter-spacing:.16em}
+.zone[data-g=l]{border-color:var(--mint)} .zone[data-g=w]{border-color:var(--pink)}
+.zone.over{background-color:rgba(59,232,196,.1)}
+.groups{display:grid;gap:30px}
+.faces{display:flex;flex-wrap:wrap;gap:8px}
+.faces:empty::after{content:attr(data-empty);color:var(--dim);font-size:13px;padding:14px 4px}
+.fc{position:relative;width:94px;padding:7px 4px 5px;text-align:center;cursor:pointer;border:none;transition:transform .2s ease-out,filter .25s ease-out;animation:rise .35s ease-out both;
+  background:
+   linear-gradient(var(--line),var(--line)) left top/11px 1px no-repeat, linear-gradient(var(--line),var(--line)) left top/1px 11px no-repeat,
+   linear-gradient(var(--line),var(--line)) right top/11px 1px no-repeat, linear-gradient(var(--line),var(--line)) right top/1px 11px no-repeat,
+   linear-gradient(var(--line),var(--line)) left bottom/11px 1px no-repeat, linear-gradient(var(--line),var(--line)) left bottom/1px 11px no-repeat,
+   linear-gradient(var(--line),var(--line)) right bottom/11px 1px no-repeat, linear-gradient(var(--line),var(--line)) right bottom/1px 11px no-repeat,
+   #141922}
+.fc:hover{transform:translateY(-3px)}
+.fc img{width:76px;height:76px;display:block;margin:0 auto;pointer-events:none}
+.fc .nm{display:block;font-weight:900;font-size:14.5px;line-height:1.25;white-space:nowrap}
+.fc .la{display:block;font-family:var(--tech);font-size:9.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.fc .la:empty{display:none}
+.fc.oshi::after{content:attr(data-o);position:absolute;right:-5px;top:-7px;background:var(--plate1);color:var(--plateink);font-weight:900;font-size:11px;padding:0 9px 0 6px;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.zone[data-g=d] .fc img{filter:grayscale(1) brightness(.8)}
+.fc.pop{animation:pop .3s ease-out both}
+@keyframes pop{0%{transform:scale(.7);opacity:.2}70%{transform:scale(1.07)}100%{transform:none;opacity:1}}
+.locked .fc,.locked .brush{pointer-events:none}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0;align-items:center}
+
+/* 仕上げ */
+.finish{display:grid;grid-template-columns:7fr 5fr;gap:30px;margin-top:56px;align-items:start}
+@media (max-width:900px){.finish{grid-template-columns:1fr}}
+.cardbox{padding:8px}
+.cardbox canvas{display:block;width:100%;height:auto}
+.form{display:grid;gap:12px}
+.form label{font-size:12px;color:var(--dim);letter-spacing:.06em;display:grid;gap:5px}
+input[type=text]{background:rgba(10,13,19,.9);border:1px solid var(--soft);padding:9px 11px;width:100%;transition:border-color .25s ease-out;font-weight:700}
+input:focus{outline:none;border-color:var(--mint)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.seg button{background:rgba(10,13,19,.9);border:1px solid var(--soft);padding:6px 4px;cursor:pointer;font-size:12.5px;color:var(--dim);transition:all .25s ease-out}
+.seg button.on{background:linear-gradient(90deg,var(--plate1),var(--plate2));color:var(--plateink);border-color:var(--plate1);font-weight:700}
+.btn{background:rgba(10,13,19,.9);border:1px solid rgba(233,238,242,.72);color:var(--text);padding:8px 14px;cursor:pointer;letter-spacing:.04em;transition:all .25s ease-out;font-size:14px;font-weight:700;text-decoration:none;display:inline-block;text-align:center}
+.btn:hover{background:linear-gradient(90deg,var(--plate1),var(--plate2));color:var(--plateink)}
+.btn.small{padding:4px 11px;font-size:12.5px;font-weight:500}
+.btn.ghost{border-color:var(--soft);color:var(--dim)}
+.btn.primary{width:100%;background:linear-gradient(90deg,var(--plate1),var(--plate2));color:var(--plateink);border:none;font-weight:900;font-size:16px;letter-spacing:.24em;padding:12px 18px;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);box-shadow:inset 0 -4px 0 var(--mint)}
+.btn.primary:hover{text-shadow:-2px 0 var(--pink),2px 0 var(--mint);transform:translateY(-1px)}
+.btn.hot{background:var(--mint);color:#04140f;border-color:var(--mint)}
+.msg{font-size:12.5px;color:var(--pink);min-height:1.4em}
+.sealinfo{border-left:3px solid var(--mint);padding:2px 0 2px 12px;font-weight:700}
+.sealinfo b{font-family:var(--tech);color:var(--mint);letter-spacing:.14em;font-size:16px}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.share .wide{grid-column:1/-1}
+@media (pointer:coarse){ .share #shNative{order:-1;background:var(--mint);color:#04140f;border-color:var(--mint)} .share #shX{background:rgba(10,13,19,.9);color:var(--text);border-color:rgba(233,238,242,.72)} }
+
+/* 封印の演出 */
+.rite{position:fixed;inset:0;z-index:40;background:#05070b;display:grid;place-items:center;overflow:hidden;cursor:pointer;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px)}
+.rite .hd{position:absolute;top:7vh;left:0;right:0;text-align:center;font-family:var(--tech);letter-spacing:.5em;color:var(--mint);font-size:clamp(12px,1.4vw,16px)}
+.rite .st{width:min(1080px,92vw);display:grid;gap:3.2vh}
+.rite .rw{display:grid;grid-template-columns:minmax(120px,22%) 1fr;gap:18px;align-items:center;opacity:0}
+.rite .rw.in{animation:slide .4s ease-out forwards}
+.rite .rw .plate{font-size:clamp(14px,1.8vw,22px);justify-self:start}
+.rite .rw .fs{display:flex;gap:1vw;flex-wrap:wrap}
+.rite .rw .fs span{width:clamp(48px,7.4vw,104px);opacity:0;text-align:center;font-weight:900;font-size:clamp(10px,1.1vw,14px)}
+.rite .rw .fs span img{width:100%;display:block}
+.rite .rw.in .fs span{animation:pop .3s ease-out forwards}
+.rite .rw[data-g=d] img{filter:grayscale(1) brightness(.8)}
+.rite .rw[data-g=l] .plate{box-shadow:inset 0 -4px 0 var(--mint)} .rite .rw[data-g=w] .plate{box-shadow:inset 0 -4px 0 var(--pink)}
+@keyframes slide{0%{opacity:0;transform:translateX(-40px) skewX(-8deg);filter:blur(4px)}100%{opacity:1;transform:none;filter:none}}
+.rite.gl .st{animation:gl .28s steps(2) 1}
+@keyframes gl{0%{transform:translate(8px,-3px);filter:drop-shadow(-8px 0 var(--pink)) drop-shadow(8px 0 var(--mint))}50%{transform:translate(-6px,2px);filter:drop-shadow(6px 0 var(--pink)) drop-shadow(-6px 0 var(--mint))}100%{transform:none;filter:none}}
+.rite .lock{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.rite .lock .bx{position:relative;padding:3vh 6vw;text-align:center;opacity:0;background:rgba(5,7,11,.82)}
+.rite .lock.in .bx{animation:lockin .4s ease-out forwards}
+.rite .lock .bx::before,.rite .lock .bx::after{content:"";position:absolute;inset:0;border:2px solid var(--line);clip-path:polygon(0 0,40px 0,40px 2px,2px 2px,2px 40px,0 40px);}
+.rite .lock .bx::after{transform:rotate(180deg)}
+.rite .lock .big{font-weight:900;font-size:clamp(32px,7vw,80px);letter-spacing:.1em;text-shadow:-5px 0 var(--pink),5px 0 var(--mint);line-height:1.1}
+.rite .lock .no{font-family:var(--tech);color:var(--mint);letter-spacing:.3em;font-size:clamp(15px,2.2vw,26px);margin-top:8px}
+@keyframes lockin{0%{opacity:0;transform:scale(1.6);filter:blur(8px)}60%{opacity:1;transform:scale(.97);filter:none}100%{opacity:1;transform:none}}
+.rite .flash{position:absolute;inset:0;background:var(--mint);opacity:0;pointer-events:none}
+.rite .flash.go{animation:flash .45s ease-out}
+@keyframes flash{0%{opacity:.75}100%{opacity:0}}
+.rite.out{animation:fadeout .3s ease-out forwards}
+@keyframes fadeout{to{opacity:0}}
+
+/* 閲覧 */
+.viewer{max-width:1000px;margin:0 auto;padding:40px 0 0}
+.viewer .cardbox{margin:18px 0}
+.viewer .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ok{color:var(--mint);font-size:13px}
+
+footer{margin-top:64px;border-top:1px solid var(--soft);padding-top:16px;color:var(--dim);font-size:12px;display:grid;gap:6px}
+footer .links{display:flex;gap:16px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--plate1);color:var(--plateink);font-weight:700;padding:8px 18px;transition:all .25s ease-out;pointer-events:none;font-size:14px;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.ck{display:flex!important;gap:8px;align-items:flex-start;cursor:pointer;font-size:12.5px!important;color:var(--text)!important;letter-spacing:0!important}
+.ck input{margin-top:4px;accent-color:var(--mint)}
+.sidecol{padding-top:40px}
+@media (max-width:900px){.sidecol{padding-top:0}.finish{gap:18px}}
+@media (max-width:600px){
+  .wrap{padding:0 12px 70px}
+  .top{padding:5px 10px;font-size:11.5px}
+  .top .note{display:none}
+  .mast{padding:22px 0 18px;gap:16px}
+  .lead{padding-left:12px}
+  .logo .s{letter-spacing:.22em;font-size:11px;gap:8px}
+  .logo .s::before,.logo .s::after{width:18px}
+  .brushes{gap:4px;padding:5px 0}
+  .brush{padding:7px 7px 6px;display:flex;justify-content:space-between;align-items:center;gap:4px}
+  .brush b{font-size:12.5px;letter-spacing:0;white-space:nowrap}
+  .brush .tech{display:none}
+  .brush .n{position:static;font-size:14px}
+  .board{gap:24px}
+  .zone{padding:24px 8px 10px;min-height:92px}
+  .groups .zone>.cnt{display:none}
+  .faces{gap:6px}
+  .fc{width:calc(25% - 4.5px);padding:6px 2px 4px}
+  .fc img{width:100%;max-width:72px;height:auto;aspect-ratio:1}
+  .fc .nm{font-size:12.5px}
+  .fc .la{font-size:8.5px;letter-spacing:.08em}
+  .groups{gap:26px}
+  input[type=text]{font-size:16px}
+  .seg button{padding:9px 2px;font-size:12px}
+  .btn{padding:10px 8px;font-size:13px}
+  .btn.small{padding:6px 10px}
+  .info .hud{padding:16px 12px 20px}
+  .info dl{grid-template-columns:5.5em 1fr;font-size:12.5px}
+  .rite .rw{grid-template-columns:1fr;gap:8px}
+  .rite .rw .fs{gap:6px}
+  .rite .rw .fs span{width:calc((100% - 30px)/6)}
+  .rite .st{gap:2.4vh}
+  footer{font-size:11px}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <span><span class="tag" data-t="tag"></span><span class="note" data-t="ribbon"></span></span>
+  <span class="langs" id="langs">
+    <button data-l="ja">日本語</button><button data-l="zhs">简体中文</button><button data-l="zht">繁體中文</button><button data-l="en">English</button>
+  </span>
+</div>
+
+<div class="wrap">
+<main id="maker">
+  <header class="mast">
+    <h1 class="logo"><span class="t" data-t="title"></span><span class="s" data-t="title_sub"></span></h1>
+    <div class="lead">
+      <p class="catch" data-t="catch"></p>
+      <p data-t="lead1"></p>
+      <p data-t="lead2"></p>
+    </div>
+  </header>
+
+  <div class="warnbar"><div class="k">FAN MADE</div><div class="b"><strong data-t="warn"></strong><span data-t="warn_sub"></span></div></div>
+
+  <section id="bench">
+    <h2 class="sec"><span class="no">01</span><span data-t="sec1"></span><span class="en">SORT THE TWELVE</span></h2>
+    <div class="brushes" id="brushes"></div>
+    <div class="say" id="say"></div>
+    <div class="board">
+      <div class="hud zone" data-g="" id="poolZone"><span class="plate" data-t="pool"></span><span class="cnt" id="poolCnt"></span><div class="faces" id="pool"></div><i class="notch"></i></div>
+      <div class="groups" id="groups"></div>
+    </div>
+    <div class="tools" id="benchTools">
+      <button class="btn small ghost" id="btnDice" data-t="dice"></button>
+      <button class="btn small ghost" id="btnClear" data-t="clear"></button>
+    </div>
+  </section>
+
+  <section class="finish">
+    <div>
+      <h2 class="sec"><span class="no">02</span><span data-t="sec2"></span><span class="en">MAKE &amp; SHARE</span></h2>
+      <div class="hud cardbox"><canvas id="card" width="1600" height="900"></canvas><i class="notch"></i></div>
+    </div>
+    <aside class="sidecol">
+      <div class="form" id="form">
+        <label><span data-t="f_name"></span><input type="text" id="inName" maxlength="20" data-ph="f_name_ph"></label>
+        <label><span data-t="f_prog"></span><div class="seg" id="segProg"></div></label>
+        <label><span data-t="f_note"></span><input type="text" id="inNote" maxlength="40" data-ph="f_note_ph"></label>
+        <label class="ck"><input type="checkbox" id="ckMemo"><span data-t="f_memo"></span></label>
+        <button class="btn primary" id="btnSeal" data-t="seal"></button>
+        <div class="msg" id="sealMsg"></div>
+      </div>
+      <div id="sealed" hidden>
+        <div class="sealinfo"><span data-t="sealed_at"></span>　<span id="sealTime"></span><br><b id="sealNo"></b></div>
+        <div style="display:grid;gap:5px;font-size:12px;color:var(--dim);margin:12px 0 0"><span data-t="f_tags"></span><div class="tagsel" id="tagsel"></div></div>
+        <p class="hint" style="margin:10px 0" data-t="share_hint"></p>
+        <div class="share">
+          <button class="btn wide hot" id="shX" data-t="sh_x"></button>
+          <button class="btn" id="shBsky" data-t="sh_bsky"></button>
+          <button class="btn" id="shThreads" data-t="sh_threads"></button>
+          <button class="btn" id="shSave" data-t="sh_save"></button>
+          <button class="btn" id="shCopyImg" data-t="sh_copyimg"></button>
+          <button class="btn" id="shText" data-t="sh_text"></button>
+          <button class="btn" id="shLink" data-t="sh_link"></button>
+          <button class="btn wide" id="shNative" data-t="sh_native"></button>
+        </div>
+        <div class="tools">
+          <button class="btn small ghost" id="btnAgain" data-t="again"></button>
+          <button class="btn small ghost" id="btnReplay" data-t="replay"></button>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="info">
+    <h2 class="sec"><span class="no">03</span><span data-t="sec3"></span><span class="en">ABOUT THE GAME</span></h2>
+    <div class="hud">
+      <p class="blurb" data-t="i_blurb"></p>
+      <dl id="infoDl"></dl>
+      <div class="links">
+        <a class="btn hot" target="_blank" rel="noopener" href="https://store.steampowered.com/app/3432860/" data-t="l_steam"></a>
+        <a class="btn" target="_blank" rel="noopener" href="https://store.steampowered.com/app/3753800" data-t="l_demo"></a>
+        <a class="btn" target="_blank" rel="noopener" href="https://youtu.be/iOMIUa27Daw" data-t="l_pv"></a>
+        <a class="btn" target="_blank" rel="noopener" href="https://x.com/PHOSEPO_INC" data-t="l_x"></a>
+      </div>
+      <p class="note" data-t="i_note"></p>
+      <i class="notch"></i>
+    </div>
+  </section>
+</main>
+
+<main id="viewer" class="viewer" hidden>
+  <div class="warnbar" style="margin-bottom:26px"><div class="k">FAN MADE</div><div class="b"><strong data-t="warn"></strong></div></div>
+  <h2 class="sec"><span class="no">SEALED</span><span id="vTitle"></span></h2>
+  <p class="hint" id="vSub"></p>
+  <div class="hud cardbox"><canvas id="vcard" width="1600" height="900"></canvas><i class="notch"></i></div>
+  <p class="ok" id="vOk"></p>
+  <div class="cta">
+    <a class="btn primary" style="width:auto" href="./" data-t="v_make"></a>
+    <a class="btn" target="_blank" rel="noopener" href="https://store.steampowered.com/app/3432860/" data-t="v_steam"></a>
+  </div>
+</main>
+
+<footer>
+  <div data-t="foot1"></div>
+  <div data-t="foot2"></div>
+  <div data-t="foot3"></div>
+  <div class="links">
+    <a target="_blank" rel="noopener" href="https://x.com/PHOSEPO_INC/status/2123767038732833149" data-t="l_chibi"></a>
+  </div>
+</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+// 公開先のURL（共有リンクの先頭）。空なら今開いているURLを使う。
+const SITE_URL = '';
+
+// 発売前から公開されている12人だけを扱う（13人目は本編のネタバレになるので入れない）
+const CAST = [
+  {id:'lyle',  ja:'ライル',   zhs:'莱尔',   zht:'萊爾',   en:'Lyle'},
+  {id:'lena',  ja:'レナ',     zhs:'莱娜',   zht:'萊娜',   en:'Lena'},
+  {id:'eirys', ja:'モトウ',   zhs:'莫瞳',   zht:'莫瞳',   en:'Eirys'},
+  {id:'fayse', ja:'フェイス', zhs:'菲丝',   zht:'菲絲',   en:'Fayse'},
+  {id:'raze',  ja:'雷華',     zhs:'雷',     zht:'雷',     en:'Raze'},
+  {id:'silas', ja:'左守',     zhs:'守',     zht:'守',     en:'Silas'},
+  {id:'cotari',ja:'コタリエ', zhs:'科塔',   zht:'科塔',   en:'Cotari'},
+  {id:'hyper', ja:'ハイバ',   zhs:'亥珀',   zht:'亥珀',   en:'Hyper'},
+  {id:'elian', ja:'幻尋',     zhs:'真寻',   zht:'真尋',   en:'Elian'},
+  {id:'kizuna',ja:'絆',       zhs:'绊',     zht:'絆',     en:'Kizuna'},
+  {id:'alice', ja:'アリス',   zhs:'爱丽丝', zht:'愛麗絲', en:'Alice'},
+  {id:'dada',  ja:'ダダ',     zhs:'灰妲',   zht:'灰妲',   en:'DaDa'},
+];
+const N = CAST.length;
+const KANJI = ['','一','二','三','四','五'];
+const GROUPS = ['l','d','w'];                 // 生き残る / 脱落する / 狼
+const GEN = {l:'SURVIVES', d:'ELIMINATED', w:'WOLF', o:'CURIOUS'};
+const GCOL = {l:'#3be8c4', d:'#e9eef2', w:'#ff3ea5', o:'#e9eef2'};
+
+const T = {
+ja:{
+  tag:'非公式', ribbon:'『病能探偵』のファンが作った予測ツールです。',
+  title:'選抜予測メーカー', title_sub:'病能探偵 ファンメイド', game:'病能探偵',
+  warn:'※このツールはファンメイドです！　公式のツールではありません！',
+  warn_sub:'『病能探偵』が好きな個人が作りました。このツールについて、開発チームや販売元に問い合わせるのはご遠慮ください。',
+  catch:'誰が選抜を生き残り、<wbr>誰が脱落するのか。<br><em>予測できるのは、<wbr>病能探偵を遊ぶ前だけ！</em>',
+  lead1:'『病能探偵』の12人の病能者を「生き残る」「脱落する」「狼」で予測してみましょう。',
+  lead2:'想像を上回るめくるめく結末を、ぜひ、本編で確かめてください！（Steam販売中）',
+  sec1:'12人を予測する', sec2:'画像にして共有', sec3:'『病能探偵』について',
+  g:{l:'生き残る', d:'脱落する', w:'狼', o:'気になる'},
+  say:{l:'<b>生き残る</b>と思うキャラをタップ。', d:'<b>脱落する</b>と思うキャラをタップ。', w:'<b>狼</b>だと思うキャラをタップ。', o:'<b>気になる</b>キャラをタップ。どの枠にいるキャラでも選べます。'},
+  say_tip:'もう一度タップで取り消し。ドラッグでも動かせます。',
+  pool:'未定', empty:'まだ誰もいません', left:n=>`あと${n}人`,
+  f_name:'名前', f_name_ph:'カードに表示されます', f_prog:'いつの予測？', f_note:'ひとこと（任意）', f_note_ph:'例：おじさんは絶対に生き残る',
+  f_memo:'書き込み用の空欄をカードに入れる（保存したあと、ペイントなどで書き込めます）',
+  f_tags:'投稿に付けるタグ', tag_fan:'公式の二次創作企画のタグ',
+  prog:['プレイ前','体験版クリア','1章クリア','2章クリア','3章クリア','4章クリア'],
+  stamp:['プレイ前の予測','体験版クリア時点の予測','1章クリア時点の予測','2章クリア時点の予測','3章クリア時点の予測','4章クリア時点の予測'],
+  seal:'画像を作る', need_pick:'3人以上振り分けてください。', need_name:'名前を入力してください。',
+  sealed_at:'作成日時', sealed_big:'予測確定',
+  share_hint:'投稿画面に画像は自動で付きません。ボタンを押すと画像がコピーされるので、投稿画面で貼り付けてください。',
+  sh_x:'X にポスト', sh_bsky:'Bluesky に投稿', sh_threads:'Threads に投稿', sh_native:'画像つきで共有する', sh_save:'画像を保存', sh_copyimg:'画像をコピー', sh_link:'リンクをコピー', sh_text:'文章をコピー',
+  again:'予測を作り直す', replay:'演出をもう一度見る',
+  dice:'残りはおまかせ', clear:'リセット',
+  card_sub:'病能探偵｜選抜予測', card_by:'予測した人', card_no:'予測ID', card_unsealed:'作成前',
+  card_foot:'※ファンメイド（非公式）のツールで作成', card_answer:'答え合わせは本編で。', card_steam:'Steamで発売中／体験版あり（無料）', none:'なし',
+  share_text:st=>`『病能探偵』の選抜予測を作りました（${st}）。\n答え合わせは本編で！`,
+  spoiler:n=>`※${n}章までのネタバレを含むかもしれません`,
+  copied_img:'画像をコピーしました。投稿画面で貼り付けてください。', copied_link:'リンクをコピーしました。', copied_text:'文章をコピーしました。', saved:'画像を保存しました。', no_clip:'このブラウザでは画像をコピーできません。「画像を保存」をお使いください。',
+  v_title:n=>`${n} さんの選抜予測`, v_sub:(d,p)=>`${p}／${d} 作成`, v_ok:no=>`予測ID ${no}（作成後に内容が書き換えられていないことを確認しました）`,
+  v_make:'自分も予測を作る', v_steam:'Steamで体験版を遊ぶ（無料）',
+  i_blurb:'認知の異常「病能」を抱えた13人が、教団に支配された大聖堂で命がけの選抜に挑む推理アドベンチャー。ルールはひとつ。「誰にも気づかれず殺人を成功させた者は、神になれる」。',
+  i:[['タイトル','病能探偵（Psycho-Sleuth）'],['ジャンル','ミステリー／サイコロジカル／ビジュアルノベル'],['対応機種','PC（Steam）'],['対応言語','日本語・英語・繁体字中国語・簡体字中国語・韓国語（音声は日本語）'],['発売日','2026年11月5日（体験版は無料で配信中）'],['開発','PHOSEPO INC.（台湾）']],
+  i_note:'この欄は、公式が公開している情報をファンがまとめたものです。最新の情報はSteamのストアページでご確認ください。',
+  l_steam:'Steamストアページ', l_demo:'体験版（無料）', l_pv:'トレーラーを見る', l_x:'公式X', l_chibi:'アイコンの配布元',
+  foot1:'このツールは『病能探偵』のファンが個人で制作した非公式のものです。開発元・販売元とは一切関係ありません。',
+  foot2:'キャラクターのアイコンは、開発チームがXで「自由にダウンロードして使ってください」と配布している画像を使用しています。著作権は各権利者に帰属します。',
+  foot3:'予測の内容は、お使いの端末と共有リンクの中にだけ保存されます。',
+},
+zhs:{
+  tag:'非官方', ribbon:'这是《异病侦探》粉丝自制的预测工具。',
+  title:'选拔预测生成器', title_sub:'异病侦探 粉丝自制', game:'异病侦探',
+  warn:'※本工具为粉丝自制！　并非官方工具！',
+  warn_sub:'由喜欢《异病侦探》的个人制作。关于本工具的问题，请不要联系开发团队或发行商。',
+  catch:'谁能在选拔中活下来，谁会退场。<br><em>只有在玩《异病侦探》之前，才能预测！</em>',
+  lead1:'把《异病侦探》的 12 名病能者分成「存活」「退场」「狼」，来预测看看吧。',
+  lead2:'超乎想象、令人目不暇接的结局，请务必到本篇里亲自确认！（Steam 发售中）',
+  sec1:'给 12 人分组', sec2:'生成图片并分享', sec3:'关于《异病侦探》',
+  g:{l:'存活', d:'退场', w:'狼', o:'在意'},
+  say:{l:'点选你觉得会<b>存活</b>的角色。', d:'点选你觉得会<b>退场</b>的角色。', w:'点选你觉得是<b>狼</b>的角色。', o:'点选你<b>在意</b>的角色，在哪一组都可以选。'},
+  say_tip:'再点一次取消，也可以直接拖动。',
+  pool:'未定', empty:'这里还没有人', left:n=>`还剩 ${n} 人`,
+  f_name:'名字', f_name_ph:'会显示在卡片上', f_prog:'什么时候的预测？', f_note:'一句话（选填）', f_note_ph:'例：大叔绝对能活下来',
+  f_memo:'在卡片上留一块空白（保存后可以用画图软件自己写）',
+  f_tags:'发帖时附带的话题', tag_fan:'官方二创活动的话题',
+  prog:['游玩前','通关试玩版','通关第1章','通关第2章','通关第3章','通关第4章'],
+  stamp:['游玩前的预测','通关试玩版时的预测','通关第1章时的预测','通关第2章时的预测','通关第3章时的预测','通关第4章时的预测'],
+  seal:'生成图片', need_pick:'请至少给 3 人分组。', need_name:'请输入名字。',
+  sealed_at:'生成时间', sealed_big:'预测确定',
+  share_hint:'发帖页面不会自动附上图片。按下按钮后图片会被复制，请在发帖页面粘贴。',
+  sh_x:'发到 X', sh_bsky:'发到 Bluesky', sh_threads:'发到 Threads', sh_native:'带图片分享', sh_save:'保存图片', sh_copyimg:'复制图片', sh_link:'复制链接', sh_text:'复制文案',
+  again:'重新预测', replay:'再看一次演出',
+  dice:'剩下的随机', clear:'重置',
+  card_sub:'异病侦探｜选拔预测', card_by:'预测者', card_no:'预测ID', card_unsealed:'尚未生成',
+  card_foot:'※由粉丝自制（非官方）工具生成', card_answer:'答案就在本篇里。', card_steam:'Steam 发售中／有免费试玩版', none:'无',
+  share_text:st=>`我做了《异病侦探》的选拔预测（${st}）。\n答案就在本篇里！`,
+  spoiler:n=>`※可能包含第${n}章为止的剧透`,
+  copied_img:'已复制图片，请在发帖页面粘贴。', copied_link:'已复制链接。', copied_text:'已复制文案。', saved:'已保存图片。', no_clip:'当前浏览器无法复制图片，请使用「保存图片」。',
+  v_title:n=>`${n} 的选拔预测`, v_sub:(d,p)=>`${p}／${d} 生成`, v_ok:no=>`预测ID ${no}（已确认生成后内容未被改动）`,
+  v_make:'我也来预测', v_steam:'在 Steam 玩免费试玩版',
+  i_blurb:'13 名身怀认知异常「病能」的人，在被教团支配的大教堂里参加赌上性命的选拔。规则只有一条：「不被任何人发现而成功杀人的人，就能成为神」。',
+  i:[['名称','异病侦探（Psycho-Sleuth）'],['类型','推理／心理／视觉小说'],['平台','PC（Steam）'],['语言','日语、英语、繁体中文、简体中文、韩语（语音为日语）'],['发售日','2026 年 11 月 5 日（免费试玩版发布中）'],['开发','PHOSEPO INC.（台湾）']],
+  i_note:'本栏由粉丝根据官方公开的信息整理。最新信息请以 Steam 商店页面为准。',
+  l_steam:'Steam 商店页面', l_demo:'试玩版（免费）', l_pv:'观看预告片', l_x:'官方 X', l_chibi:'头像出处',
+  foot1:'本工具由《异病侦探》粉丝个人制作，属于非官方作品，与开发方、发行方没有任何关系。',
+  foot2:'角色头像使用了开发团队在 X 上发布、并表示「有需要的请自行取用」的图片。著作权归各权利人所有。',
+  foot3:'预测内容只保存在你的设备和分享链接里。',
+},
+zht:{
+  tag:'非官方', ribbon:'這是《異病偵探》粉絲自製的預測工具。',
+  title:'選拔預測產生器', title_sub:'異病偵探 粉絲自製', game:'異病偵探',
+  warn:'※本工具為粉絲自製！　並非官方工具！',
+  warn_sub:'由喜歡《異病偵探》的個人製作。關於本工具的問題，請不要聯絡開發團隊或發行商。',
+  catch:'誰能在選拔中活下來，誰會退場。<br><em>只有在玩《異病偵探》之前，才能預測！</em>',
+  lead1:'把《異病偵探》的 12 名病能者分成「存活」「退場」「狼」，來預測看看吧。',
+  lead2:'超乎想像、令人目不暇給的結局，請務必到本篇裡親自確認！（Steam 發售中）',
+  sec1:'替 12 人分組', sec2:'產生圖片並分享', sec3:'關於《異病偵探》',
+  g:{l:'存活', d:'退場', w:'狼', o:'在意'},
+  say:{l:'點選你覺得會<b>存活</b>的角色。', d:'點選你覺得會<b>退場</b>的角色。', w:'點選你覺得是<b>狼</b>的角色。', o:'點選你<b>在意</b>的角色，在哪一組都可以選。'},
+  say_tip:'再點一次取消，也可以直接拖曳。',
+  pool:'未定', empty:'這裡還沒有人', left:n=>`還剩 ${n} 人`,
+  f_name:'名字', f_name_ph:'會顯示在卡片上', f_prog:'什麼時候的預測？', f_note:'一句話（選填）', f_note_ph:'例：大叔絕對能活下來',
+  f_memo:'在卡片上留一塊空白（儲存後可以用小畫家等自己寫）',
+  f_tags:'發文時附上的標籤', tag_fan:'官方二創活動的標籤',
+  prog:['遊玩前','通關試玩版','通關第1章','通關第2章','通關第3章','通關第4章'],
+  stamp:['遊玩前的預測','通關試玩版時的預測','通關第1章時的預測','通關第2章時的預測','通關第3章時的預測','通關第4章時的預測'],
+  seal:'產生圖片', need_pick:'請至少替 3 人分組。', need_name:'請輸入名字。',
+  sealed_at:'產生時間', sealed_big:'預測確定',
+  share_hint:'發文畫面不會自動附上圖片。按下按鈕後圖片會被複製，請在發文畫面貼上。',
+  sh_x:'發到 X', sh_bsky:'發到 Bluesky', sh_threads:'發到 Threads', sh_native:'附上圖片分享', sh_save:'儲存圖片', sh_copyimg:'複製圖片', sh_link:'複製連結', sh_text:'複製文字',
+  again:'重新預測', replay:'再看一次演出',
+  dice:'剩下的隨機', clear:'重設',
+  card_sub:'異病偵探｜選拔預測', card_by:'預測者', card_no:'預測ID', card_unsealed:'尚未產生',
+  card_foot:'※由粉絲自製（非官方）工具產生', card_answer:'答案就在本篇裡。', card_steam:'Steam 發售中／有免費試玩版', none:'無',
+  share_text:st=>`我做了《異病偵探》的選拔預測（${st}）。\n答案就在本篇裡！`,
+  spoiler:n=>`※可能包含第${n}章為止的劇透`,
+  copied_img:'已複製圖片，請在發文畫面貼上。', copied_link:'已複製連結。', copied_text:'已複製文字。', saved:'已儲存圖片。', no_clip:'此瀏覽器無法複製圖片，請使用「儲存圖片」。',
+  v_title:n=>`${n} 的選拔預測`, v_sub:(d,p)=>`${p}／${d} 產生`, v_ok:no=>`預測ID ${no}（已確認產生後內容未被更動）`,
+  v_make:'我也來預測', v_steam:'在 Steam 玩免費試玩版',
+  i_blurb:'13 名身懷認知異常「病能」的人，在被教團支配的大教堂裡參加賭上性命的選拔。規則只有一條：「不被任何人發現而成功殺人的人，就能成為神」。',
+  i:[['名稱','異病偵探（Psycho-Sleuth）'],['類型','推理／心理／視覺小說'],['平台','PC（Steam）'],['語言','日文、英文、繁體中文、簡體中文、韓文（語音為日文）'],['發售日','2026 年 11 月 5 日（免費試玩版發布中）'],['開發','PHOSEPO INC.（台灣）']],
+  i_note:'本欄由粉絲根據官方公開的資訊整理。最新資訊請以 Steam 商店頁面為準。',
+  l_steam:'Steam 商店頁面', l_demo:'試玩版（免費）', l_pv:'觀看預告片', l_x:'官方 X', l_chibi:'頭像出處',
+  foot1:'本工具由《異病偵探》粉絲個人製作，屬於非官方作品，與開發方、發行方沒有任何關係。',
+  foot2:'角色頭像使用了開發團隊在 X 上發布、並表示「有需要的請自行取用」的圖片。著作權歸各權利人所有。',
+  foot3:'預測內容只保存在你的裝置和分享連結裡。',
+},
+en:{
+  tag:'UNOFFICIAL', ribbon:'A prediction tool made by a Psycho-Sleuth fan.',
+  title:'Selection Forecast', title_sub:'PSYCHO-SLEUTH FAN MADE', game:'Psycho-Sleuth',
+  warn:'This tool is fan-made! It is NOT an official tool!',
+  warn_sub:'Made by one person who loves Psycho-Sleuth. Please do not contact the developers or publishers about this tool.',
+  catch:'Who survives the Selection, and who falls?<br><em>You can only guess before you play Psycho-Sleuth!</em>',
+  lead1:'Sort Psycho-Sleuth’s twelve Afflicted into “Survives”, “Out” and “Wolf” and make your prediction.',
+  lead2:'The ending goes far beyond anything you imagined. See it for yourself in the game! (Out now on Steam)',
+  sec1:'Sort the twelve', sec2:'Make the image and share', sec3:'About Psycho-Sleuth',
+  g:{l:'Survives', d:'Out', w:'Wolf', o:'Curious'},
+  say:{l:'Tap the characters you think <b>survive</b>.', d:'Tap the characters you think are <b>out</b>.', w:'Tap the characters you think are <b>wolves</b>.', o:'Tap anyone you are <b>curious about</b>. Works in any group.'},
+  say_tip:'Tap again to undo. You can also drag.',
+  pool:'Undecided', empty:'Nobody here yet', left:n=>`${n} left`,
+  f_name:'Name', f_name_ph:'Shown on the card', f_prog:'When is this prediction from?', f_note:'One line (optional)', f_note_ph:'e.g. The old man is definitely surviving',
+  f_memo:'Leave a blank box on the card (write in it later with any paint app)',
+  f_tags:'Hashtags for your post', tag_fan:'Official fan creation event tags',
+  prog:['Before playing','Demo cleared','Ch.1 cleared','Ch.2 cleared','Ch.3 cleared','Ch.4 cleared'],
+  stamp:['Predicted before playing','Predicted after the demo','Predicted after Chapter 1','Predicted after Chapter 2','Predicted after Chapter 3','Predicted after Chapter 4'],
+  seal:'MAKE THE IMAGE', need_pick:'Sort at least three characters.', need_name:'Enter a name.',
+  sealed_at:'Created', sealed_big:'LOCKED IN',
+  share_hint:'The image is not attached automatically. The button copies it, so paste it into the post.',
+  sh_x:'Post on X', sh_bsky:'Post on Bluesky', sh_threads:'Post on Threads', sh_native:'Share with the image', sh_save:'Save image', sh_copyimg:'Copy image', sh_link:'Copy link', sh_text:'Copy text',
+  again:'Start over', replay:'Replay the animation',
+  dice:'Randomize the rest', clear:'Reset',
+  card_sub:'Psycho-Sleuth | Selection forecast', card_by:'Predicted by', card_no:'Forecast ID', card_unsealed:'DRAFT',
+  card_foot:'Made with an unofficial fan tool', card_answer:'The answers are in the game.', card_steam:'Out now on Steam / free demo', none:'None',
+  share_text:st=>`My Psycho-Sleuth selection forecast (${st.toLowerCase()}).\nThe answers are in the game!`,
+  spoiler:n=>`May contain spoilers up to Chapter ${n}.`,
+  copied_img:'Image copied. Paste it into your post.', copied_link:'Link copied.', copied_text:'Text copied.', saved:'Image saved.', no_clip:'This browser cannot copy images. Use “Save image”.',
+  v_title:n=>`${n}’s selection forecast`, v_sub:(d,p)=>`${p} / created ${d}`, v_ok:no=>`Forecast ID ${no} (verified: not altered after it was made)`,
+  v_make:'Make your own', v_steam:'Play the free demo on Steam',
+  i_blurb:'Thirteen people afflicted with cognitive disorders called Pathosyncs are drawn into a deadly selection inside a cathedral ruled by a cult. There is one rule: whoever kills without being found out becomes a god.',
+  i:[['Title','Psycho-Sleuth'],['Genre','Mystery / Psychological / Visual novel'],['Platform','PC (Steam)'],['Languages','Japanese, English, Traditional Chinese, Simplified Chinese, Korean (Japanese voices)'],['Release','November 5, 2026 (free demo available)'],['Developer','PHOSEPO INC. (Taiwan)']],
+  i_note:'This section was put together by a fan from information the developers have published. Check the Steam store page for the latest.',
+  l_steam:'Steam store page', l_demo:'Free demo', l_pv:'Watch the trailer', l_x:'Official X', l_chibi:'Icon source',
+  foot1:'This tool is an unofficial work made by one fan of Psycho-Sleuth. It has no connection to the developers or publishers.',
+  foot2:'Character icons are the images the development team shared on X with “Feel free to download and use them!”. Copyright belongs to the respective owners.',
+  foot3:'Your prediction is stored only on your device and inside the share link.',
+}};
+// 投稿に付けるタグ
+const TAG = {
+  game:{ja:'#病能探偵', zhs:'#异病侦探', zht:'#異病偵探', en:'#PsychoSleuth'},
+  tool:{ja:'#病能探偵選抜予測', zhs:'#异病侦探选拔预测', zht:'#異病偵探選拔預測', en:'#PsychoSleuthForecast'},
+  fan:{ja:'#異病偵探同人', zhs:'#异病侦探同人', zht:'#異病偵探同人', en:'#PsychoSleuthFanWorks'},
+};
+const HTMLLANG = {ja:'ja', zhs:'zh-Hans', zht:'zh-Hant', en:'en'};
+
+/* ================= 状態 ================= */
+const LS = 'senbatsu-yosouki-v5';
+const blank = () => ({v:5, name:'', prog:0, note:'', memo:false, grp:Array(N).fill(null), oshi:Array(N).fill(false), sealedAt:null, sealNo:null});
+const tagOn = {game:true, tool:true, fan:false, alt:false};
+let S = blank(), lang = 'ja', brush = 'l';
+const $ = id => document.getElementById(id);
+const t = k => (T[lang][k] ?? T.ja[k]);
+function load(){ try{ const j=JSON.parse(localStorage.getItem(LS)||'null'); if(j&&j.v===5&&j.grp?.length===N) S=Object.assign(blank(),j); }catch(e){} try{ const l=localStorage.getItem(LS+'-lang'); if(T[l]) lang=l; }catch(e){} }
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){} }
+// ブラウザの言語設定を上から順に見て、対応している最初の言語を使う（?lang= で指定もできる）
+function pickLang(){ const q=new URLSearchParams(location.search).get('lang'); if(T[q]) return q;
+  for(const raw of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'])){ const n=String(raw).toLowerCase();
+    if(n.startsWith('ja')) return 'ja'; if(n.startsWith('zh')) return /tw|hk|mo|hant/.test(n)?'zht':'zhs'; if(n.startsWith('en')) return 'en'; }
+  return 'en'; }
+function toast(m){ const el=$('toast'); el.textContent=m; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),2600); }
+const members = (s,g) => s.grp.map((x,i)=>x===g?i:-1).filter(i=>i>=0);
+const placed = s => s.grp.filter(Boolean).length;
+
+/* ================= 画像 ================= */
+const ICON = {};
+function loadIcons(){ return Promise.all(CAST.map(c=>new Promise(res=>{ const im=new Image(); im.onload=()=>{ICON[c.id]=im;res();}; im.onerror=()=>res(); im.src=`assets/chibi/${c.id}.png`; }))); }
+
+/* ================= 封印番号と共有リンク ================= */
+const enc = new TextEncoder();
+const hex = buf => [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+const grpStr = s => s.grp.map(g=>g||'-').join('');
+const oshiStr = s => s.oshi.map(o=>o?1:0).join('');
+function canon(s){ return ['v5', s.name, s.prog, grpStr(s), oshiStr(s), s.note, s.memo?1:0, s.sealedAt].join('|'); }
+async function sealNumber(s){ const h=hex(await crypto.subtle.digest('SHA-256', enc.encode(canon(s)))).toUpperCase(); return `PS-${h.slice(0,4)}-${h.slice(4,8)}`; }
+function b64u(str){ const b=enc.encode(str); let s=''; b.forEach(x=>s+=String.fromCharCode(x)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function unb64u(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); return new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))); }
+function packShare(){ return b64u(JSON.stringify({v:5,n:S.name,p:S.prog,c:S.note,m:S.memo?1:0,g:grpStr(S),o:oshiStr(S),t:S.sealedAt})); }
+function unpackShare(p){ const j=JSON.parse(unb64u(p)); if(j.v!==5||j.g.length!==N||j.o.length!==N) throw 0; const s=blank(); s.name=String(j.n).slice(0,20); s.prog=Math.min(5,Math.max(0,+j.p||0)); s.note=String(j.c||'').slice(0,40);
+  s.grp=[...j.g].map(ch=>GROUPS.includes(ch)?ch:null); s.oshi=[...j.o].map(ch=>ch==='1'); s.memo=!!j.m; s.sealedAt=+j.t; return s; }
+function shareUrl(){ return (SITE_URL || (location.origin+location.pathname)) + '#s=' + packShare(); }
+
+/* ================= 組み分け ================= */
+function faceHtml(i, pop){ const c=CAST[i]; return `<button class="fc ${S.oshi[i]?'oshi':''} ${pop===i?'pop':''}" data-i="${i}" data-o="${t('g').o}" draggable="true" style="${pop===undefined?`animation-delay:${i*25}ms`:(pop===i?'':'animation:none')}"><img src="assets/chibi/${c.id}.png" alt=""><span class="nm">${c[lang]}</span><span class="la">${lang==='en'?'':c.en}</span></button>`; }
+function renderBoard(pop){
+  const sealed=!!S.sealedAt;
+  $('brushes').innerHTML = ['l','d','w','o'].map(g=>{ const n = g==='o'? S.oshi.filter(Boolean).length : members(S,g).length;
+    return `<button class="brush ${g===brush&&!sealed?'on':''}" data-b="${g}" style="--c:${GCOL[g]}"><b>${t('g')[g]}</b><span class="tech">${GEN[g]}</span><span class="n">${n}</span></button>`; }).join('');
+  $('say').innerHTML = sealed ? '' : `${t('say')[brush]}　<span style="color:var(--dim);font-weight:500;font-size:12.5px">${t('say_tip')}</span>`;
+  const pool = S.grp.map((g,i)=>g?-1:i).filter(i=>i>=0);
+  $('pool').innerHTML = pool.map(i=>faceHtml(i,pop)).join(''); $('pool').dataset.empty='';
+  $('poolCnt').textContent = t('left')(pool.length);
+  $('poolZone').hidden = !pool.length;
+  $('groups').innerHTML = GROUPS.map(g=>{ const m=members(S,g);
+    return `<div class="hud zone" data-g="${g}"><span class="plate">${t('g')[g]}</span><span class="cnt">${GEN[g]} / ${String(m.length).padStart(2,'0')}</span><div class="faces" data-empty="${t('empty')}">${m.map(i=>faceHtml(i,pop)).join('')}</div><i class="notch"></i></div>`; }).join('');
+  $('benchTools').hidden = sealed;
+  $('bench').classList.toggle('locked', sealed);
+}
+function assign(i, g){ // g: 'l' 'd' 'w' または null（未定に戻す）
+  S.grp[i] = g; save(); renderBoard(i); queueCard();
+}
+$('brushes').addEventListener('click',e=>{ if(S.sealedAt) return; const b=e.target.closest('.brush'); if(!b) return; brush=b.dataset.b; renderBoard(-1); });
+$('bench').addEventListener('click',e=>{
+  if(S.sealedAt) return; const f=e.target.closest('.fc'); if(!f) return; const i=+f.dataset.i;
+  if(brush==='o'){ S.oshi[i]=!S.oshi[i]; save(); renderBoard(i); queueCard(); return; }
+  assign(i, S.grp[i]===brush ? null : brush);
+});
+// つかんで動かす（パソコン向け）
+let dragI = null;
+$('bench').addEventListener('dragstart',e=>{ const f=e.target.closest('.fc'); if(!f||S.sealedAt) return e.preventDefault(); dragI=+f.dataset.i; e.dataTransfer.effectAllowed='move'; try{e.dataTransfer.setData('text/plain',String(dragI));}catch(_){} });
+$('bench').addEventListener('dragover',e=>{ const z=e.target.closest('.zone'); if(!z||dragI===null) return; e.preventDefault(); document.querySelectorAll('.zone.over').forEach(x=>x!==z&&x.classList.remove('over')); z.classList.add('over'); });
+$('bench').addEventListener('dragleave',e=>{ const z=e.target.closest('.zone'); if(z && !z.contains(e.relatedTarget)) z.classList.remove('over'); });
+$('bench').addEventListener('drop',e=>{ const z=e.target.closest('.zone'); if(!z||dragI===null) return; e.preventDefault(); const i=dragI; dragI=null; assign(i, z.dataset.g||null); });
+$('bench').addEventListener('dragend',()=>{ dragI=null; document.querySelectorAll('.zone.over').forEach(x=>x.classList.remove('over')); });
+function rnd(n){ const a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n; }
+$('btnDice').onclick=()=>{ for(let i=0;i<N;i++) if(!S.grp[i]) S.grp[i]=['l','d','d','w'][rnd(4)]; save(); renderBoard(); queueCard(); };
+$('btnClear').onclick=()=>{ S.grp.fill(null); S.oshi.fill(false); save(); renderBoard(); queueCard(); };
+
+/* ================= 入力と封印 ================= */
+function renderSide(){
+  const sealed=!!S.sealedAt;
+  $('inName').value=S.name; $('inNote').value=S.note;
+  $('segProg').innerHTML=t('prog').map((p,i)=>`<button type="button" data-p="${i}" class="${i===S.prog?'on':''}">${p}</button>`).join('');
+  $('form').hidden=sealed; $('sealed').hidden=!sealed;
+  if(sealed){ $('sealTime').textContent=fmtDate(S.sealedAt); $('sealNo').textContent=S.sealNo; }
+  $('shNative').hidden=!navigator.share;
+  document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=t(el.dataset.ph));
+  $('ckMemo').checked=!!S.memo; renderTags();
+}
+$('ckMemo').onchange=e=>{ S.memo=e.target.checked; save(); queueCard(); };
+function tagList(){ const out=[]; if(tagOn.game) out.push(TAG.game[lang]); if(tagOn.tool) out.push(TAG.tool[lang]); if(tagOn.alt) out.push(lang==='en'?TAG.game.ja:TAG.game.en); if(tagOn.fan) out.push(TAG.fan[lang]); return [...new Set(out)]; }
+function renderTags(){ const alt = lang==='en'?TAG.game.ja:TAG.game.en;
+  $('tagsel').innerHTML=[['game',TAG.game[lang]],['tool',TAG.tool[lang]],['alt',alt],['fan',TAG.fan[lang]]].map(([k,v])=>`<button type="button" data-tag="${k}" class="${tagOn[k]?'on':''}">${v}</button>`).join('')+`<small>${TAG.fan[lang]}：${t('tag_fan')}</small>`; }
+$('tagsel').onclick=e=>{ const b=e.target.closest('[data-tag]'); if(!b) return; e.preventDefault(); tagOn[b.dataset.tag]=!tagOn[b.dataset.tag]; renderTags(); };
+$('inName').oninput=e=>{ S.name=e.target.value.trim(); save(); queueCard(); };
+$('inNote').oninput=e=>{ S.note=e.target.value.trim(); save(); queueCard(); };
+$('segProg').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; e.preventDefault(); S.prog=+b.dataset.p; save(); renderSide(); queueCard(); };
+$('btnSeal').onclick=async()=>{
+  if(placed(S)<3){ $('sealMsg').textContent=t('need_pick'); $('bench').scrollIntoView({behavior:'smooth'}); return; }
+  if(!S.name){ $('sealMsg').textContent=t('need_name'); $('inName').focus(); return; }
+  $('sealMsg').textContent='';
+  S.sealedAt=Date.now(); S.sealNo=await sealNumber(S); save();
+  await drawCard($('card'),S);
+  renderAll(); rite();
+};
+$('btnAgain').onclick=()=>{ S.sealedAt=null; S.sealNo=null; save(); renderAll(); $('bench').scrollIntoView({behavior:'smooth'}); };
+$('btnReplay').onclick=()=>rite();
+function fmtDate(ms){ const d=new Date(ms), p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+
+/* ================= 封印の演出 ================= */
+function rite(){
+  const el=document.createElement('div'); el.className='rite';
+  const rows=GROUPS.filter(g=>members(S,g).length);
+  el.innerHTML=`<div class="hd">FORECAST LOCKED IN</div>
+    <div class="st">${rows.map(g=>`<div class="rw" data-g="${g}"><span class="plate">${t('g')[g]}</span><div class="fs">${members(S,g).map((i,k)=>`<span style="animation-delay:${180+k*70}ms"><img src="assets/chibi/${CAST[i].id}.png" alt="">${CAST[i][lang]}</span>`).join('')}</div></div>`).join('')}</div>
+    <div class="lock"><div class="bx"><div class="big">${t('sealed_big')}</div><div class="no">${S.sealNo}</div></div></div><div class="flash"></div>`;
+  document.body.appendChild(el);
+  const timers=[]; const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+  const glitch=()=>{ el.classList.remove('gl'); void el.offsetWidth; el.classList.add('gl'); };
+  const rw=[...el.querySelectorAll('.rw')]; let tm=300;
+  rw.forEach((r,k)=>{ const n=r.querySelectorAll('.fs span').length; at(tm,()=>{ r.classList.add('in'); glitch(); }); tm += 520 + n*70; });
+  at(tm+150,()=>{ el.querySelector('.lock').classList.add('in'); el.querySelector('.flash').classList.add('go'); glitch(); });
+  const end=()=>{ timers.forEach(clearTimeout); el.classList.add('out'); setTimeout(()=>el.remove(),320); $('card').scrollIntoView({behavior:'smooth',block:'center'}); };
+  at(tm+1900,end); el.onclick=end;
+}
+
+/* ================= カード画像 ================= */
+const K = {bg:'#0a0d13', panel:'#11151d', line:'#e9eef2', text:'#f2f5f7', dim:'#8b95a5', plate1:'#f3f5f7', plate2:'#c4cad3', ink:'#12151b', mint:'#3be8c4', pink:'#ff3ea5'};
+const fontJP = L => L==='zhs' ? '"Noto Sans SC","Noto Sans JP",sans-serif' : L==='zht' ? '"Noto Sans TC","Noto Sans JP",sans-serif' : '"Noto Sans JP","Noto Sans SC",sans-serif';
+const TECH = '"Chakra Petch","Noto Sans JP",sans-serif';
+async function ensureFonts(L, text){ const f=fontJP(L).split(',')[0]; try{ await Promise.all([document.fonts.load(`900 40px ${f}`,text), document.fonts.load(`700 40px ${f}`,text), document.fonts.load(`500 20px ${f}`,text), document.fonts.load(`900 40px "Noto Sans JP"`,text), document.fonts.load(`700 30px "Chakra Petch"`,'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/.:'), document.fonts.load(`500 20px "Chakra Petch"`,'ABC')]); }catch(e){} }
+function fit(x,text,maxW,size,font,weight){ let s=size; do{ x.font=`${weight} ${s}px ${font}`; if(x.measureText(text).width<=maxW) break; s-=1; }while(s>10); return s; }
+function plate(x, px, py, w, h, text, font, accent){
+  const g=x.createLinearGradient(px,0,px+w,0); g.addColorStop(0,K.plate1); g.addColorStop(1,K.plate2);
+  x.fillStyle=g; x.beginPath(); x.moveTo(px,py); x.lineTo(px+w,py); x.lineTo(px+w-h*.42,py+h); x.lineTo(px,py+h); x.closePath(); x.fill();
+  if(accent){ x.fillStyle=accent; x.fillRect(px,py+h-5,w-h*.42,5); }
+  x.fillStyle=K.ink; x.beginPath(); x.moveTo(px+14,py+h/2-6); x.lineTo(px+28,py+h/2-6); x.lineTo(px+21,py+h/2+6); x.closePath(); x.fill();
+  x.textAlign='left'; x.textBaseline='middle'; const s=fit(x,text,w-64,h*.56,font,900); x.font=`900 ${s}px ${font}`; x.fillText(text,px+40,py+h/2+1); x.textBaseline='alphabetic';
+}
+function hudFrame(x, px, py, w, h, color){
+  x.fillStyle='rgba(15,19,27,.9)'; x.fillRect(px,py,w,h);
+  x.save(); x.beginPath(); x.rect(px,py,w,h); x.clip(); x.strokeStyle='rgba(255,255,255,.035)'; x.lineWidth=2; for(let d=-h; d<w; d+=9){ x.beginPath(); x.moveTo(px+d,py+h); x.lineTo(px+d+h,py); x.stroke(); } x.restore();
+  x.strokeStyle=color||K.line; x.lineWidth=1.5; x.strokeRect(px,py,w,h);
+  x.fillStyle=K.line; x.fillRect(px-3,py-3,6,6); x.fillRect(px+w-3,py-3,6,6);
+  const nw=w*.3; x.fillStyle=K.bg; x.fillRect(px+w-nw-2,py+h-2,nw+6,8); x.fillStyle=K.line; x.beginPath(); x.moveTo(px+w-nw+8,py+h-4); x.lineTo(px+w+2,py+h-4); x.lineTo(px+w+2,py+h); x.lineTo(px+w-nw,py+h); x.closePath(); x.fill();
+}
+function brackets(x, px, py, w, h, color, len=12){ x.strokeStyle=color; x.lineWidth=1.5; x.beginPath();
+  x.moveTo(px,py+len); x.lineTo(px,py); x.lineTo(px+len,py); x.moveTo(px+w-len,py); x.lineTo(px+w,py); x.lineTo(px+w,py+len);
+  x.moveTo(px+w,py+h-len); x.lineTo(px+w,py+h); x.lineTo(px+w-len,py+h); x.moveTo(px+len,py+h); x.lineTo(px,py+h); x.lineTo(px,py+h-len); x.stroke(); }
+async function drawCard(cv, s, o={}){
+  const L=o.lang||lang, tt=k=>(T[L][k]??T.ja[k]), JP=fontJP(L);
+  await ensureFonts(L, CAST.map(c=>c[L]).join('')+tt('title')+tt('card_sub')+s.name+s.note+tt('card_answer')+tt('card_steam')+Object.values(tt('g')).join('')+tt('stamp').join('')+tt('card_foot')+TAG.game[L]+TAG.tool[L]+tt('card_by')+tt('card_no')+tt('card_unsealed')+tt('none')+tt('game')+'「」“”0123456789');
+  const W=1600,H=900,x=cv.getContext('2d'); cv.width=W; cv.height=H;
+  x.fillStyle=K.bg; x.fillRect(0,0,W,H);
+  let g=x.createRadialGradient(W*.92,-40,0,W*.92,-40,760); g.addColorStop(0,'rgba(59,232,196,.2)'); g.addColorStop(1,'rgba(59,232,196,0)'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  g=x.createRadialGradient(-40,H+40,0,-40,H+40,620); g.addColorStop(0,'rgba(255,62,165,.12)'); g.addColorStop(1,'rgba(255,62,165,0)'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(255,255,255,.022)'; x.lineWidth=2; for(let d=-H; d<W; d+=11){ x.beginPath(); x.moveTo(d,H); x.lineTo(d+H,0); x.stroke(); }
+  brackets(x,22,22,W-44,H-44,K.line,34);
+
+  /* 左の柱 */
+  const LX=58, LW=356;
+  x.textAlign='left'; x.textBaseline='alphabetic';
+  const title=tt('title'); const tf = L==='en'?TECH:JP; const ts=fit(x, L==='en'?title.toUpperCase():title, LW-6, L==='en'?52:74, tf, L==='en'?700:900);
+  const drawTitle=(dx,col)=>{ x.fillStyle=col; x.font=`${L==='en'?700:900} ${ts}px ${tf}`; x.fillText(L==='en'?title.toUpperCase():title, LX+dx, 126); };
+  drawTitle(-4,K.pink); drawTitle(4,K.mint); drawTitle(0,K.text);
+  x.fillStyle=K.line; x.fillRect(LX,150,30,1.5); x.fillStyle=K.text; const cs=fit(x,tt('card_sub'),LW-44,21,JP,700); x.font=`700 ${cs}px ${JP}`; x.fillText(tt('card_sub'),LX+42,157);
+  let y=214;
+  x.fillStyle=K.dim; x.font=`500 15px ${JP}`; x.fillText(tt('card_by'),LX,y); y+=50;
+  x.fillStyle=K.text; const ns=fit(x,s.name||'—',LW,44,JP,900); x.font=`900 ${ns}px ${JP}`; x.fillText(s.name||'—',LX,y); y+=46;
+  x.fillStyle=K.dim; x.font=`500 15px ${JP}`; x.fillText(tt('card_no'),LX,y); y+=36;
+  x.fillStyle=K.mint; x.font=`700 31px ${TECH}`; x.fillText(s.sealedAt?(o.sealNo||s.sealNo||''):'—',LX,y); y+=26;
+  x.fillStyle=K.dim; x.font=`500 16px ${TECH}`; x.fillText(s.sealedAt?fmtDate(s.sealedAt):tt('card_unsealed'),LX,y); y+=34;
+  // いつの予想か
+  const st=tt('stamp')[s.prog]||tt('stamp')[0]; const ss=fit(x,st,LW-40,23,JP,900); x.font=`900 ${ss}px ${JP}`; const sw=x.measureText(st).width+36;
+  x.fillStyle=K.pink; x.beginPath(); x.moveTo(LX,y); x.lineTo(LX+sw,y); x.lineTo(LX+sw-14,y+42); x.lineTo(LX,y+42); x.closePath(); x.fill();
+  x.fillStyle='#12060d'; x.textBaseline='middle'; x.fillText(st,LX+14,y+22); x.textBaseline='alphabetic'; y+=84;
+  // メモ欄（ひとこと、または書き込み用の空欄）
+  if(s.note||s.memo){ const my=470, mh=190; brackets(x,LX-6,my,LW+12,mh,'rgba(233,238,242,.55)',12);
+    if(s.note){ x.fillStyle=K.text; x.font=`700 23px ${JP}`; const q=L==='en'?`“${s.note}”`:`「${s.note}」`; let line='', ly=my+34, lines=0;
+      for(const ch of q){ if(x.measureText(line+ch).width>LW-8 && line){ x.fillText(line,LX,ly); line=ch; ly+=31; if(++lines>=3) break; } else line+=ch; }
+      if(lines<3 && line) x.fillText(line,LX,ly); }
+    else { x.fillStyle='rgba(139,149,165,.7)'; x.font=`500 13px ${TECH}`; x.fillText('MEMO',LX+2,my+20); } }
+  // バーコード風の飾り（封印番号から作る）
+  const seed=(o.sealNo||s.sealNo||'PS-0000-0000').replace(/[^0-9A-F]/g,''); let bx=LX; x.fillStyle=K.line;
+  for(let i=0;i<40&&bx<LX+210;i++){ const v=parseInt(seed[i%seed.length]||'0',16); const w=1+(v%4); if(i%2===0) x.fillRect(bx,H-196,w,22); bx+=w+1; }
+  x.fillStyle=K.text; const as=fit(x,tt('card_answer'),LW,31,JP,900); x.font=`900 ${as}px ${JP}`; x.fillText(tt('card_answer'),LX,H-128);
+  x.fillStyle=K.mint; const s2=fit(x,tt('card_steam'),LW,18,JP,700); x.font=`700 ${s2}px ${JP}`; x.fillText(tt('card_steam'),LX,H-98);
+  x.fillStyle=K.pink; const fs2=fit(x,tt('card_foot'),LW,16,JP,700); x.font=`700 ${fs2}px ${JP}`; x.fillText(tt('card_foot'),LX,H-62);
+  x.fillStyle=K.dim; x.font=`500 14px ${JP}`; x.fillText(TAG.game[L]+'  '+TAG.tool[L],LX,H-40);
+
+  /* 三つの組 */
+  const GX=452, GR=W-58, GW=GR-GX, top=74, gapY=44, rh=(H-top-52-gapY*2)/3;
+  const acc={l:K.mint, d:null, w:K.pink}, fcol={l:K.mint, d:K.line, w:K.pink};
+  GROUPS.forEach((gk,r)=>{
+    const py=top+r*(rh+gapY), m=members(s,gk);
+    hudFrame(x,GX,py,GW,rh,fcol[gk]);
+    x.font=`900 26px ${JP}`; const pw=Math.min(360, x.measureText(tt('g')[gk]).width+96);
+    plate(x,GX+18,py-22,pw,44,tt('g')[gk],JP,acc[gk]);
+    x.fillStyle=K.dim; x.textAlign='right'; x.font=`500 15px ${TECH}`; x.fillText(`${GEN[gk]} / ${String(m.length).padStart(2,'0')}`,GR-16,py+24); x.textAlign='left';
+    if(!m.length){ x.fillStyle=K.dim; x.font=`500 22px ${JP}`; x.fillText(tt('none'),GX+34,py+rh/2+16); return; }
+    const availW=GW-48, availH=rh-40, nameH=30;
+    const cell=Math.min(availW/m.length, (availH-nameH)+8, 168), isz=Math.min(cell-8, availH-nameH);
+    const y0=py+30+(availH-nameH-isz)/2;
+    m.forEach((ci,k)=>{ const c=CAST[ci], cx=GX+24+k*cell, mid=cx+cell/2;
+      if(ICON[c.id]){ if(gk==='d'){ x.save(); x.filter='grayscale(1) brightness(.82)'; x.drawImage(ICON[c.id],mid-isz/2,y0,isz,isz); x.restore(); } else x.drawImage(ICON[c.id],mid-isz/2,y0,isz,isz); }
+      x.textAlign='center'; x.fillStyle=K.text; const fs=fit(x,c[L],cell-6,Math.min(26,isz*.22+6),JP,900); x.font=`900 ${fs}px ${JP}`; x.fillText(c[L],mid,y0+isz+24);
+      if(s.oshi[ci]){ const lb=tt('g').o; x.font=`900 15px ${JP}`; const lw=x.measureText(lb).width+22, lx=mid+isz/2-lw+6, ly=y0-4;
+        x.fillStyle=K.plate1; x.beginPath(); x.moveTo(lx,ly); x.lineTo(lx+lw,ly); x.lineTo(lx+lw-8,ly+24); x.lineTo(lx,ly+24); x.closePath(); x.fill(); x.fillStyle=K.ink; x.textAlign='left'; x.fillText(lb,lx+8,ly+18);
+        brackets(x,mid-isz/2-2,y0-2,isz+4,isz+4,K.line,10); }
+      x.textAlign='left';
+    });
+  });
+  if(!s.sealedAt){ x.save(); x.globalAlpha=.13; x.translate(W/2+200,H/2); x.rotate(-12*Math.PI/180); x.fillStyle=K.text; x.font=`900 170px ${JP}`; x.textAlign='center'; x.fillText(tt('card_unsealed'),0,56); x.restore(); }
+}
+let cardTimer=null;
+function queueCard(){ clearTimeout(cardTimer); cardTimer=setTimeout(()=>drawCard($('card'),S),120); }
+const cardBlob = () => new Promise(res=>$('card').toBlob(res,'image/png'));
+
+/* ================= 共有 ================= */
+function shareText(){ let s=t('share_text')(t('prog')[S.prog]); if(S.prog>=2) s+='\n'+t('spoiler')(S.prog-1); const tg=tagList().join(' '); return tg ? s+'\n'+tg : s; }
+async function copyImage(){ try{ const b=await cardBlob(); await navigator.clipboard.write([new ClipboardItem({'image/png':b})]); toast(t('copied_img')); return true; }catch(e){ toast(t('no_clip')); return false; } }
+const openIntent = u => window.open(u,'_blank','noopener');
+$('shX').onclick=async()=>{ await copyImage(); openIntent('https://x.com/intent/post?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(shareUrl())); };
+$('shBsky').onclick=async()=>{ await copyImage(); openIntent('https://bsky.app/intent/compose?text='+encodeURIComponent(shareText()+'\n'+shareUrl())); };
+$('shThreads').onclick=async()=>{ await copyImage(); openIntent('https://www.threads.net/intent/post?text='+encodeURIComponent(shareText()+'\n'+shareUrl())); };
+$('shCopyImg').onclick=()=>copyImage();
+$('shSave').onclick=async()=>{ const b=await cardBlob(); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=`senbatsu-yosou-${(S.sealNo||'').replace(/[^0-9A-F]/g,'')}.png`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); toast(t('saved')); };
+$('shLink').onclick=async()=>{ try{ await navigator.clipboard.writeText(shareUrl()); toast(t('copied_link')); }catch(e){ toast(shareUrl()); } };
+$('shText').onclick=async()=>{ try{ await navigator.clipboard.writeText(shareText()+'\n'+shareUrl()); toast(t('copied_text')); }catch(e){} };
+$('shNative').onclick=async()=>{ try{ const b=await cardBlob(); const f=new File([b],'senbatsu-yosou.png',{type:'image/png'}); const d={text:shareText(), url:shareUrl()}; if(navigator.canShare && navigator.canShare({files:[f]})) d.files=[f]; await navigator.share(d); }catch(e){} };
+
+/* ================= 共有リンクの閲覧 ================= */
+async function showViewer(payload){
+  let s; try{ s=unpackShare(payload); }catch(e){ history.replaceState(null,'',location.pathname); return route(); }
+  $('maker').hidden=true; $('viewer').hidden=false;
+  const no=await sealNumber(s);
+  $('vTitle').textContent=t('v_title')(s.name);
+  $('vSub').textContent=t('v_sub')(fmtDate(s.sealedAt), t('stamp')[s.prog]);
+  $('vOk').textContent=t('v_ok')(no);
+  await drawCard($('vcard'), s, {sealNo:no});
+}
+
+/* ================= 言語と全体 ================= */
+function applyLang(){
+  document.documentElement.lang=HTMLLANG[lang];
+  document.querySelectorAll('[data-t]').forEach(el=>{ const v=t(el.dataset.t); if(typeof v==='string') el.innerHTML=v; });
+  document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+  document.title=`${t('title')}｜${t('game')} ${t('tag')}`;
+  $('infoDl').innerHTML=t('i').map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+}
+$('langs').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; lang=b.dataset.l; try{localStorage.setItem(LS+'-lang',lang);}catch(e){} applyLang(); route(); };
+function renderAll(first){ renderBoard(first?undefined:-1); renderSide(); queueCard(); }
+function route(first){
+  if(location.hash.startsWith('#s=')) return showViewer(location.hash.slice(3));
+  $('viewer').hidden=true; $('maker').hidden=false; renderAll(first);
+}
+window.addEventListener('hashchange',()=>route());
+(async function init(){
+  lang=pickLang(); load(); applyLang();
+  await loadIcons(); route(true);
+})();
+</script>
+</body>
+</html>
