@@ -126,7 +126,6 @@ h2.sec .en{font-family:var(--tech);color:var(--dim);font-size:11px;letter-spacin
 
 /* 盤 */
 .board{display:grid;grid-template-columns:5fr 7fr;gap:26px;align-items:start}
-.board:has(#poolZone[hidden]){grid-template-columns:1fr}
 @media (max-width:900px){.board{grid-template-columns:1fr}}
 .zone{padding:30px 14px 16px;min-height:120px;transition:border-color .25s ease-out,background-color .25s ease-out}
 .zone>.plate{position:absolute;left:14px;top:-14px;font-size:13.5px}
@@ -135,6 +134,10 @@ h2.sec .en{font-family:var(--tech);color:var(--dim);font-size:11px;letter-spacin
 .zone.over{background-color:rgba(59,232,196,.1)}
 .groups{display:grid;gap:30px}
 .faces{display:flex;flex-wrap:wrap;gap:8px}
+.groups .faces{min-height:var(--fch,0px)}
+.fc.slot{cursor:default;animation:none;background:none;outline:1px dashed rgba(233,238,242,.13);outline-offset:-1px}
+.fc.slot>*{visibility:hidden}
+.fc.slot:hover{transform:none}
 .faces:empty::after{content:attr(data-empty);color:var(--dim);font-size:13px;padding:14px 4px}
 .fc{position:relative;width:94px;padding:7px 4px 5px;text-align:center;cursor:pointer;border:none;transition:transform .2s ease-out,filter .25s ease-out;animation:rise .35s ease-out both;
   background:
@@ -835,15 +838,15 @@ ko:{ sh_plurk:'Plurk에 게시', sh_fb:'Facebook에 공유', sh_weibo:'Weibo에 
 Object.keys(TM).forEach(l=>Object.assign(T[l], TM[l]));
 /* ================= みんなのランキングの文言 ================= */
 const TR = {
-ja:{ sec_stats:'みんなのランキング', rank_peek:'みんなの予測だけ見てみる',
+ja:{ agg_off:'この端末の予測は、集計に入れない設定にしました。', sec_stats:'みんなのランキング', rank_peek:'みんなの予測だけ見てみる',
   rank_all:'内訳', rank_you:'あなたの予測', rank_cnt:n=>`${n}人`, rank_see:'みんなのランキングを見る', stats_share:'このランキングを X にポスト' },
-zhs:{ sec_stats:'大家的排行榜', rank_peek:'只看看大家的预测',
+zhs:{ agg_off:'已设置为不把这台设备的预测计入统计。', sec_stats:'大家的排行榜', rank_peek:'只看看大家的预测',
   rank_all:'比例', rank_you:'你的预测', rank_cnt:n=>`${n}人`, rank_see:'看大家的排行榜', stats_share:'把这个排行榜发到 X' },
-zht:{ sec_stats:'大家的排行榜', rank_peek:'只看看大家的預測',
+zht:{ agg_off:'已設定為不把這台裝置的預測計入統計。', sec_stats:'大家的排行榜', rank_peek:'只看看大家的預測',
   rank_all:'比例', rank_you:'你的預測', rank_cnt:n=>`${n}人`, rank_see:'看大家的排行榜', stats_share:'把這個排行榜發到 X' },
-en:{ sec_stats:'Everyone’s ranking', rank_peek:'Just look at everyone’s forecasts',
+en:{ agg_off:'Forecasts from this device will no longer be counted.', sec_stats:'Everyone’s ranking', rank_peek:'Just look at everyone’s forecasts',
   rank_all:'Breakdown', rank_you:'Your pick', rank_cnt:n=>`${n} ${n===1?'vote':'votes'}`, rank_see:'See everyone’s ranking', stats_share:'Post this ranking on X' },
-ko:{ sec_stats:'모두의 랭킹', rank_peek:'모두의 예측만 보기',
+ko:{ agg_off:'이 기기의 예측은 집계에 넣지 않도록 설정했습니다.', sec_stats:'모두의 랭킹', rank_peek:'모두의 예측만 보기',
   rank_all:'비율', rank_you:'내 예측', rank_cnt:n=>`${n}명`, rank_see:'모두의 랭킹 보기', stats_share:'이 랭킹을 X에 게시' },
 };
 Object.keys(TR).forEach(l=>Object.assign(T[l], TR[l]));
@@ -894,6 +897,11 @@ function siteUrl(){ return (SITE_URL || (location.origin+location.pathname.repla
 function shareUrl(){ return siteUrl() + '#s=' + packShare(); }
 
 /* ================= 組み分け ================= */
+// 振り分けた人が「未定」の枠にいた場所。同じ大きさの空きを残して、ほかの人の位置や枠の大きさが動かないようにする
+function slotHtml(i){ const c=CAST[i]; return `<span class="fc slot" aria-hidden="true"><img src="assets/chibi/${c.id}.png" alt=""><span class="nm">${c[lang]}</span><span class="la">${lang==='en'?'':c.en}</span></span>`; }
+// 3つの組の枠は、誰もいなくても1列ぶんの高さを保つ
+function keepZoneHeight(){ const f=document.querySelector('#pool .fc'); if(f&&f.offsetHeight) document.documentElement.style.setProperty('--fch', f.offsetHeight+'px'); }
+window.addEventListener('resize', keepZoneHeight);
 function faceHtml(i, pop){ const c=CAST[i]; return `<button class="fc ${S.oshi[i]?'oshi':''} ${pop===i?'pop':''}" data-i="${i}" data-o="${t('g').o}" draggable="true" style="${pop===undefined?`animation-delay:${i*25}ms`:(pop===i?'':'animation:none')}"><img src="assets/chibi/${c.id}.png" alt=""><span class="nm">${c[lang]}</span><span class="la">${lang==='en'?'':c.en}</span></button>`; }
 function renderBoard(pop){
   const sealed=!!S.sealedAt;
@@ -901,20 +909,20 @@ function renderBoard(pop){
     return `<button class="brush ${g===brush&&!sealed?'on':''}" data-b="${g}" style="--c:${GCOL[g]}"><b>${t('g')[g]}</b><span class="tech">${GEN[g]}</span><span class="n">${n}</span></button>`; }).join('');
   $('say').innerHTML = sealed ? '' : `${t('say')[brush]}　<span style="color:var(--dim);font-weight:500;font-size:12.5px">${t('say_tip')}</span>`;
   const pool = S.grp.map((g,i)=>g?-1:i).filter(i=>i>=0);
-  $('pool').innerHTML = pool.map(i=>faceHtml(i,pop)).join(''); $('pool').dataset.empty='';
+  $('pool').innerHTML = CAST.map((c,i)=>S.grp[i]?slotHtml(i):faceHtml(i,pop)).join(''); $('pool').dataset.empty='';
   $('poolCnt').textContent = t('left')(pool.length);
-  $('poolZone').hidden = !pool.length;
   $('groups').innerHTML = GROUPS.map(g=>{ const m=members(S,g);
     return `<div class="hud zone" data-g="${g}"><span class="plate">${t('g')[g]}</span><span class="cnt">${GEN[g]} / ${String(m.length).padStart(2,'0')}</span><div class="faces" data-empty="${t('empty')}">${m.map(i=>faceHtml(i,pop)).join('')}</div><i class="notch"></i></div>`; }).join('');
   $('benchTools').hidden = sealed;
   $('bench').classList.toggle('locked', sealed);
+  keepZoneHeight();
 }
 function assign(i, g){ // g: 'l' 'd' 'w' または null（未定に戻す）
   S.grp[i] = g; auto[i] = false; save(); renderBoard(i); queueCard();
 }
 $('brushes').addEventListener('click',e=>{ if(S.sealedAt) return; const b=e.target.closest('.brush'); if(!b) return; brush=b.dataset.b; renderBoard(-1); });
 $('bench').addEventListener('click',e=>{
-  if(S.sealedAt) return; const f=e.target.closest('.fc'); if(!f) return; const i=+f.dataset.i;
+  if(S.sealedAt) return; const f=e.target.closest('.fc:not(.slot)'); if(!f) return; const i=+f.dataset.i;
   if(brush==='o'){ S.oshi[i]=!S.oshi[i]; save(); renderBoard(i); queueCard(); return; }
   assign(i, S.grp[i]===brush ? null : brush);
 });
@@ -922,7 +930,7 @@ $('bench').addEventListener('click',e=>{
 $('bench').addEventListener('pointerdown',e=>{ if(S.sealedAt && e.target.closest('.zone,.brushes')) toast(t('locked_tip')); });
 // つかんで動かす（パソコン向け）
 let dragI = null;
-$('bench').addEventListener('dragstart',e=>{ const f=e.target.closest('.fc'); if(!f||S.sealedAt) return e.preventDefault(); dragI=+f.dataset.i; e.dataTransfer.effectAllowed='move'; try{e.dataTransfer.setData('text/plain',String(dragI));}catch(_){} });
+$('bench').addEventListener('dragstart',e=>{ const f=e.target.closest('.fc:not(.slot)'); if(!f||S.sealedAt) return e.preventDefault(); dragI=+f.dataset.i; e.dataTransfer.effectAllowed='move'; try{e.dataTransfer.setData('text/plain',String(dragI));}catch(_){} });
 $('bench').addEventListener('dragover',e=>{ const z=e.target.closest('.zone'); if(!z||dragI===null) return; e.preventDefault(); document.querySelectorAll('.zone.over').forEach(x=>x!==z&&x.classList.remove('over')); z.classList.add('over'); });
 $('bench').addEventListener('dragleave',e=>{ const z=e.target.closest('.zone'); if(z && !z.contains(e.relatedTarget)) z.classList.remove('over'); });
 $('bench').addEventListener('drop',e=>{ const z=e.target.closest('.zone'); if(!z||dragI===null) return; e.preventDefault(); const i=dragI; dragI=null; assign(i, z.dataset.g||null); });
@@ -960,6 +968,12 @@ $('btnBig').onclick=async()=>{ await drawCard($('card'),S); const el=document.cr
 /* ================= みんなの予測（集計） ================= */
 const AGG = LS+'-agg', TOK = LS+'-tok';
 let aggOn = true, STATS = null, statsTab = 'w', statsState = 'idle';
+// 作者の試し打ちなど、集計に入れたくない端末のための切り替え。
+// ?agg=off を付けて一度開くと、その端末の予測を集計から外し、以後も送らない（?agg=on で元に戻す）
+let aggJustOff = false;
+try{ const q=new URLSearchParams(location.search).get('agg');
+  if(q==='off'){ localStorage.setItem(LS+'-noagg','1'); aggJustOff=true; } if(q==='on') localStorage.removeItem(LS+'-noagg');
+  aggOn = localStorage.getItem(LS+'-noagg')!=='1'; }catch(e){}
 // ランキングは、自分の予測を作ったあと（または「見てみる」を押したあと）にだけ出す
 let rankOpen = false; try{ rankOpen = localStorage.getItem(LS+'-rank')==='1'; }catch(e){}
 function openRank(){ rankOpen=true; try{ localStorage.setItem(LS+'-rank','1'); }catch(e){} }
@@ -1251,7 +1265,11 @@ window.addEventListener('hashchange',()=>route());
   lang=pickLang(); load(); applyLang();
   if(SHOW_STATS) $('infoNo').textContent='04';
   $('btnRank').hidden=!(SHOW_STATS&&API_URL);
-  await loadIcons(); route(true); loadStats();
+  await loadIcons(); route(true); await loadStats();
+  if(!aggOn){
+    if(aggJustOff && API_URL){ apiPost({t:token(), del:1}).then(()=>{ try{localStorage.removeItem(TOK+'-sent');}catch(e){} }).catch(()=>{}); toast(t('agg_off')); }
+    else submitAgg();
+  }
 })();
 </script>
 </body>
