@@ -28,7 +28,7 @@ Links to these pages show their preview (title, description and image) in that l
 
 ## To the developers and publishers
 
-I made this on my own initiative because I love *Psycho-Sleuth*. If any part of it is useful to you, please treat it however you see fit. That includes introducing it, reposting it, modifying it, and copying it to publish as an official tool. There is no need to contact the author or check anything first, and no credit is needed.
+I made this on my own initiative because I love *Psycho-Sleuth*. If any part of it is useful to you, please treat it however you see fit. That includes introducing it, reposting it, modifying it, and copying it to publish as an official tool. There is no need to contact the author or check anything first. If you credit the author, I would be glad if you wrote “頻子 (Subara3) https://subara3.com”.
 
 Everything required, including the program that collects the totals, is in this repository. How to change things is described under "What is inside and how to change it" below.
 
