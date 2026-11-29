@@ -1,6 +1,6 @@
 # このツールの扱いについて／關於這個工具／About this tool
 
-Copyright (c) 2026 Subara3
+Copyright (c) 2026 頻子 (Subara3) https://subara3.com
 
 日本語・繁體中文・English の順に、同じ内容を書いています。
 
@@ -17,7 +17,7 @@ Copyright (c) 2026 Subara3
 - 紹介、リンク、画面や画像の転載
 - 改変、名前や見た目の変更、キャラクターや言語の追加
 - 複製して、みなさまのサーバーやアカウントで公開すること（公式のツールとして公開することも含みます）
-- 作者名の表示も必要ありません
+- 作者名を表示していただける場合は、「頻子（Subara3） https://subara3.com 」としていただけると嬉しいです
 
 集計用のプログラムも含めて、必要なものはすべてこのリポジトリに置いてあります。
 
@@ -49,7 +49,7 @@ Copyright (c) 2026 Subara3
 - 介紹、貼連結、轉載畫面或圖片
 - 修改、更改名稱或外觀、增加角色或語言
 - 複製到各位的伺服器或帳號上公開（包含作為官方工具公開）
-- 不需要標示作者名稱
+- 如果願意標示作者名稱，希望能寫成「頻子（Subara3） https://subara3.com 」
 
 包含統計用的程式在內，需要的東西都放在這個儲存庫裡了。
 
@@ -81,7 +81,7 @@ If any part of this is useful to you, please treat the code and text in this rep
 - Introducing it, linking to it, reposting screenshots or images
 - Modifying it, renaming or restyling it, adding characters or languages
 - Copying it and publishing it from your own server or account, including as an official tool
-- No credit to the author is needed
+- If you credit the author, I would be glad if you wrote “頻子 (Subara3) https://subara3.com”
 
 Everything required, including the program that collects the totals, is in this repository.
 
