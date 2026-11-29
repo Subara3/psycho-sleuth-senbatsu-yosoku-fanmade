@@ -220,6 +220,26 @@ input:focus{outline:none;border-color:var(--mint)}
 .sbar{display:flex;height:22px;background:rgba(233,238,242,.06);overflow:hidden}
 .sbar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--tech);font-size:11px;font-weight:700;color:#0a0d13;min-width:0;overflow:hidden;transition:flex-basis .45s ease-out;white-space:nowrap}
 .sbar .l{background:var(--mint)} .sbar .d{background:#aab2be} .sbar .w{background:var(--pink)}
+.rlock p{margin:0;font-weight:700;font-size:14.5px}
+.rlock .tools{margin-top:14px}
+.rrow{--c:var(--pink);display:grid;grid-template-columns:30px 40px 7.4em 1fr 6.4em;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(233,238,242,.1)}
+.rank-l .rrow{--c:var(--mint)} .rank-d .rrow{--c:#aab2be} .rank-o .rrow{--c:var(--plate1)}
+.rrow img{width:40px;height:40px}
+.rrow .rk{font-family:var(--tech);font-weight:700;font-size:15px;color:var(--dim);text-align:center}
+.rrow .nm{font-weight:900;font-size:13.5px;min-width:0;display:grid;gap:1px}
+.rrow .nm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rrow .nm em{font-style:normal;font-weight:700;font-size:10px;color:var(--c);letter-spacing:.04em;white-space:nowrap}
+.rbar{height:14px;background:rgba(233,238,242,.06);overflow:hidden}
+.rbar i{display:block;height:100%;background:var(--c);transform-origin:0 50%;animation:rgrow .45s ease-out both}
+@keyframes rgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rrow .pc{font-family:var(--tech);font-size:12px;color:var(--dim);text-align:right;white-space:nowrap}
+.rrow .pc b{font-size:15px;color:var(--text);margin-right:6px}
+.rrow.hi .rk{color:var(--c);font-size:21px}
+.rrow.r1{padding:10px 0}
+.rrow.r1 img{width:52px;height:52px;margin:-6px 0 -6px -6px}
+.rrow.r1 .nm{font-size:16px} .rrow.r1 .rbar{height:20px} .rrow.r1 .pc b{font-size:20px;color:var(--c)} .rrow.r1 .rk{font-size:28px}
+.rrow.zero{opacity:.5}
+@media (max-width:600px){ .rrow{grid-template-columns:22px 32px 5.2em 1fr 4.9em;gap:6px} .rrow img{width:32px;height:32px} .rrow.r1 img{width:40px;height:40px;margin:-4px 0 -4px -4px} .rrow .nm{font-size:12px} .rrow.r1 .nm{font-size:13.5px} .rrow .pc{font-size:11px} .rrow .pc b{font-size:13px;margin-right:4px} .rrow.r1 .pc b{font-size:16px} }
 .slegend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim);margin:10px 0 0}
 .slegend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--c);vertical-align:-1px}
 .stats .note{color:var(--dim);font-size:12px;margin:12px 0 0}
@@ -390,6 +410,7 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
           <button class="btn wide" id="shNative" data-t="sh_native"></button>
         </div>
         <button class="btn" id="btnCmpGo" hidden style="width:100%;margin-top:8px;border-color:var(--mint);color:var(--mint)"></button>
+        <button class="btn" id="btnRank" hidden style="width:100%;margin-top:8px" data-t="rank_see"></button>
         <div class="tools">
           <button class="btn small ghost" id="btnAgain" data-t="again"></button>
           <button class="btn small ghost" id="btnReplay" data-t="replay"></button>
@@ -399,7 +420,7 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
   </section>
 
   <section class="stats" id="statsSec" hidden>
-    <h2 class="sec"><span class="no">03</span><span data-t="sec_stats"></span><span class="en">EVERYONE'S FORECAST</span></h2>
+    <h2 class="sec"><span class="no">03</span><span data-t="sec_stats"></span><span class="en">EVERYONE'S RANKING</span></h2>
     <div class="hud"><div id="statsBody"></div><i class="notch"></i></div>
   </section>
 
@@ -814,6 +835,20 @@ en:{ sh_plurk:'Post on Plurk', sh_fb:'Share on Facebook', sh_weibo:'Post on Weib
 ko:{ sh_plurk:'Plurk에 게시', sh_fb:'Facebook에 공유', sh_weibo:'Weibo에 게시', pv_play:'트레일러 재생', l_src:'소스 코드' },
 };
 Object.keys(TM).forEach(l=>Object.assign(T[l], TM[l]));
+/* ================= みんなのランキングの文言 ================= */
+const TR = {
+ja:{ sec_stats:'みんなのランキング', rank_lock:'みんなのランキングは、自分の予測を作ると見られます。', rank_go:'予測を作る', rank_peek:'みんなの予測だけ見てみる',
+  rank_all:'内訳', rank_you:'あなたの予測', rank_cnt:n=>`${n}人`, rank_see:'みんなのランキングを見る', stats_share:'このランキングを X にポスト' },
+zhs:{ sec_stats:'大家的排行榜', rank_lock:'做好自己的预测后，就能看到大家的排行榜。', rank_go:'去做预测', rank_peek:'只看看大家的预测',
+  rank_all:'比例', rank_you:'你的预测', rank_cnt:n=>`${n}人`, rank_see:'看大家的排行榜', stats_share:'把这个排行榜发到 X' },
+zht:{ sec_stats:'大家的排行榜', rank_lock:'做好自己的預測後，就能看到大家的排行榜。', rank_go:'去做預測', rank_peek:'只看看大家的預測',
+  rank_all:'比例', rank_you:'你的預測', rank_cnt:n=>`${n}人`, rank_see:'看大家的排行榜', stats_share:'把這個排行榜發到 X' },
+en:{ sec_stats:'Everyone’s ranking', rank_lock:'Everyone’s ranking unlocks once you have made your own forecast.', rank_go:'Make my forecast', rank_peek:'Just look at everyone’s forecasts',
+  rank_all:'Breakdown', rank_you:'Your pick', rank_cnt:n=>`${n} ${n===1?'vote':'votes'}`, rank_see:'See everyone’s ranking', stats_share:'Post this ranking on X' },
+ko:{ sec_stats:'모두의 랭킹', rank_lock:'자신의 예측을 만들면 모두의 랭킹을 볼 수 있습니다.', rank_go:'예측 만들기', rank_peek:'모두의 예측만 보기',
+  rank_all:'비율', rank_you:'내 예측', rank_cnt:n=>`${n}명`, rank_see:'모두의 랭킹 보기', stats_share:'이 랭킹을 X에 게시' },
+};
+Object.keys(TR).forEach(l=>Object.assign(T[l], TR[l]));
 const HTMLLANG = {ja:'ja', zhs:'zh-Hans', zht:'zh-Hant', en:'en', ko:'ko'};
 // 言語ごとの入口ページ。リンクを貼ったときのプレビュー（画像と説明）がその言語になる
 const LANGDIR = {ja:'', zhs:'zh-hans/', zht:'zh-hant/', en:'en/', ko:'ko/'};
@@ -926,7 +961,10 @@ $('btnBig').onclick=async()=>{ await drawCard($('card'),S); const el=document.cr
 
 /* ================= みんなの予測（集計） ================= */
 const AGG = LS+'-agg', TOK = LS+'-tok';
-let aggOn = true, STATS = null, statsSort = 'w', statsState = 'idle';
+let aggOn = true, STATS = null, statsTab = 'w', statsState = 'idle';
+// ランキングは、自分の予測を作ったあと（または「見てみる」を押したあと）にだけ出す
+let rankOpen = false; try{ rankOpen = localStorage.getItem(LS+'-rank')==='1'; }catch(e){}
+function openRank(){ rankOpen=true; try{ localStorage.setItem(LS+'-rank','1'); }catch(e){} }
 let memTok = null;
 function token(){ if(memTok) return memTok; let v=null; try{ v=localStorage.getItem(TOK); }catch(e){}
   if(!/^[0-9a-f]{32}$/.test(v||'')){ v=hex(crypto.getRandomValues(new Uint8Array(16))); try{ localStorage.setItem(TOK,v); }catch(e){} }
@@ -940,24 +978,38 @@ async function loadStats(){ if(!API_URL||!SHOW_STATS) return; $('statsSec').hidd
   try{ const r=await fetch(API_URL,{cache:'no-store'}); const j=await r.json(); if(!j.ok) throw 0; STATS=j.stats; statsState='ok'; }catch(e){ statsState='err'; }
   renderStats(); }
 function renderStats(){ if(!API_URL||!SHOW_STATS) return; const el=$('statsBody');
+  if(S.sealedAt && !rankOpen) openRank();
+  if(!rankOpen){ el.innerHTML=`<div class="rlock"><p>${t('rank_lock')}</p><div class="tools"><button type="button" class="btn" data-rank="go" style="border-color:var(--mint);color:var(--mint)">${t('rank_go')}</button><button type="button" class="btn ghost" data-rank="peek">${t('rank_peek')}</button></div></div>`; return; }
   if(statsState==='err'){ el.innerHTML=`<p class="note" style="margin:0">${t('stats_err')}</p>`; return; }
   if(!STATS) { el.innerHTML=''; return; }
   const n=STATS.n|0;
   if(n<STATS_MIN){ el.innerHTML=`<p style="margin:0;font-weight:700">${t('stats_wait')(n,STATS_MIN)}</p><p class="note">${t('stats_note')}</p>`; return; }
   const pct=(k,i)=>Math.round((STATS[k][i]||0)/n*100);
   const top=k=>{ let b=0; for(let i=1;i<N;i++) if(STATS[k][i]>STATS[k][b]) b=i; return b; };
-  const order=[...Array(N).keys()].sort((a,b)=>STATS[statsSort][b]-STATS[statsSort][a] || a-b);
-  const tw=top('w'), tl=top('l'), to=top('o');
-  el.innerHTML=`<div class="tops"><div>${t('stats_top').w(CAST[tw][lang],pct('w',tw))}</div><div>${t('stats_top').l(CAST[tl][lang],pct('l',tl))}</div>${STATS.o[to]?`<div>${t('stats_top').o(CAST[to][lang],pct('o',to))}</div>`:''}</div>
-    <div class="meta"><span>${t('stats_n')(n)}</span><span class="sorts">${['w','l','d'].map(k=>`<button type="button" data-sort="${k}" class="${k===statsSort?'on':''}">${t('stats_sort')[k]}</button>`).join('')}</span></div>
-    ${order.map(i=>{ const c=CAST[i], tot=(STATS.l[i]+STATS.d[i]+STATS.w[i])||1, seg=k=>{ const v=STATS[k][i], p=Math.round(v/tot*100); return v?`<i class="${k}" style="flex:0 0 ${v/tot*100}%">${p>=9?p+'%':''}</i>`:''; };
-      return `<div class="srow"><img src="assets/chibi/${c.id}.png" alt=""><span class="nm">${c[lang]}</span><div class="sbar">${seg('l')}${seg('d')}${seg('w')}</div></div>`; }).join('')}
-    <div class="slegend"><span style="--c:var(--mint)">${t('g').l}</span><span style="--c:#aab2be">${t('g').d}</span><span style="--c:var(--pink)">${t('g').w}</span></div>
-    <p class="note">${t('stats_note')}</p>
+  const tw=top('w'), k=statsTab;
+  const tabs=`<div class="meta"><span>${t('stats_n')(n)}</span><span class="sorts">${['w','l','d','o','all'].map(v=>`<button type="button" data-tab="${v}" class="${v===k?'on':''}">${v==='all'?t('rank_all'):t('g')[v]}</button>`).join('')}</span></div>`;
+  let body;
+  if(k==='all'){
+    const order=[...Array(N).keys()].sort((a,b)=>STATS.w[b]-STATS.w[a] || a-b);
+    body=order.map(i=>{ const c=CAST[i], tot=(STATS.l[i]+STATS.d[i]+STATS.w[i])||1, seg=g=>{ const v=STATS[g][i], p=Math.round(v/tot*100); return v?`<i class="${g}" style="flex:0 0 ${v/tot*100}%">${p>=9?p+'%':''}</i>`:''; };
+      return `<div class="srow"><img src="assets/chibi/${c.id}.png" alt=""><span class="nm">${c[lang]}</span><div class="sbar">${seg('l')}${seg('d')}${seg('w')}</div></div>`; }).join('')
+      +`<div class="slegend"><span style="--c:var(--mint)">${t('g').l}</span><span style="--c:#aab2be">${t('g').d}</span><span style="--c:var(--pink)">${t('g').w}</span></div>`;
+  } else {
+    // 多い順に並べる。同じ人数なら同じ順位
+    const vals=STATS[k], order=[...Array(N).keys()].sort((a,b)=>vals[b]-vals[a] || a-b); let rank=0, prev=null;
+    body=`<div class="rank-${k}">`+order.map((i,idx)=>{ const c=CAST[i], v=vals[i]|0; if(v!==prev){ rank=idx+1; prev=v; }
+      const mine = k==='o' ? S.oshi[i] : S.grp[i]===k;
+      return `<div class="rrow ${v&&rank<=3?'hi r'+rank:''} ${v?'':'zero'}"><span class="rk">${v?rank:'–'}</span><img src="assets/chibi/${c.id}.png" alt=""><span class="nm"><span>${c[lang]}</span>${mine?`<em>${t('rank_you')}</em>`:''}</span><div class="rbar"><i style="width:${v/n*100}%"></i></div><span class="pc"><b>${pct(k,i)}%</b>${t('rank_cnt')(v)}</span></div>`; }).join('')+`</div>`;
+  }
+  el.innerHTML=tabs+body+`<p class="note">${t('stats_note')}</p>
     <div class="tools"><button class="btn small" id="statsPost">${t('stats_share')}</button></div>`;
   $('statsPost').onclick=()=>openIntent('https://x.com/intent/post?text='+encodeURIComponent(t('stats_post')(n,CAST[tw][lang],pct('w',tw))+'\n'+tagList().join(' '))+'&url='+encodeURIComponent(siteUrl()));
 }
-$('statsBody').addEventListener('click',e=>{ const b=e.target.closest('[data-sort]'); if(!b) return; statsSort=b.dataset.sort; renderStats(); });
+$('statsBody').addEventListener('click',e=>{ const tb=e.target.closest('[data-tab]'); if(tb){ statsTab=tb.dataset.tab; renderStats(); return; }
+  const rb=e.target.closest('[data-rank]'); if(!rb) return;
+  if(rb.dataset.rank==='go'){ $('bench').scrollIntoView({behavior:'smooth'}); return; }
+  openRank(); renderStats(); });
+$('btnRank').onclick=()=>$('statsSec').scrollIntoView({behavior:'smooth'});
 
 /* ================= 比べる ================= */
 const CMP = LS+'-cmp';
@@ -1201,6 +1253,7 @@ window.addEventListener('hashchange',()=>route());
 (async function init(){
   lang=pickLang(); load(); applyLang();
   if(SHOW_STATS) $('infoNo').textContent='04';
+  $('btnRank').hidden=!(SHOW_STATS&&API_URL);
   await loadIcons(); route(true); loadStats();
 })();
 </script>
