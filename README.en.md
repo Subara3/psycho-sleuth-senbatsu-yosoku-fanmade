@@ -80,7 +80,7 @@ After moving it, update `og:url` and `og:image` at the top of `index.html` to th
 When an image is made, the sorting result is sent to `API_URL`.
 
 - To stop collecting: set `API_URL` in `index.html` to `''`. Nothing is sent or shown after that.
-- To show the totals on the page: set `SHOW_STATS` to `true` (it is `false` now, so the totals are not shown).
+- To hide the totals from the page: set `SHOW_STATS` to `false` (it is `true` now, and the totals are shown as "Everyone's ranking").
 - To host the totals yourself: the receiving program is in `server/api.php` (the copy currently running is on the author's server, fanfic.subara3.com).
   1. Put `api.php` on a server with PHP 8 and SQLite (PDO). The data is saved in a `data/` folder that is created automatically next to it.
   2. Add the address where the tool is published (for example `https://example.com`) to `ALLOWED_ORIGINS` in `api.php`.

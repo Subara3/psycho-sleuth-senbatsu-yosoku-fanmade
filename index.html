@@ -483,9 +483,9 @@ const SITE_URL = '';
 const IS_LOCAL = ['127.0.0.1','localhost'].includes(location.hostname);
 const API_URL = IS_LOCAL ? (new URLSearchParams(location.search).get('api') || '') : 'https://fanfic.subara3.com/byonou/api.php';
 // 「みんなの予測」の表示は、いまは止めてある（集めるだけ）。確認用に ?stats=1 を付けて開いたときだけ表示する。
-// 公開するときは SHOW_STATS を true にする。
+// 「みんなのランキング」を画面に出すかどうか。隠すときは SHOW_STATS を false にする。
 const STATS_PREVIEW = new URLSearchParams(location.search).get('stats')==='1';
-const SHOW_STATS = false || STATS_PREVIEW;
+const SHOW_STATS = true || STATS_PREVIEW;
 const STATS_MIN = STATS_PREVIEW ? 1 : 5;   // この人数が集まるまでは集計を出さない
 
 // 発売前から公開されている12人だけを扱う（13人目は本編のネタバレになるので入れない）

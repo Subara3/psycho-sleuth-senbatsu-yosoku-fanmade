@@ -80,7 +80,7 @@
 製作圖片時，會把分組內容送到 `API_URL`。
 
 - 停止統計：把 `index.html` 的 `API_URL` 改成 `''`。之後不會送出，也不會顯示。
-- 在畫面上顯示統計結果：把 `SHOW_STATS` 改成 `true`（目前是 `false`，沒有顯示結果）。
+- 不在畫面上顯示統計結果：把 `SHOW_STATS` 改成 `false`（目前是 `true`，以「大家的排行榜」顯示）。
 - 自己架設統計：接收用的程式放在 `server/api.php`（目前運作中的那一份，放在作者的伺服器 fanfic.subara3.com）。步驟如下。
   1. 把 `api.php` 放到可以使用 PHP 8 與 SQLite（PDO）的伺服器。資料會保存在同一個位置自動建立的 `data/` 資料夾。
   2. 在 `api.php` 的 `ALLOWED_ORIGINS` 寫上工具公開的位置（例：`https://example.com`）。
