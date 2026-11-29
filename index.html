@@ -353,7 +353,7 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
         <div class="msg" id="sealMsg"></div>
       </div>
       <div id="sealed" hidden>
-        <div class="sealinfo"><span data-t="sealed_at"></span>　<span id="sealTime"></span><br><b id="sealNo"></b></div>
+        <div class="sealinfo"><span data-t="sealed_at"></span>　<span id="sealTime"></span></div>
         <div style="display:grid;gap:5px;font-size:12px;color:var(--dim);margin:12px 0 0"><span data-t="f_tags"></span><div class="tagsel" id="tagsel"></div></div>
         <p class="hint" style="margin:10px 0" data-t="share_hint"></p>
         <div class="share">
@@ -404,7 +404,6 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
   <h2 class="sec"><span class="no">SEALED</span><span id="vTitle"></span></h2>
   <p class="hint" id="vSub"></p>
   <div class="hud cardbox"><canvas id="vcard" width="1600" height="900"></canvas><i class="notch"></i></div>
-  <p class="ok" id="vOk"></p>
   <div class="hud cmpbox" id="cmpBox" hidden></div>
   <div class="cta">
     <button class="btn primary" style="width:auto" id="vCmp" data-t="cmp_make"></button>
@@ -769,6 +768,7 @@ ko:{
   foot3:'예측 내용은 사용 중인 기기와 공유 링크 안에 저장됩니다. 이미지를 만들면 분류 내용만 집계용으로 전송됩니다 (이름·한마디는 전송하지 않습니다).',
 }};
 Object.keys(TS).forEach(l=>Object.assign(T[l], TS[l]));
+{ const D={ja:'作成日', zhs:'制作日期', zht:'製作日期', en:'Made on', ko:'만든 날'}; Object.keys(D).forEach(l=>T[l].card_date=D[l]); }
 const HTMLLANG = {ja:'ja', zhs:'zh-Hans', zht:'zh-Hant', en:'en', ko:'ko'};
 
 /* ================= 状態 ================= */
@@ -860,7 +860,7 @@ function renderSide(){
   const sealed=!!S.sealedAt;
   $('inName').value=S.name; $('inNote').value=S.note;
   $('form').hidden=sealed; $('sealed').hidden=!sealed;
-  if(sealed){ $('sealTime').textContent=fmtDate(S.sealedAt); $('sealNo').textContent=S.sealNo; }
+  if(sealed){ $('sealTime').textContent=fmtDate(S.sealedAt); }
   $('shNative').hidden=!navigator.share;
   document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=t(el.dataset.ph));
   renderTags();
@@ -936,12 +936,13 @@ $('btnSeal').onclick=async()=>{
   if(placed(S)<3){ $('sealMsg').textContent=t('need_pick'); $('bench').scrollIntoView({behavior:'smooth'}); return; }
   if(!S.name){ $('sealMsg').textContent=t('need_name'); $('inName').focus(); return; }
   $('sealMsg').textContent='';
-  S.sealedAt=Date.now(); S.sealNo=await sealNumber(S); save();
+  S.sealedAt=Date.now(); S.sealNo=null; save();
   await drawCard($('card'),S);
   renderAll(); rite(); submitAgg();
 };
 $('btnAgain').onclick=()=>{ S.sealedAt=null; S.sealNo=null; save(); renderAll(); $('bench').scrollIntoView({behavior:'smooth'}); };
 $('btnReplay').onclick=()=>rite();
+function fmtDay(ms){ const d=new Date(ms), p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())}`; }
 function fmtDate(ms){ const d=new Date(ms), p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
 
 /* ================= 封印の演出 ================= */
@@ -950,7 +951,7 @@ function rite(){
   const rows=GROUPS.filter(g=>members(S,g).length);
   el.innerHTML=`<div class="hd">FORECAST LOCKED IN</div>
     <div class="st">${rows.map(g=>`<div class="rw" data-g="${g}"><span class="plate">${t('g')[g]}</span><div class="fs">${members(S,g).map((i,k)=>`<span style="animation-delay:${180+k*70}ms"><img src="assets/chibi/${CAST[i].id}.png" alt="">${CAST[i][lang]}</span>`).join('')}</div></div>`).join('')}</div>
-    <div class="lock"><div class="bx"><div class="big">${t('sealed_big')}</div><div class="no">${S.sealNo}</div></div></div><div class="flash"></div>`;
+    <div class="lock"><div class="bx"><div class="big">${t('sealed_big')}</div><div class="no">${fmtDay(S.sealedAt)}</div></div></div><div class="flash"></div>`;
   document.body.appendChild(el);
   const timers=[]; const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
   const glitch=()=>{ el.classList.remove('gl'); void el.offsetWidth; el.classList.add('gl'); };
@@ -1018,15 +1019,16 @@ function drawGroups(x,s,L,GX,GR,top,rh,gapY){
 // 縦長のカード（Instagram・小紅書など向け）
 async function drawCardTall(cv, s, o={}){
   const L=o.lang||lang, tt=k=>(T[L][k]??T.ja[k]), JP=fontJP(L);
-  await ensureFonts(L, CAST.map(c=>c[L]).join('')+tt('title')+tt('card_sub')+s.name+s.note+tt('card_answer')+tt('card_steam')+Object.values(tt('g')).join('')+tt('card_foot')+TAG.game[L]+TAG.tool[L]+tt('card_by')+tt('card_no')+tt('card_unsealed')+tt('none')+tt('game')+'「」“”0123456789');
+  await ensureFonts(L, CAST.map(c=>c[L]).join('')+tt('title')+tt('card_sub')+s.name+s.note+tt('card_answer')+tt('card_steam')+Object.values(tt('g')).join('')+tt('card_foot')+TAG.game[L]+TAG.tool[L]+tt('card_by')+tt('card_date')+tt('card_unsealed')+tt('none')+tt('game')+'「」“”0123456789');
   const W=1080,H=1350,x=cv.getContext('2d'); cv.width=W; cv.height=H; paintBg(x,W,H);
   const LX=56, RX=W-56; x.textAlign='left'; x.textBaseline='alphabetic';
   const title=L==='en'?tt('title').toUpperCase():tt('title'), tf=L==='en'?TECH:JP, tw=L==='en'?700:900, ts=fit(x,title,600,L==='en'?50:66,tf,tw);
   [[-4,K.pink],[4,K.mint],[0,K.text]].forEach(([dx,c])=>{ x.fillStyle=c; x.font=`${tw} ${ts}px ${tf}`; x.fillText(title,LX+dx,120); });
   x.fillStyle=K.line; x.fillRect(LX,142,30,1.5); x.fillStyle=K.text; x.font=`700 20px ${JP}`; x.fillText(tt('card_sub'),LX+42,149);
-  x.textAlign='right'; x.fillStyle=K.dim; x.font=`500 14px ${JP}`; x.fillText(tt('card_no'),RX,86);
-  x.fillStyle=K.mint; x.font=`700 26px ${TECH}`; x.fillText(s.sealedAt?(o.sealNo||s.sealNo||''):'—',RX,118);
-  x.fillStyle=K.dim; x.font=`500 14px ${TECH}`; x.fillText(s.sealedAt?fmtDate(s.sealedAt):tt('card_unsealed'),RX,142); x.textAlign='left';
+  x.textAlign='right'; x.fillStyle=K.dim; x.font=`500 14px ${JP}`; x.fillText(tt('card_date'),RX,92);
+  if(s.sealedAt){ x.fillStyle=K.mint; x.font=`700 28px ${TECH}`; x.fillText(fmtDay(s.sealedAt),RX,128); }
+  else { x.fillStyle=K.dim; x.font=`700 22px ${JP}`; x.fillText(tt('card_unsealed'),RX,126); }
+  x.textAlign='left';
   x.fillStyle=K.dim; x.font=`500 15px ${JP}`; x.fillText(tt('card_by'),LX,198);
   x.fillStyle=K.text; const ns=fit(x,s.name||'—',RX-LX,42,JP,900); x.font=`900 ${ns}px ${JP}`; x.fillText(s.name||'—',LX,244);
   drawGroups(x,s,L,LX,RX,304,232,50);
@@ -1046,7 +1048,7 @@ async function drawCardTall(cv, s, o={}){
 async function drawCard(cv, s, o={}){
   if((o.shape||s.shape)==='t') return drawCardTall(cv,s,o);
   const L=o.lang||lang, tt=k=>(T[L][k]??T.ja[k]), JP=fontJP(L);
-  await ensureFonts(L, CAST.map(c=>c[L]).join('')+tt('title')+tt('card_sub')+s.name+s.note+tt('card_answer')+tt('card_steam')+Object.values(tt('g')).join('')+tt('stamp').join('')+tt('card_foot')+TAG.game[L]+TAG.tool[L]+tt('card_by')+tt('card_no')+tt('card_unsealed')+tt('none')+tt('game')+'「」“”0123456789');
+  await ensureFonts(L, CAST.map(c=>c[L]).join('')+tt('title')+tt('card_sub')+s.name+s.note+tt('card_answer')+tt('card_steam')+Object.values(tt('g')).join('')+tt('stamp').join('')+tt('card_foot')+TAG.game[L]+TAG.tool[L]+tt('card_by')+tt('card_date')+tt('card_unsealed')+tt('none')+tt('game')+'「」“”0123456789');
   const W=1600,H=900,x=cv.getContext('2d'); cv.width=W; cv.height=H;
   paintBg(x,W,H);
 
@@ -1060,17 +1062,18 @@ async function drawCard(cv, s, o={}){
   let y=214;
   x.fillStyle=K.dim; x.font=`500 15px ${JP}`; x.fillText(tt('card_by'),LX,y); y+=50;
   x.fillStyle=K.text; const ns=fit(x,s.name||'—',LW,44,JP,900); x.font=`900 ${ns}px ${JP}`; x.fillText(s.name||'—',LX,y); y+=46;
-  x.fillStyle=K.dim; x.font=`500 15px ${JP}`; x.fillText(tt('card_no'),LX,y); y+=36;
-  x.fillStyle=K.mint; x.font=`700 31px ${TECH}`; x.fillText(s.sealedAt?(o.sealNo||s.sealNo||''):'—',LX,y); y+=26;
-  x.fillStyle=K.dim; x.font=`500 16px ${TECH}`; x.fillText(s.sealedAt?fmtDate(s.sealedAt):tt('card_unsealed'),LX,y); y+=34;
+  x.fillStyle=K.dim; x.font=`500 15px ${JP}`; x.fillText(tt('card_date'),LX,y); y+=36;
+  if(s.sealedAt){ x.fillStyle=K.mint; x.font=`700 31px ${TECH}`; x.fillText(fmtDay(s.sealedAt),LX,y); }
+  else { x.fillStyle=K.dim; x.font=`700 24px ${JP}`; x.fillText(tt('card_unsealed'),LX,y); }
+  y+=34;
   // メモ欄：ひとことを書けば文字が入り、書かなければ空欄（保存後にペイントなどで書き込む場所）
   { const my=y+4, mh=(H-216)-my; brackets(x,LX-6,my,LW+12,mh,'rgba(233,238,242,.55)',12);
     if(s.note){ x.fillStyle=K.text; x.font=`700 24px ${JP}`; const q=L==='en'?`“${s.note}”`:`「${s.note}」`; let line='', ly=my+40, lines=0;
       for(const ch of q){ if(x.measureText(line+ch).width>LW-8 && line){ x.fillText(line,LX,ly); line=ch; ly+=34; if(++lines>=4) break; } else line+=ch; }
       if(lines<4 && line) x.fillText(line,LX,ly); }
     else { x.fillStyle='rgba(139,149,165,.6)'; x.font=`500 13px ${TECH}`; x.fillText('MEMO',LX+2,my+20); } }
-  // バーコード風の飾り（封印番号から作る）
-  const seed=(o.sealNo||s.sealNo||'PS-0000-0000').replace(/[^0-9A-F]/g,''); let bx=LX; x.fillStyle=K.line;
+  // バーコード風の飾り（作成した時刻から作る）
+  const seed=String(s.sealedAt||1234567890123).split('').reverse().join(''); let bx=LX; x.fillStyle=K.line;
   for(let i=0;i<40&&bx<LX+210;i++){ const v=parseInt(seed[i%seed.length]||'0',16); const w=1+(v%4); if(i%2===0) x.fillRect(bx,H-196,w,22); bx+=w+1; }
   x.fillStyle=K.text; const as=fit(x,tt('card_answer'),LW,31,JP,900); x.font=`900 ${as}px ${JP}`; x.fillText(tt('card_answer'),LX,H-128);
   x.fillStyle=K.mint; const s2=fit(x,tt('card_steam'),LW,18,JP,700); x.font=`700 ${s2}px ${JP}`; x.fillText(tt('card_steam'),LX,H-98);
@@ -1092,7 +1095,7 @@ $('shX').onclick=async()=>{ await copyImage(); openIntent('https://x.com/intent/
 $('shBsky').onclick=async()=>{ await copyImage(); openIntent('https://bsky.app/intent/compose?text='+encodeURIComponent(shareText()+'\n'+shareUrl())); };
 $('shThreads').onclick=async()=>{ await copyImage(); openIntent('https://www.threads.net/intent/post?text='+encodeURIComponent(shareText()+'\n'+shareUrl())); };
 $('shCopyImg').onclick=()=>copyImage();
-$('shSave').onclick=async()=>{ const b=await cardBlob(); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=`senbatsu-yosou-${(S.sealNo||'').replace(/[^0-9A-F]/g,'')}.png`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); toast(t('saved')); };
+$('shSave').onclick=async()=>{ const b=await cardBlob(); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=`senbatsu-yosoku-${fmtDay(S.sealedAt||Date.now()).replace(/\./g,'')}.png`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); toast(t('saved')); };
 $('shLink').onclick=async()=>{ try{ await navigator.clipboard.writeText(shareUrl()); toast(t('copied_link')); }catch(e){ toast(shareUrl()); } };
 $('shText').onclick=async()=>{ try{ await navigator.clipboard.writeText(shareText()+'\n'+shareUrl()); toast(t('copied_text')); }catch(e){} };
 $('shNative').onclick=async()=>{ try{ const b=await cardBlob(); const f=new File([b],'senbatsu-yosou.png',{type:'image/png'}); const d={text:shareText(), url:shareUrl()}; if(navigator.canShare && navigator.canShare({files:[f]})) d.files=[f]; await navigator.share(d); }catch(e){} };
@@ -1101,11 +1104,9 @@ $('shNative').onclick=async()=>{ try{ const b=await cardBlob(); const f=new File
 async function showViewer(payload){
   let s; try{ s=unpackShare(payload); }catch(e){ history.replaceState(null,'',location.pathname); return route(); }
   $('maker').hidden=true; $('viewer').hidden=false;
-  const no=await sealNumber(s);
   $('vTitle').textContent=t('v_title')(s.name);
   $('vSub').textContent=t('v_sub')(fmtDate(s.sealedAt));
-  $('vOk').textContent=t('v_ok')(no);
-  await drawCard($('vcard'), s, {sealNo:no});
+  await drawCard($('vcard'), s);
   renderCompare(s, payload);
 }
 
