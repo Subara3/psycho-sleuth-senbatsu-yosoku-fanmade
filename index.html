@@ -220,8 +220,6 @@ input:focus{outline:none;border-color:var(--mint)}
 .sbar{display:flex;height:22px;background:rgba(233,238,242,.06);overflow:hidden}
 .sbar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--tech);font-size:11px;font-weight:700;color:#0a0d13;min-width:0;overflow:hidden;transition:flex-basis .45s ease-out;white-space:nowrap}
 .sbar .l{background:var(--mint)} .sbar .d{background:#aab2be} .sbar .w{background:var(--pink)}
-.rlock p{margin:0;font-weight:700;font-size:14.5px}
-.rlock .tools{margin-top:14px}
 .rrow{--c:var(--pink);display:grid;grid-template-columns:30px 40px 7.4em 1fr 6.4em;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(233,238,242,.1)}
 .rank-l .rrow{--c:var(--mint)} .rank-d .rrow{--c:#aab2be} .rank-o .rrow{--c:var(--plate1)}
 .rrow img{width:40px;height:40px}
@@ -837,15 +835,15 @@ ko:{ sh_plurk:'Plurk에 게시', sh_fb:'Facebook에 공유', sh_weibo:'Weibo에 
 Object.keys(TM).forEach(l=>Object.assign(T[l], TM[l]));
 /* ================= みんなのランキングの文言 ================= */
 const TR = {
-ja:{ sec_stats:'みんなのランキング', rank_lock:'みんなのランキングは、自分の予測を作ると見られます。', rank_go:'予測を作る', rank_peek:'みんなの予測だけ見てみる',
+ja:{ sec_stats:'みんなのランキング', rank_peek:'みんなの予測だけ見てみる',
   rank_all:'内訳', rank_you:'あなたの予測', rank_cnt:n=>`${n}人`, rank_see:'みんなのランキングを見る', stats_share:'このランキングを X にポスト' },
-zhs:{ sec_stats:'大家的排行榜', rank_lock:'做好自己的预测后，就能看到大家的排行榜。', rank_go:'去做预测', rank_peek:'只看看大家的预测',
+zhs:{ sec_stats:'大家的排行榜', rank_peek:'只看看大家的预测',
   rank_all:'比例', rank_you:'你的预测', rank_cnt:n=>`${n}人`, rank_see:'看大家的排行榜', stats_share:'把这个排行榜发到 X' },
-zht:{ sec_stats:'大家的排行榜', rank_lock:'做好自己的預測後，就能看到大家的排行榜。', rank_go:'去做預測', rank_peek:'只看看大家的預測',
+zht:{ sec_stats:'大家的排行榜', rank_peek:'只看看大家的預測',
   rank_all:'比例', rank_you:'你的預測', rank_cnt:n=>`${n}人`, rank_see:'看大家的排行榜', stats_share:'把這個排行榜發到 X' },
-en:{ sec_stats:'Everyone’s ranking', rank_lock:'Everyone’s ranking unlocks once you have made your own forecast.', rank_go:'Make my forecast', rank_peek:'Just look at everyone’s forecasts',
+en:{ sec_stats:'Everyone’s ranking', rank_peek:'Just look at everyone’s forecasts',
   rank_all:'Breakdown', rank_you:'Your pick', rank_cnt:n=>`${n} ${n===1?'vote':'votes'}`, rank_see:'See everyone’s ranking', stats_share:'Post this ranking on X' },
-ko:{ sec_stats:'모두의 랭킹', rank_lock:'자신의 예측을 만들면 모두의 랭킹을 볼 수 있습니다.', rank_go:'예측 만들기', rank_peek:'모두의 예측만 보기',
+ko:{ sec_stats:'모두의 랭킹', rank_peek:'모두의 예측만 보기',
   rank_all:'비율', rank_you:'내 예측', rank_cnt:n=>`${n}명`, rank_see:'모두의 랭킹 보기', stats_share:'이 랭킹을 X에 게시' },
 };
 Object.keys(TR).forEach(l=>Object.assign(T[l], TR[l]));
@@ -979,7 +977,7 @@ async function loadStats(){ if(!API_URL||!SHOW_STATS) return; $('statsSec').hidd
   renderStats(); }
 function renderStats(){ if(!API_URL||!SHOW_STATS) return; const el=$('statsBody');
   if(S.sealedAt && !rankOpen) openRank();
-  if(!rankOpen){ el.innerHTML=`<div class="rlock"><p>${t('rank_lock')}</p><div class="tools"><button type="button" class="btn" data-rank="go" style="border-color:var(--mint);color:var(--mint)">${t('rank_go')}</button><button type="button" class="btn ghost" data-rank="peek">${t('rank_peek')}</button></div></div>`; return; }
+  if(!rankOpen){ el.innerHTML=`<div class="rlock"><button type="button" class="btn" data-rank="peek">${t('rank_peek')}</button></div>`; return; }
   if(statsState==='err'){ el.innerHTML=`<p class="note" style="margin:0">${t('stats_err')}</p>`; return; }
   if(!STATS) { el.innerHTML=''; return; }
   const n=STATS.n|0;
@@ -1006,8 +1004,7 @@ function renderStats(){ if(!API_URL||!SHOW_STATS) return; const el=$('statsBody'
   $('statsPost').onclick=()=>openIntent('https://x.com/intent/post?text='+encodeURIComponent(t('stats_post')(n,CAST[tw][lang],pct('w',tw))+'\n'+tagList().join(' '))+'&url='+encodeURIComponent(siteUrl()));
 }
 $('statsBody').addEventListener('click',e=>{ const tb=e.target.closest('[data-tab]'); if(tb){ statsTab=tb.dataset.tab; renderStats(); return; }
-  const rb=e.target.closest('[data-rank]'); if(!rb) return;
-  if(rb.dataset.rank==='go'){ $('bench').scrollIntoView({behavior:'smooth'}); return; }
+  if(!e.target.closest('[data-rank]')) return;
   openRank(); renderStats(); });
 $('btnRank').onclick=()=>$('statsSec').scrollIntoView({behavior:'smooth'});
 
