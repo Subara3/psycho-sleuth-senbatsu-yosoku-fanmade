@@ -409,7 +409,7 @@ ja:{
   share_hint:'投稿画面に画像は自動で付きません。ボタンを押すと画像がコピーされるので、投稿画面で貼り付けてください。',
   sh_x:'X にポスト', sh_bsky:'Bluesky に投稿', sh_threads:'Threads に投稿', sh_native:'画像つきで共有する', sh_save:'画像を保存', sh_copyimg:'画像をコピー', sh_link:'リンクをコピー', sh_text:'文章をコピー',
   again:'予測を作り直す', replay:'演出をもう一度見る',
-  dice:'残りはおまかせ', clear:'リセット',
+  dice:'おまかせで振り分ける', clear:'リセット',
   card_sub:'病能探偵｜選抜予測', card_by:'予測した人', card_no:'予測ID', card_unsealed:'作成前',
   card_foot:'※ファンメイド（非公式）のツールで作成', card_answer:'答え合わせは本編で。', card_steam:'Steamで発売中／体験版あり（無料）', none:'なし',
   share_text:()=>`『病能探偵』の選抜予測を作りました。\n答え合わせは本編で！`,
@@ -448,7 +448,7 @@ zhs:{
   share_hint:'发帖页面不会自动附上图片。按下按钮后图片会被复制，请在发帖页面粘贴。',
   sh_x:'发到 X', sh_bsky:'发到 Bluesky', sh_threads:'发到 Threads', sh_native:'带图片分享', sh_save:'保存图片', sh_copyimg:'复制图片', sh_link:'复制链接', sh_text:'复制文案',
   again:'重新预测', replay:'再看一次演出',
-  dice:'剩下的随机', clear:'重置',
+  dice:'随机分组', clear:'重置',
   card_sub:'异病侦探｜选拔预测', card_by:'预测者', card_no:'预测ID', card_unsealed:'尚未生成',
   card_foot:'※由粉丝自制（非官方）工具生成', card_answer:'答案就在本篇里。', card_steam:'Steam 发售中／有免费试玩版', none:'无',
   share_text:()=>`我做了《异病侦探》的选拔预测。\n答案就在本篇里！`,
@@ -487,7 +487,7 @@ zht:{
   share_hint:'發文畫面不會自動附上圖片。按下按鈕後圖片會被複製，請在發文畫面貼上。',
   sh_x:'發到 X', sh_bsky:'發到 Bluesky', sh_threads:'發到 Threads', sh_native:'附上圖片分享', sh_save:'儲存圖片', sh_copyimg:'複製圖片', sh_link:'複製連結', sh_text:'複製文字',
   again:'重新預測', replay:'再看一次演出',
-  dice:'剩下的隨機', clear:'重設',
+  dice:'隨機分組', clear:'重設',
   card_sub:'異病偵探｜選拔預測', card_by:'預測者', card_no:'預測ID', card_unsealed:'尚未產生',
   card_foot:'※由粉絲自製（非官方）工具產生', card_answer:'答案就在本篇裡。', card_steam:'Steam 發售中／有免費試玩版', none:'無',
   share_text:()=>`我做了《異病偵探》的選拔預測。\n答案就在本篇裡！`,
@@ -526,7 +526,7 @@ en:{
   share_hint:'The image is not attached automatically. The button copies it, so paste it into the post.',
   sh_x:'Post on X', sh_bsky:'Post on Bluesky', sh_threads:'Post on Threads', sh_native:'Share with the image', sh_save:'Save image', sh_copyimg:'Copy image', sh_link:'Copy link', sh_text:'Copy text',
   again:'Start over', replay:'Replay the animation',
-  dice:'Randomize the rest', clear:'Reset',
+  dice:'Randomize', clear:'Reset',
   card_sub:'Psycho-Sleuth | Selection forecast', card_by:'Predicted by', card_no:'Forecast ID', card_unsealed:'DRAFT',
   card_foot:'Made with an unofficial fan tool', card_answer:'The answers are in the game.', card_steam:'Out now on Steam / free demo', none:'None',
   share_text:()=>`My Psycho-Sleuth selection forecast.\nThe answers are in the game!`,
@@ -603,7 +603,7 @@ function renderBoard(pop){
   $('bench').classList.toggle('locked', sealed);
 }
 function assign(i, g){ // g: 'l' 'd' 'w' または null（未定に戻す）
-  S.grp[i] = g; save(); renderBoard(i); queueCard();
+  S.grp[i] = g; auto[i] = false; save(); renderBoard(i); queueCard();
 }
 $('brushes').addEventListener('click',e=>{ if(S.sealedAt) return; const b=e.target.closest('.brush'); if(!b) return; brush=b.dataset.b; renderBoard(-1); });
 $('bench').addEventListener('click',e=>{
@@ -621,11 +621,15 @@ $('bench').addEventListener('dragend',()=>{ dragI=null; document.querySelectorAl
 function rnd(n){ const a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n; }
 // おまかせ：狼の人数は3〜5人（3人がいちばん出やすい）。本編の人数を当てにいかないための幅
 function diceFill(grp){ const free=grp.map((g,i)=>g?-1:i).filter(i=>i>=0); if(!free.length) return grp;
-  const r=rnd(100), target = r<60 ? 3 : r<85 ? 4 : 5; let need=Math.max(0, target-grp.filter(g=>g==='w').length);
+  const r=rnd(100), target = r<50 ? 3 : r<80 ? 4 : 5; let need=Math.max(0, target-grp.filter(g=>g==='w').length);
   for(let i=free.length-1;i>0;i--){ const j=rnd(i+1); [free[i],free[j]]=[free[j],free[i]]; }
   free.forEach(i=>{ if(need>0){ grp[i]='w'; need--; } else grp[i]=rnd(2)?'l':'d'; }); return grp; }
-$('btnDice').onclick=()=>{ diceFill(S.grp); save(); renderBoard(); queueCard(); };
-$('btnClear').onclick=()=>{ S.grp.fill(null); S.oshi.fill(false); save(); renderBoard(); queueCard(); };
+// おまかせで入れた人は覚えておき、もう一度押したら振り直す（自分で入れた人は動かさない）
+const auto = Array(N).fill(false);
+$('btnDice').onclick=()=>{ for(let i=0;i<N;i++) if(auto[i]) S.grp[i]=null;
+  const before=S.grp.slice(); diceFill(S.grp); for(let i=0;i<N;i++) auto[i]=!before[i]&&!!S.grp[i];
+  save(); renderBoard(); queueCard(); };
+$('btnClear').onclick=()=>{ S.grp.fill(null); S.oshi.fill(false); auto.fill(false); save(); renderBoard(); queueCard(); };
 
 /* ================= 入力と封印 ================= */
 function renderSide(){
