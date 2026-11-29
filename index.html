@@ -382,7 +382,7 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
   </section>
 
   <section class="info">
-    <h2 class="sec"><span class="no">04</span><span data-t="sec3"></span><span class="en">ABOUT THE GAME</span></h2>
+    <h2 class="sec"><span class="no" id="infoNo">03</span><span data-t="sec3"></span><span class="en">ABOUT THE GAME</span></h2>
     <div class="hud">
       <p class="blurb" data-t="i_blurb"></p>
       <dl id="infoDl"></dl>
@@ -433,7 +433,11 @@ const SITE_URL = '';
 // 手元（127.0.0.1 / localhost）で開いたときは本番の集計に送らない。試すときは ?api= で集計先を指定する
 const IS_LOCAL = ['127.0.0.1','localhost'].includes(location.hostname);
 const API_URL = IS_LOCAL ? (new URLSearchParams(location.search).get('api') || '') : 'https://fanfic.subara3.com/byonou/api.php';
-const STATS_MIN = 5;   // この人数が集まるまでは集計を出さない
+// 「みんなの予測」の表示は、いまは止めてある（集めるだけ）。確認用に ?stats=1 を付けて開いたときだけ表示する。
+// 公開するときは SHOW_STATS を true にする。
+const STATS_PREVIEW = new URLSearchParams(location.search).get('stats')==='1';
+const SHOW_STATS = false || STATS_PREVIEW;
+const STATS_MIN = STATS_PREVIEW ? 1 : 5;   // この人数が集まるまでは集計を出さない
 
 // 発売前から公開されている12人だけを扱う（13人目は本編のネタバレになるので入れない）
 const CAST = [
@@ -724,7 +728,7 @@ ja:{
   stats_top:{w:(n,p)=>`いちばん狼だと疑われているのは <b>${n}</b>（${p}%）`, l:(n,p)=>`いちばん生き残ると思われているのは <b>${n}</b>（${p}%）`, o:(n,p)=>`いちばん気になられているのは <b>${n}</b>（${p}%）`},
   stats_share:'この集計を X にポスト', stats_post:(n,name,p)=>`『病能探偵』みんなの選抜予測（${n}人）：いちばん狼だと疑われているのは${name}（${p}%）でした。`,
   agg_ck:'みんなの予測の集計に参加する',
-  agg_note:'送るのは振り分けの内容だけです。名前やひとことは送りません。',
+  agg_note:'送るのは振り分けの内容だけです。名前やひとことは送りません。集計結果の公開は準備中です。',
   foot3:'予測の内容は、お使いの端末と共有リンクの中に保存されます。集計に参加した場合だけ、振り分けの内容が集計用のサーバーに送られます（名前・ひとことは送りません）。',
 },
 zhs:{
@@ -736,7 +740,7 @@ zhs:{
   stats_top:{w:(n,p)=>`最被怀疑是狼的是 <b>${n}</b>（${p}%）`, l:(n,p)=>`最被看好能存活的是 <b>${n}</b>（${p}%）`, o:(n,p)=>`最让人在意的是 <b>${n}</b>（${p}%）`},
   stats_share:'把这份统计发到 X', stats_post:(n,name,p)=>`《异病侦探》大家的选拔预测（${n}人）：最被怀疑是狼的是${name}（${p}%）。`,
   agg_ck:'参加「大家的预测」统计',
-  agg_note:'只会发送分组内容，不会发送名字和留言。',
+  agg_note:'只会发送分组内容，不会发送名字和留言。统计结果的公开还在准备中。',
   foot3:'预测内容保存在你的设备和分享链接里。只有参加统计时，分组内容才会发送到统计用的服务器（不发送名字和留言）。',
 },
 zht:{
@@ -748,7 +752,7 @@ zht:{
   stats_top:{w:(n,p)=>`最被懷疑是狼的是 <b>${n}</b>（${p}%）`, l:(n,p)=>`最被看好能存活的是 <b>${n}</b>（${p}%）`, o:(n,p)=>`最讓人在意的是 <b>${n}</b>（${p}%）`},
   stats_share:'把這份統計發到 X', stats_post:(n,name,p)=>`《異病偵探》大家的選拔預測（${n}人）：最被懷疑是狼的是${name}（${p}%）。`,
   agg_ck:'參加「大家的預測」統計',
-  agg_note:'只會傳送分組內容，不會傳送名字和留言。',
+  agg_note:'只會傳送分組內容，不會傳送名字和留言。統計結果的公開還在準備中。',
   foot3:'預測內容保存在你的裝置和分享連結裡。只有參加統計時，分組內容才會傳送到統計用的伺服器（不傳送名字和留言）。',
 },
 en:{
@@ -760,7 +764,7 @@ en:{
   stats_top:{w:(n,p)=>`Most suspected as a wolf: <b>${n}</b> (${p}%)`, l:(n,p)=>`Most expected to survive: <b>${n}</b> (${p}%)`, o:(n,p)=>`Most people are curious about: <b>${n}</b> (${p}%)`},
   stats_share:'Post these totals on X', stats_post:(n,name,p)=>`Psycho-Sleuth selection forecasts so far (${n} people): the most suspected wolf is ${name} (${p}%).`,
   agg_ck:'Add my forecast to “Everyone’s forecast”',
-  agg_note:'Only your sorting is sent. Your name and note are never sent.',
+  agg_note:'Only your sorting is sent. Your name and note are never sent. The totals are not public yet.',
   foot3:'Your prediction is stored on your device and inside the share link. Only if you join the totals is your sorting sent to the counting server (never your name or note).',
 },
 ko:{
@@ -772,7 +776,7 @@ ko:{
   stats_top:{w:(n,p)=>`가장 늑대로 의심받는 사람은 <b>${n}</b> (${p}%)`, l:(n,p)=>`가장 생존할 것 같은 사람은 <b>${n}</b> (${p}%)`, o:(n,p)=>`가장 신경 쓰이는 사람은 <b>${n}</b> (${p}%)`},
   stats_share:'이 집계를 X에 게시', stats_post:(n,name,p)=>`《사이코 슬루스》 모두의 선발 예측(${n}명): 가장 늑대로 의심받는 사람은 ${name}(${p}%)였습니다.`,
   agg_ck:'「모두의 예측」 집계에 참여하기',
-  agg_note:'보내는 것은 분류 내용뿐입니다. 이름과 한마디는 보내지 않습니다.',
+  agg_note:'보내는 것은 분류 내용뿐입니다. 이름과 한마디는 보내지 않습니다. 집계 결과 공개는 준비 중입니다.',
   foot3:'예측 내용은 사용 중인 기기와 공유 링크 안에 저장됩니다. 집계에 참여한 경우에만 분류 내용이 집계용 서버로 전송됩니다 (이름·한마디는 전송하지 않습니다).',
 }};
 Object.keys(TS).forEach(l=>Object.assign(T[l], TS[l]));
@@ -893,10 +897,10 @@ async function apiPost(body){ const r=await fetch(API_URL,{method:'POST',headers
 function submitAgg(){ if(!API_URL) return; let sent=false; try{ sent=localStorage.getItem(TOK+'-sent')==='1'; }catch(e){}
   if(aggOn){ apiPost({t:token(), g:grpStr(S), o:oshiStr(S)}).then(()=>{ try{localStorage.setItem(TOK+'-sent','1');}catch(e){} }).catch(()=>{}); }
   else if(sent){ apiPost({t:token(), del:1}).then(()=>{ try{localStorage.removeItem(TOK+'-sent');}catch(e){} }).catch(()=>{}); } }
-async function loadStats(){ if(!API_URL) return; $('statsSec').hidden=false; statsState='loading';
+async function loadStats(){ if(!API_URL||!SHOW_STATS) return; $('statsSec').hidden=false; statsState='loading';
   try{ const r=await fetch(API_URL,{cache:'no-store'}); const j=await r.json(); if(!j.ok) throw 0; STATS=j.stats; statsState='ok'; }catch(e){ statsState='err'; }
   renderStats(); }
-function renderStats(){ if(!API_URL) return; const el=$('statsBody');
+function renderStats(){ if(!API_URL||!SHOW_STATS) return; const el=$('statsBody');
   if(statsState==='err'){ el.innerHTML=`<p class="note" style="margin:0">${t('stats_err')}</p>`; return; }
   if(!STATS) { el.innerHTML=''; return; }
   const n=STATS.n|0;
@@ -1137,6 +1141,7 @@ function route(first){
 window.addEventListener('hashchange',()=>route());
 (async function init(){
   lang=pickLang(); load(); applyLang();
+  if(SHOW_STATS) $('infoNo').textContent='04';
   await loadIcons(); route(true); loadStats();
 })();
 </script>
