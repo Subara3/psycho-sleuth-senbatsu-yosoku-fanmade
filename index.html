@@ -292,9 +292,8 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
     <aside class="sidecol">
       <div class="form" id="form">
         <label><span data-t="f_name"></span><input type="text" id="inName" maxlength="20" data-ph="f_name_ph"></label>
-        <label><span data-t="f_prog"></span><div class="seg" id="segProg"></div></label>
         <label><span data-t="f_note"></span><input type="text" id="inNote" maxlength="40" data-ph="f_note_ph"></label>
-        <label class="ck"><input type="checkbox" id="ckMemo"><span data-t="f_memo"></span></label>
+        <div class="hint" style="margin:-6px 0 0" data-t="memo_hint"></div>
         <button class="btn primary" id="btnSeal" data-t="seal"></button>
         <div class="msg" id="sealMsg"></div>
       </div>
@@ -400,8 +399,8 @@ ja:{
   say:{l:'<b>生き残る</b>と思うキャラをタップ。', d:'<b>脱落する</b>と思うキャラをタップ。', w:'<b>狼</b>だと思うキャラをタップ。', o:'<b>気になる</b>キャラをタップ。どの枠にいるキャラでも選べます。'},
   say_tip:'もう一度タップで取り消し。ドラッグでも動かせます。',
   pool:'未定', empty:'まだ誰もいません', left:n=>`あと${n}人`,
-  f_name:'名前', f_name_ph:'カードに表示されます', f_prog:'いつの予測？', f_note:'ひとこと（任意）', f_note_ph:'例：おじさんは絶対に生き残る',
-  f_memo:'書き込み用の空欄をカードに入れる（保存したあと、ペイントなどで書き込めます）',
+  f_name:'名前', f_name_ph:'カードに表示されます', f_prog:'いつの予測？', f_note:'ひとこと（任意）', f_note_ph:'例：最後まで生き残ってほしい',
+  memo_hint:'ひとことを書かなければ、カードのその場所は空欄のままになります。画像を保存したあと、ペイントなどで自由に書き込めます。',
   f_tags:'投稿に付けるタグ', tag_fan:'公式の二次創作企画のタグ',
   prog:['プレイ前','体験版クリア','1章クリア','2章クリア','3章クリア','4章クリア'],
   stamp:['プレイ前の予測','体験版クリア時点の予測','1章クリア時点の予測','2章クリア時点の予測','3章クリア時点の予測','4章クリア時点の予測'],
@@ -413,10 +412,10 @@ ja:{
   dice:'残りはおまかせ', clear:'リセット',
   card_sub:'病能探偵｜選抜予測', card_by:'予測した人', card_no:'予測ID', card_unsealed:'作成前',
   card_foot:'※ファンメイド（非公式）のツールで作成', card_answer:'答え合わせは本編で。', card_steam:'Steamで発売中／体験版あり（無料）', none:'なし',
-  share_text:st=>`『病能探偵』の選抜予測を作りました（${st}）。\n答え合わせは本編で！`,
+  share_text:()=>`『病能探偵』の選抜予測を作りました。\n答え合わせは本編で！`,
   spoiler:n=>`※${n}章までのネタバレを含むかもしれません`,
   copied_img:'画像をコピーしました。投稿画面で貼り付けてください。', copied_link:'リンクをコピーしました。', copied_text:'文章をコピーしました。', saved:'画像を保存しました。', no_clip:'このブラウザでは画像をコピーできません。「画像を保存」をお使いください。',
-  v_title:n=>`${n} さんの選抜予測`, v_sub:(d,p)=>`${p}／${d} 作成`, v_ok:no=>`予測ID ${no}（作成後に内容が書き換えられていないことを確認しました）`,
+  v_title:n=>`${n} さんの選抜予測`, v_sub:d=>`${d} 作成`, v_ok:no=>`予測ID ${no}（作成後に内容が書き換えられていないことを確認しました）`,
   v_make:'自分も予測を作る', v_steam:'Steamで体験版を遊ぶ（無料）',
   i_blurb:'認知の異常「病能」を抱えた13人が、教団に支配された大聖堂で命がけの選抜に挑む推理アドベンチャー。ルールはひとつ。「誰にも気づかれず殺人を成功させた者は、神になれる」。',
   i:[['タイトル','病能探偵（Psycho-Sleuth）'],['ジャンル','ミステリー／サイコロジカル／ビジュアルノベル'],['対応機種','PC（Steam）'],['対応言語','日本語・英語・繁体字中国語・簡体字中国語・韓国語（音声は日本語）'],['発売日','2026年11月5日（体験版は無料で配信中）'],['開発','PHOSEPO INC.（台湾）']],
@@ -439,8 +438,8 @@ zhs:{
   say:{l:'点选你觉得会<b>存活</b>的角色。', d:'点选你觉得会<b>退场</b>的角色。', w:'点选你觉得是<b>狼</b>的角色。', o:'点选你<b>在意</b>的角色，在哪一组都可以选。'},
   say_tip:'再点一次取消，也可以直接拖动。',
   pool:'未定', empty:'这里还没有人', left:n=>`还剩 ${n} 人`,
-  f_name:'名字', f_name_ph:'会显示在卡片上', f_prog:'什么时候的预测？', f_note:'一句话（选填）', f_note_ph:'例：大叔绝对能活下来',
-  f_memo:'在卡片上留一块空白（保存后可以用画图软件自己写）',
+  f_name:'名字', f_name_ph:'会显示在卡片上', f_prog:'什么时候的预测？', f_note:'一句话（选填）', f_note_ph:'例：希望能活到最后',
+  memo_hint:'不填的话，卡片上的这块位置会留白。保存图片后，可以用画图软件自己写上去。',
   f_tags:'发帖时附带的话题', tag_fan:'官方二创活动的话题',
   prog:['游玩前','通关试玩版','通关第1章','通关第2章','通关第3章','通关第4章'],
   stamp:['游玩前的预测','通关试玩版时的预测','通关第1章时的预测','通关第2章时的预测','通关第3章时的预测','通关第4章时的预测'],
@@ -452,10 +451,10 @@ zhs:{
   dice:'剩下的随机', clear:'重置',
   card_sub:'异病侦探｜选拔预测', card_by:'预测者', card_no:'预测ID', card_unsealed:'尚未生成',
   card_foot:'※由粉丝自制（非官方）工具生成', card_answer:'答案就在本篇里。', card_steam:'Steam 发售中／有免费试玩版', none:'无',
-  share_text:st=>`我做了《异病侦探》的选拔预测（${st}）。\n答案就在本篇里！`,
+  share_text:()=>`我做了《异病侦探》的选拔预测。\n答案就在本篇里！`,
   spoiler:n=>`※可能包含第${n}章为止的剧透`,
   copied_img:'已复制图片，请在发帖页面粘贴。', copied_link:'已复制链接。', copied_text:'已复制文案。', saved:'已保存图片。', no_clip:'当前浏览器无法复制图片，请使用「保存图片」。',
-  v_title:n=>`${n} 的选拔预测`, v_sub:(d,p)=>`${p}／${d} 生成`, v_ok:no=>`预测ID ${no}（已确认生成后内容未被改动）`,
+  v_title:n=>`${n} 的选拔预测`, v_sub:d=>`${d} 生成`, v_ok:no=>`预测ID ${no}（已确认生成后内容未被改动）`,
   v_make:'我也来预测', v_steam:'在 Steam 玩免费试玩版',
   i_blurb:'13 名身怀认知异常「病能」的人，在被教团支配的大教堂里参加赌上性命的选拔。规则只有一条：「不被任何人发现而成功杀人的人，就能成为神」。',
   i:[['名称','异病侦探（Psycho-Sleuth）'],['类型','推理／心理／视觉小说'],['平台','PC（Steam）'],['语言','日语、英语、繁体中文、简体中文、韩语（语音为日语）'],['发售日','2026 年 11 月 5 日（免费试玩版发布中）'],['开发','PHOSEPO INC.（台湾）']],
@@ -478,8 +477,8 @@ zht:{
   say:{l:'點選你覺得會<b>存活</b>的角色。', d:'點選你覺得會<b>退場</b>的角色。', w:'點選你覺得是<b>狼</b>的角色。', o:'點選你<b>在意</b>的角色，在哪一組都可以選。'},
   say_tip:'再點一次取消，也可以直接拖曳。',
   pool:'未定', empty:'這裡還沒有人', left:n=>`還剩 ${n} 人`,
-  f_name:'名字', f_name_ph:'會顯示在卡片上', f_prog:'什麼時候的預測？', f_note:'一句話（選填）', f_note_ph:'例：大叔絕對能活下來',
-  f_memo:'在卡片上留一塊空白（儲存後可以用小畫家等自己寫）',
+  f_name:'名字', f_name_ph:'會顯示在卡片上', f_prog:'什麼時候的預測？', f_note:'一句話（選填）', f_note_ph:'例：希望能活到最後',
+  memo_hint:'不填的話，卡片上的這塊位置會留白。儲存圖片後，可以用小畫家等自己寫上去。',
   f_tags:'發文時附上的標籤', tag_fan:'官方二創活動的標籤',
   prog:['遊玩前','通關試玩版','通關第1章','通關第2章','通關第3章','通關第4章'],
   stamp:['遊玩前的預測','通關試玩版時的預測','通關第1章時的預測','通關第2章時的預測','通關第3章時的預測','通關第4章時的預測'],
@@ -491,10 +490,10 @@ zht:{
   dice:'剩下的隨機', clear:'重設',
   card_sub:'異病偵探｜選拔預測', card_by:'預測者', card_no:'預測ID', card_unsealed:'尚未產生',
   card_foot:'※由粉絲自製（非官方）工具產生', card_answer:'答案就在本篇裡。', card_steam:'Steam 發售中／有免費試玩版', none:'無',
-  share_text:st=>`我做了《異病偵探》的選拔預測（${st}）。\n答案就在本篇裡！`,
+  share_text:()=>`我做了《異病偵探》的選拔預測。\n答案就在本篇裡！`,
   spoiler:n=>`※可能包含第${n}章為止的劇透`,
   copied_img:'已複製圖片，請在發文畫面貼上。', copied_link:'已複製連結。', copied_text:'已複製文字。', saved:'已儲存圖片。', no_clip:'此瀏覽器無法複製圖片，請使用「儲存圖片」。',
-  v_title:n=>`${n} 的選拔預測`, v_sub:(d,p)=>`${p}／${d} 產生`, v_ok:no=>`預測ID ${no}（已確認產生後內容未被更動）`,
+  v_title:n=>`${n} 的選拔預測`, v_sub:d=>`${d} 產生`, v_ok:no=>`預測ID ${no}（已確認產生後內容未被更動）`,
   v_make:'我也來預測', v_steam:'在 Steam 玩免費試玩版',
   i_blurb:'13 名身懷認知異常「病能」的人，在被教團支配的大教堂裡參加賭上性命的選拔。規則只有一條：「不被任何人發現而成功殺人的人，就能成為神」。',
   i:[['名稱','異病偵探（Psycho-Sleuth）'],['類型','推理／心理／視覺小說'],['平台','PC（Steam）'],['語言','日文、英文、繁體中文、簡體中文、韓文（語音為日文）'],['發售日','2026 年 11 月 5 日（免費試玩版發布中）'],['開發','PHOSEPO INC.（台灣）']],
@@ -517,8 +516,8 @@ en:{
   say:{l:'Tap the characters you think <b>survive</b>.', d:'Tap the characters you think are <b>out</b>.', w:'Tap the characters you think are <b>wolves</b>.', o:'Tap anyone you are <b>curious about</b>. Works in any group.'},
   say_tip:'Tap again to undo. You can also drag.',
   pool:'Undecided', empty:'Nobody here yet', left:n=>`${n} left`,
-  f_name:'Name', f_name_ph:'Shown on the card', f_prog:'When is this prediction from?', f_note:'One line (optional)', f_note_ph:'e.g. The old man is definitely surviving',
-  f_memo:'Leave a blank box on the card (write in it later with any paint app)',
+  f_name:'Name', f_name_ph:'Shown on the card', f_prog:'When is this prediction from?', f_note:'One line (optional)', f_note_ph:'e.g. I hope they make it to the end',
+  memo_hint:'Leave this empty and that spot on the card stays blank, so you can write in it later with any paint app.',
   f_tags:'Hashtags for your post', tag_fan:'Official fan creation event tags',
   prog:['Before playing','Demo cleared','Ch.1 cleared','Ch.2 cleared','Ch.3 cleared','Ch.4 cleared'],
   stamp:['Predicted before playing','Predicted after the demo','Predicted after Chapter 1','Predicted after Chapter 2','Predicted after Chapter 3','Predicted after Chapter 4'],
@@ -530,10 +529,10 @@ en:{
   dice:'Randomize the rest', clear:'Reset',
   card_sub:'Psycho-Sleuth | Selection forecast', card_by:'Predicted by', card_no:'Forecast ID', card_unsealed:'DRAFT',
   card_foot:'Made with an unofficial fan tool', card_answer:'The answers are in the game.', card_steam:'Out now on Steam / free demo', none:'None',
-  share_text:st=>`My Psycho-Sleuth selection forecast (${st.toLowerCase()}).\nThe answers are in the game!`,
+  share_text:()=>`My Psycho-Sleuth selection forecast.\nThe answers are in the game!`,
   spoiler:n=>`May contain spoilers up to Chapter ${n}.`,
   copied_img:'Image copied. Paste it into your post.', copied_link:'Link copied.', copied_text:'Text copied.', saved:'Image saved.', no_clip:'This browser cannot copy images. Use “Save image”.',
-  v_title:n=>`${n}’s selection forecast`, v_sub:(d,p)=>`${p} / created ${d}`, v_ok:no=>`Forecast ID ${no} (verified: not altered after it was made)`,
+  v_title:n=>`${n}’s selection forecast`, v_sub:d=>`created ${d}`, v_ok:no=>`Forecast ID ${no} (verified: not altered after it was made)`,
   v_make:'Make your own', v_steam:'Play the free demo on Steam',
   i_blurb:'Thirteen people afflicted with cognitive disorders called Pathosyncs are drawn into a deadly selection inside a cathedral ruled by a cult. There is one rule: whoever kills without being found out becomes a god.',
   i:[['Title','Psycho-Sleuth'],['Genre','Mystery / Psychological / Visual novel'],['Platform','PC (Steam)'],['Languages','Japanese, English, Traditional Chinese, Simplified Chinese, Korean (Japanese voices)'],['Release','November 5, 2026 (free demo available)'],['Developer','PHOSEPO INC. (Taiwan)']],
@@ -620,28 +619,30 @@ $('bench').addEventListener('dragleave',e=>{ const z=e.target.closest('.zone'); 
 $('bench').addEventListener('drop',e=>{ const z=e.target.closest('.zone'); if(!z||dragI===null) return; e.preventDefault(); const i=dragI; dragI=null; assign(i, z.dataset.g||null); });
 $('bench').addEventListener('dragend',()=>{ dragI=null; document.querySelectorAll('.zone.over').forEach(x=>x.classList.remove('over')); });
 function rnd(n){ const a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n; }
-$('btnDice').onclick=()=>{ for(let i=0;i<N;i++) if(!S.grp[i]) S.grp[i]=['l','d','d','w'][rnd(4)]; save(); renderBoard(); queueCard(); };
+// おまかせ：狼の人数は3〜5人（3人がいちばん出やすい）。本編の人数を当てにいかないための幅
+function diceFill(grp){ const free=grp.map((g,i)=>g?-1:i).filter(i=>i>=0); if(!free.length) return grp;
+  const r=rnd(100), target = r<60 ? 3 : r<85 ? 4 : 5; let need=Math.max(0, target-grp.filter(g=>g==='w').length);
+  for(let i=free.length-1;i>0;i--){ const j=rnd(i+1); [free[i],free[j]]=[free[j],free[i]]; }
+  free.forEach(i=>{ if(need>0){ grp[i]='w'; need--; } else grp[i]=rnd(2)?'l':'d'; }); return grp; }
+$('btnDice').onclick=()=>{ diceFill(S.grp); save(); renderBoard(); queueCard(); };
 $('btnClear').onclick=()=>{ S.grp.fill(null); S.oshi.fill(false); save(); renderBoard(); queueCard(); };
 
 /* ================= 入力と封印 ================= */
 function renderSide(){
   const sealed=!!S.sealedAt;
   $('inName').value=S.name; $('inNote').value=S.note;
-  $('segProg').innerHTML=t('prog').map((p,i)=>`<button type="button" data-p="${i}" class="${i===S.prog?'on':''}">${p}</button>`).join('');
   $('form').hidden=sealed; $('sealed').hidden=!sealed;
   if(sealed){ $('sealTime').textContent=fmtDate(S.sealedAt); $('sealNo').textContent=S.sealNo; }
   $('shNative').hidden=!navigator.share;
   document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=t(el.dataset.ph));
-  $('ckMemo').checked=!!S.memo; renderTags();
+  renderTags();
 }
-$('ckMemo').onchange=e=>{ S.memo=e.target.checked; save(); queueCard(); };
 function tagList(){ const out=[]; if(tagOn.game) out.push(TAG.game[lang]); if(tagOn.tool) out.push(TAG.tool[lang]); if(tagOn.alt) out.push(lang==='en'?TAG.game.ja:TAG.game.en); if(tagOn.fan) out.push(TAG.fan[lang]); return [...new Set(out)]; }
 function renderTags(){ const alt = lang==='en'?TAG.game.ja:TAG.game.en;
   $('tagsel').innerHTML=[['game',TAG.game[lang]],['tool',TAG.tool[lang]],['alt',alt],['fan',TAG.fan[lang]]].map(([k,v])=>`<button type="button" data-tag="${k}" class="${tagOn[k]?'on':''}">${v}</button>`).join('')+`<small>${TAG.fan[lang]}：${t('tag_fan')}</small>`; }
 $('tagsel').onclick=e=>{ const b=e.target.closest('[data-tag]'); if(!b) return; e.preventDefault(); tagOn[b.dataset.tag]=!tagOn[b.dataset.tag]; renderTags(); };
 $('inName').oninput=e=>{ S.name=e.target.value.trim(); save(); queueCard(); };
 $('inNote').oninput=e=>{ S.note=e.target.value.trim(); save(); queueCard(); };
-$('segProg').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; e.preventDefault(); S.prog=+b.dataset.p; save(); renderSide(); queueCard(); };
 $('btnSeal').onclick=async()=>{
   if(placed(S)<3){ $('sealMsg').textContent=t('need_pick'); $('bench').scrollIntoView({behavior:'smooth'}); return; }
   if(!S.name){ $('sealMsg').textContent=t('need_name'); $('inName').focus(); return; }
@@ -717,16 +718,12 @@ async function drawCard(cv, s, o={}){
   x.fillStyle=K.dim; x.font=`500 15px ${JP}`; x.fillText(tt('card_no'),LX,y); y+=36;
   x.fillStyle=K.mint; x.font=`700 31px ${TECH}`; x.fillText(s.sealedAt?(o.sealNo||s.sealNo||''):'—',LX,y); y+=26;
   x.fillStyle=K.dim; x.font=`500 16px ${TECH}`; x.fillText(s.sealedAt?fmtDate(s.sealedAt):tt('card_unsealed'),LX,y); y+=34;
-  // いつの予想か
-  const st=tt('stamp')[s.prog]||tt('stamp')[0]; const ss=fit(x,st,LW-40,23,JP,900); x.font=`900 ${ss}px ${JP}`; const sw=x.measureText(st).width+36;
-  x.fillStyle=K.pink; x.beginPath(); x.moveTo(LX,y); x.lineTo(LX+sw,y); x.lineTo(LX+sw-14,y+42); x.lineTo(LX,y+42); x.closePath(); x.fill();
-  x.fillStyle='#12060d'; x.textBaseline='middle'; x.fillText(st,LX+14,y+22); x.textBaseline='alphabetic'; y+=84;
-  // メモ欄（ひとこと、または書き込み用の空欄）
-  if(s.note||s.memo){ const my=470, mh=190; brackets(x,LX-6,my,LW+12,mh,'rgba(233,238,242,.55)',12);
-    if(s.note){ x.fillStyle=K.text; x.font=`700 23px ${JP}`; const q=L==='en'?`“${s.note}”`:`「${s.note}」`; let line='', ly=my+34, lines=0;
-      for(const ch of q){ if(x.measureText(line+ch).width>LW-8 && line){ x.fillText(line,LX,ly); line=ch; ly+=31; if(++lines>=3) break; } else line+=ch; }
-      if(lines<3 && line) x.fillText(line,LX,ly); }
-    else { x.fillStyle='rgba(139,149,165,.7)'; x.font=`500 13px ${TECH}`; x.fillText('MEMO',LX+2,my+20); } }
+  // メモ欄：ひとことを書けば文字が入り、書かなければ空欄（保存後にペイントなどで書き込む場所）
+  { const my=y+4, mh=(H-216)-my; brackets(x,LX-6,my,LW+12,mh,'rgba(233,238,242,.55)',12);
+    if(s.note){ x.fillStyle=K.text; x.font=`700 24px ${JP}`; const q=L==='en'?`“${s.note}”`:`「${s.note}」`; let line='', ly=my+40, lines=0;
+      for(const ch of q){ if(x.measureText(line+ch).width>LW-8 && line){ x.fillText(line,LX,ly); line=ch; ly+=34; if(++lines>=4) break; } else line+=ch; }
+      if(lines<4 && line) x.fillText(line,LX,ly); }
+    else { x.fillStyle='rgba(139,149,165,.6)'; x.font=`500 13px ${TECH}`; x.fillText('MEMO',LX+2,my+20); } }
   // バーコード風の飾り（封印番号から作る）
   const seed=(o.sealNo||s.sealNo||'PS-0000-0000').replace(/[^0-9A-F]/g,''); let bx=LX; x.fillStyle=K.line;
   for(let i=0;i<40&&bx<LX+210;i++){ const v=parseInt(seed[i%seed.length]||'0',16); const w=1+(v%4); if(i%2===0) x.fillRect(bx,H-196,w,22); bx+=w+1; }
@@ -764,7 +761,7 @@ function queueCard(){ clearTimeout(cardTimer); cardTimer=setTimeout(()=>drawCard
 const cardBlob = () => new Promise(res=>$('card').toBlob(res,'image/png'));
 
 /* ================= 共有 ================= */
-function shareText(){ let s=t('share_text')(t('prog')[S.prog]); if(S.prog>=2) s+='\n'+t('spoiler')(S.prog-1); const tg=tagList().join(' '); return tg ? s+'\n'+tg : s; }
+function shareText(){ const s=t('share_text')(), tg=tagList().join(' '); return tg ? s+'\n'+tg : s; }
 async function copyImage(){ try{ const b=await cardBlob(); await navigator.clipboard.write([new ClipboardItem({'image/png':b})]); toast(t('copied_img')); return true; }catch(e){ toast(t('no_clip')); return false; } }
 const openIntent = u => window.open(u,'_blank','noopener');
 $('shX').onclick=async()=>{ await copyImage(); openIntent('https://x.com/intent/post?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(shareUrl())); };
@@ -782,7 +779,7 @@ async function showViewer(payload){
   $('maker').hidden=true; $('viewer').hidden=false;
   const no=await sealNumber(s);
   $('vTitle').textContent=t('v_title')(s.name);
-  $('vSub').textContent=t('v_sub')(fmtDate(s.sealedAt), t('stamp')[s.prog]);
+  $('vSub').textContent=t('v_sub')(fmtDate(s.sealedAt));
   $('vOk').textContent=t('v_ok')(no);
   await drawCard($('vcard'), s, {sealNo:no});
 }
