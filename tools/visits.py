@@ -1,4 +1,4 @@
-"""開いた数と、「いま」の欄ごとに分けた狼の予測を表示する（作者用）。
+"""開いた数と、「進行度」ごとに分けた狼の予測を表示する（作者用）。
 
     python tools/visits.py            本番（fanfic.subara3.com）から読む
     python tools/visits.py <api の URL>
