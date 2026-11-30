@@ -118,7 +118,7 @@ h2.sec .en{font-family:var(--tech);color:var(--dim);font-size:11px;letter-spacin
 .brush .tech{font-size:10px;color:var(--dim)}
 .brush .n{position:absolute;right:10px;top:8px;font-family:var(--tech);font-weight:700;font-size:17px}
 .brush::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--c);transform:scaleX(.18);transform-origin:left;transition:transform .3s ease-out}
-.brush:hover{border-color:var(--line)}
+@media (hover:hover){.brush:hover{border-color:var(--line)}}
 .brush.on{background:linear-gradient(90deg,var(--plate1),var(--plate2));color:var(--plateink);border-color:var(--plate1)}
 .brush.on .tech{color:#4b5563}.brush.on::after{transform:scaleX(1)}
 .say{font-weight:700;font-size:13.5px;margin:6px 0 20px;min-height:1.7em}
@@ -146,7 +146,7 @@ h2.sec .en{font-family:var(--tech);color:var(--dim);font-size:11px;letter-spacin
    linear-gradient(var(--line),var(--line)) left bottom/11px 1px no-repeat, linear-gradient(var(--line),var(--line)) left bottom/1px 11px no-repeat,
    linear-gradient(var(--line),var(--line)) right bottom/11px 1px no-repeat, linear-gradient(var(--line),var(--line)) right bottom/1px 11px no-repeat,
    #141922}
-.fc:hover{transform:translateY(-3px)}
+@media (hover:hover){.fc:hover{transform:translateY(-3px)}}
 .fc img{width:76px;height:76px;display:block;margin:0 auto;pointer-events:none}
 .fc .nm{display:block;font-weight:900;font-size:14.5px;line-height:1.25;white-space:nowrap}
 .fc .la{display:block;font-family:var(--tech);font-size:9.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
@@ -154,6 +154,11 @@ h2.sec .en{font-family:var(--tech);color:var(--dim);font-size:11px;letter-spacin
 .fc.oshi::after{content:attr(data-o);position:absolute;right:-5px;top:-7px;background:var(--plate1);color:var(--plateink);font-weight:900;font-size:11px;padding:0 9px 0 6px;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
 .zone[data-g=d] .fc img{filter:grayscale(1) brightness(.8)}
 .fc.pop{animation:pop .3s ease-out both}
+.fc,.brush{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.fc.lifting{opacity:.3}
+.fc.ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;margin:0;animation:none;opacity:.92;filter:drop-shadow(0 8px 16px rgba(0,0,0,.55));transition:none}
+#inStageNote{margin-top:-6px}
+.form select option{background:#0a0d13;color:var(--text)}
 @keyframes pop{0%{transform:scale(.7);opacity:.2}70%{transform:scale(1.07)}100%{transform:none;opacity:1}}
 .locked .fc,.locked .brush{pointer-events:none}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0;align-items:center}
@@ -165,8 +170,9 @@ h2.sec .en{font-family:var(--tech);color:var(--dim);font-size:11px;letter-spacin
 .cardbox canvas{display:block;height:auto}
 .form{display:grid;gap:12px}
 .form label{font-size:12px;color:var(--dim);letter-spacing:.06em;display:grid;gap:5px}
-input[type=text]{background:rgba(10,13,19,.9);border:1px solid var(--soft);padding:9px 11px;width:100%;transition:border-color .25s ease-out;font-weight:700}
-input:focus{outline:none;border-color:var(--mint)}
+input[type=text],.form select{background:rgba(10,13,19,.9);border:1px solid var(--soft);padding:9px 11px;width:100%;transition:border-color .25s ease-out;font-weight:700}
+input:focus,.form select:focus{outline:none;border-color:var(--mint)}
+.form select{color:var(--text);font:inherit;font-weight:700;appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .seg button{background:rgba(10,13,19,.9);border:1px solid var(--soft);padding:6px 4px;cursor:pointer;font-size:12.5px;color:var(--dim);transition:all .25s ease-out}
 .seg button.on{background:linear-gradient(90deg,var(--plate1),var(--plate2));color:var(--plateink);border-color:var(--plate1);font-weight:700}
@@ -326,7 +332,7 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
   .fc .nm{font-size:12.5px}
   .fc .la{font-size:8.5px;letter-spacing:.08em}
   .groups{gap:26px}
-  input[type=text]{font-size:16px}
+  input[type=text],.form select{font-size:16px}
   .seg button{padding:9px 2px;font-size:12px}
   .btn{padding:10px 8px;font-size:13px}
   .btn.small{padding:6px 10px}
@@ -390,6 +396,8 @@ footer .links{display:flex;gap:16px;flex-wrap:wrap}
         <label><span data-t="f_name"></span><input type="text" id="inName" maxlength="20" data-ph="f_name_ph"></label>
         <label><span data-t="f_note"></span><input type="text" id="inNote" maxlength="40" data-ph="f_note_ph"></label>
         <div class="hint" style="margin:-6px 0 0" data-t="memo_hint"></div>
+        <label><span data-t="f_stage"></span><select id="inStage"></select></label>
+        <input type="text" id="inStageNote" maxlength="40" data-ph="f_stage_ph" hidden>
         <button class="btn primary" id="btnSeal" data-t="seal"></button>
         <div class="msg" id="sealMsg"></div>
       </div>
@@ -524,7 +532,7 @@ ja:{
   sec1:'12人を予測する', sec2:'画像にして共有', sec3:'『病能探偵』について',
   g:{l:'生き残る', d:'脱落する', w:'人狼', o:'気になる'},
   say:{l:'<b>生き残る</b>と思うキャラをタップ。', d:'<b>脱落する</b>と思うキャラをタップ。', w:'<b>人狼</b>だと思うキャラをタップ。', o:'<b>気になる</b>キャラをタップ。どの枠にいるキャラでも選べます。'},
-  say_tip:'もう一度タップで取り消し。ドラッグでも動かせます。',
+  say_tip:'もう一度タップで取り消し。ドラッグでも動かせます。', say_tip_touch:'もう一度タップで取り消し。長押しすると、つかんで動かせます。', f_stage:'いま（任意・集計用）', f_stage_ph:'その他（自由に書けます）', stages:['選ばない','プレイ前','体験版後','その他'],
   pool:'未定', empty:'まだ誰もいません', left:n=>`あと${n}人`,
   f_name:'名前', f_name_ph:'カードに表示されます', f_prog:'いつの予測？', f_note:'ひとこと（任意）', f_note_ph:'例：最後まで生き残ってほしい',
   memo_hint:'ひとことを書かなければ、カードのその場所は空欄のままになります。画像を保存したあと、ペイントなどで自由に書き込めます。',
@@ -563,7 +571,7 @@ zhs:{
   sec1:'给 12 人分组', sec2:'生成图片并分享', sec3:'关于《异病侦探》',
   g:{l:'存活', d:'退场', w:'狼人', o:'在意'},
   say:{l:'点选你觉得会<b>存活</b>的角色。', d:'点选你觉得会<b>退场</b>的角色。', w:'点选你觉得是<b>狼人</b>的角色。', o:'点选你<b>在意</b>的角色，在哪一组都可以选。'},
-  say_tip:'再点一次取消，也可以直接拖动。',
+  say_tip:'再点一次取消，也可以直接拖动。', say_tip_touch:'再点一次取消。长按可以拖动。', f_stage:'现在（选填，用于统计）', f_stage_ph:'其他（可自由填写）', stages:['不选','游玩前','玩过体验版','其他'],
   pool:'未定', empty:'这里还没有人', left:n=>`还剩 ${n} 人`,
   f_name:'名字', f_name_ph:'会显示在卡片上', f_prog:'什么时候的预测？', f_note:'一句话（选填）', f_note_ph:'例：希望能活到最后',
   memo_hint:'不填的话，卡片上的这块位置会留白。保存图片后，可以用画图软件自己写上去。',
@@ -602,7 +610,7 @@ zht:{
   sec1:'替 12 人分組', sec2:'產生圖片並分享', sec3:'關於《異病偵探》',
   g:{l:'存活', d:'退場', w:'狼人', o:'在意'},
   say:{l:'點選你覺得會<b>存活</b>的角色。', d:'點選你覺得會<b>退場</b>的角色。', w:'點選你覺得是<b>狼人</b>的角色。', o:'點選你<b>在意</b>的角色，在哪一組都可以選。'},
-  say_tip:'再點一次取消，也可以直接拖曳。',
+  say_tip:'再點一次取消，也可以直接拖曳。', say_tip_touch:'再點一次取消。長按可以拖曳。', f_stage:'現在（選填，用於統計）', f_stage_ph:'其他（可自由填寫）', stages:['不選','遊玩前','玩過體驗版','其他'],
   pool:'未定', empty:'這裡還沒有人', left:n=>`還剩 ${n} 人`,
   f_name:'名字', f_name_ph:'會顯示在卡片上', f_prog:'什麼時候的預測？', f_note:'一句話（選填）', f_note_ph:'例：希望能活到最後',
   memo_hint:'不填的話，卡片上的這塊位置會留白。儲存圖片後，可以用小畫家等自己寫上去。',
@@ -641,7 +649,7 @@ en:{
   sec1:'Sort the twelve', sec2:'Make the image and share', sec3:'About Psycho-Sleuth',
   g:{l:'Survives', d:'Out', w:'Wolf', o:'Curious'},
   say:{l:'Tap the characters you think <b>survive</b>.', d:'Tap the characters you think are <b>out</b>.', w:'Tap the characters you think are <b>wolves</b>.', o:'Tap anyone you are <b>curious about</b>. Works in any group.'},
-  say_tip:'Tap again to undo. You can also drag.',
+  say_tip:'Tap again to undo. You can also drag.', say_tip_touch:'Tap again to undo. Press and hold to drag.', f_stage:'Right now (optional, for the tally)', f_stage_ph:'Other (write anything)', stages:['Prefer not to say','Before playing','After the demo','Other'],
   pool:'Undecided', empty:'Nobody here yet', left:n=>`${n} left`,
   f_name:'Name', f_name_ph:'Shown on the card', f_prog:'When is this prediction from?', f_note:'One line (optional)', f_note_ph:'e.g. I hope they make it to the end',
   memo_hint:'Leave this empty and that spot on the card stays blank, so you can write in it later with any paint app.',
@@ -691,7 +699,7 @@ T.ko = {
   sec1:'12명을 예측하기', sec2:'이미지로 만들어 공유', sec3:'《사이코 슬루스》에 대하여',
   g:{l:'생존', d:'탈락', w:'늑대인간', o:'신경 쓰임'},
   say:{l:'<b>생존</b>할 것 같은 캐릭터를 탭하세요.', d:'<b>탈락</b>할 것 같은 캐릭터를 탭하세요.', w:'<b>늑대인간</b>일 것 같은 캐릭터를 탭하세요.', o:'<b>신경 쓰이는</b> 캐릭터를 탭하세요. 어느 칸에 있어도 고를 수 있습니다.'},
-  say_tip:'다시 탭하면 취소됩니다. 드래그로도 옮길 수 있습니다.',
+  say_tip:'다시 탭하면 취소됩니다. 드래그로도 옮길 수 있습니다.', say_tip_touch:'다시 탭하면 취소됩니다. 길게 누르면 끌어서 옮길 수 있습니다.', f_stage:'지금 (선택, 집계용)', f_stage_ph:'기타 (자유롭게 적어 주세요)', stages:['선택 안 함','플레이 전','체험판 후','기타'],
   pool:'미정', empty:'아직 아무도 없습니다', left:n=>`${n}명 남음`,
   f_name:'이름', f_name_ph:'카드에 표시됩니다', f_note:'한마디 (선택)', f_note_ph:'예: 끝까지 살아남았으면 좋겠다',
   memo_hint:'한마디를 쓰지 않으면 카드의 그 자리는 빈칸으로 남습니다. 이미지를 저장한 뒤 그림판 등으로 자유롭게 써넣을 수 있습니다.',
@@ -783,7 +791,7 @@ ja:{
   stats_sort:{w:'人狼だと思われている順', l:'生き残ると思われている順', d:'脱落すると思われている順'},
   stats_top:{w:(n,p)=>`いちばん人狼だと疑われているのは <b>${n}</b>（${p}%）`, l:(n,p)=>`いちばん生き残ると思われているのは <b>${n}</b>（${p}%）`, o:(n,p)=>`いちばん気になられているのは <b>${n}</b>（${p}%）`},
   stats_share:'この集計を X にポスト', stats_post:(n,name,p)=>`『病能探偵』みんなの選抜予測（${n}人）：いちばん人狼だと疑われているのは${name}（${p}%）でした。`,
-  foot3:'予測の内容は、お使いの端末と共有リンクの中に保存されます。画像を作ると、振り分けの内容だけが集計用に送られます（名前・ひとことは送りません）。',
+  foot3:'予測の内容は、お使いの端末と共有リンクの中に保存されます。画像を作ると、振り分けの内容と「いま」の欄だけが集計用に送られます（名前・ひとことは送りません）。',
 },
 zhs:{
   sec_stats:'大家的预测', stats_n:n=>`正在统计 ${n} 人的预测`,
@@ -793,7 +801,7 @@ zhs:{
   stats_sort:{w:'按被怀疑是狼人的程度', l:'按被认为会存活的程度', d:'按被认为会退场的程度'},
   stats_top:{w:(n,p)=>`最被怀疑是狼人的是 <b>${n}</b>（${p}%）`, l:(n,p)=>`最被看好能存活的是 <b>${n}</b>（${p}%）`, o:(n,p)=>`最让人在意的是 <b>${n}</b>（${p}%）`},
   stats_share:'把这份统计发到 X', stats_post:(n,name,p)=>`《异病侦探》大家的选拔预测（${n}人）：最被怀疑是狼人的是${name}（${p}%）。`,
-  foot3:'预测内容保存在你的设备和分享链接里。生成图片时，只有分组内容会被发送用于统计（不发送名字和留言）。',
+  foot3:'预测内容保存在你的设备和分享链接里。生成图片时，只有分组内容和「现在」一栏会被发送用于统计（不发送名字和留言）。',
 },
 zht:{
   sec_stats:'大家的預測', stats_n:n=>`正在統計 ${n} 人的預測`,
@@ -803,7 +811,7 @@ zht:{
   stats_sort:{w:'依被懷疑是狼人的程度', l:'依被認為會存活的程度', d:'依被認為會退場的程度'},
   stats_top:{w:(n,p)=>`最被懷疑是狼人的是 <b>${n}</b>（${p}%）`, l:(n,p)=>`最被看好能存活的是 <b>${n}</b>（${p}%）`, o:(n,p)=>`最讓人在意的是 <b>${n}</b>（${p}%）`},
   stats_share:'把這份統計發到 X', stats_post:(n,name,p)=>`《異病偵探》大家的選拔預測（${n}人）：最被懷疑是狼人的是${name}（${p}%）。`,
-  foot3:'預測內容保存在你的裝置和分享連結裡。產生圖片時，只有分組內容會被傳送用於統計（不傳送名字和留言）。',
+  foot3:'預測內容保存在你的裝置和分享連結裡。產生圖片時，只有分組內容和「現在」一欄會被傳送用於統計（不傳送名字和留言）。',
 },
 en:{
   sec_stats:'Everyone’s forecast', stats_n:n=>`Counting ${n} forecasts`,
@@ -813,7 +821,7 @@ en:{
   stats_sort:{w:'Most suspected as wolf', l:'Most expected to survive', d:'Most expected to drop out'},
   stats_top:{w:(n,p)=>`Most suspected as a wolf: <b>${n}</b> (${p}%)`, l:(n,p)=>`Most expected to survive: <b>${n}</b> (${p}%)`, o:(n,p)=>`Most people are curious about: <b>${n}</b> (${p}%)`},
   stats_share:'Post these totals on X', stats_post:(n,name,p)=>`Psycho-Sleuth selection forecasts so far (${n} people): the most suspected wolf is ${name} (${p}%).`,
-  foot3:'Your prediction is stored on your device and inside the share link. When you make the image, only your sorting is sent for counting (never your name or note).',
+  foot3:'Your prediction is stored on your device and inside the share link. When you make the image, only your sorting and the “Right now” field are sent for counting (never your name or note).',
 },
 ko:{
   sec_stats:'모두의 예측', stats_n:n=>`${n}명의 예측을 집계하고 있습니다`,
@@ -823,7 +831,7 @@ ko:{
   stats_sort:{w:'늑대인간으로 의심받는 순', l:'생존할 것 같은 순', d:'탈락할 것 같은 순'},
   stats_top:{w:(n,p)=>`가장 늑대인간으로 의심받는 사람은 <b>${n}</b> (${p}%)`, l:(n,p)=>`가장 생존할 것 같은 사람은 <b>${n}</b> (${p}%)`, o:(n,p)=>`가장 신경 쓰이는 사람은 <b>${n}</b> (${p}%)`},
   stats_share:'이 집계를 X에 게시', stats_post:(n,name,p)=>`《사이코 슬루스》 모두의 선발 예측(${n}명): 가장 늑대인간으로 의심받는 사람은 ${name}(${p}%)였습니다.`,
-  foot3:'예측 내용은 사용 중인 기기와 공유 링크 안에 저장됩니다. 이미지를 만들면 분류 내용만 집계용으로 전송됩니다 (이름·한마디는 전송하지 않습니다).',
+  foot3:'예측 내용은 사용 중인 기기와 공유 링크 안에 저장됩니다. 이미지를 만들면 분류 내용과 「지금」 항목만 집계용으로 전송됩니다 (이름·한마디는 전송하지 않습니다).',
 }};
 Object.keys(TS).forEach(l=>Object.assign(T[l], TS[l]));
 { const D={ja:'作成日', zhs:'制作日期', zht:'製作日期', en:'Made on', ko:'만든 날'}; Object.keys(D).forEach(l=>T[l].card_date=D[l]); }
@@ -860,7 +868,7 @@ const PV_ID = 'iOMIUa27Daw';
 
 /* ================= 状態 ================= */
 const LS = 'senbatsu-yosouki-v5';
-const blank = () => ({v:5, name:'', prog:0, note:'', memo:false, shape:'w', grp:Array(N).fill(null), oshi:Array(N).fill(false), sealedAt:null, sealNo:null});
+const blank = () => ({v:5, name:'', prog:0, note:'', stage:0, stageNote:'', memo:false, shape:'w', grp:Array(N).fill(null), oshi:Array(N).fill(false), sealedAt:null, sealNo:null});
 const tagOn = {game:true, tool:true, fan:false, alt:false};
 let S = blank(), lang = 'ja', brush = 'l';
 const $ = id => document.getElementById(id);
@@ -902,12 +910,12 @@ function slotHtml(i){ const c=CAST[i]; return `<span class="fc slot" aria-hidden
 // 3つの組の枠は、誰もいなくても1列ぶんの高さを保つ
 function keepZoneHeight(){ const f=document.querySelector('#pool .fc'); if(f&&f.offsetHeight) document.documentElement.style.setProperty('--fch', f.offsetHeight+'px'); }
 window.addEventListener('resize', keepZoneHeight);
-function faceHtml(i, pop){ const c=CAST[i]; return `<button class="fc ${S.oshi[i]?'oshi':''} ${pop===i?'pop':''}" data-i="${i}" data-o="${t('g').o}" draggable="true" style="${pop===undefined?`animation-delay:${i*25}ms`:(pop===i?'':'animation:none')}"><img src="assets/chibi/${c.id}.png" alt=""><span class="nm">${c[lang]}</span><span class="la">${lang==='en'?'':c.en}</span></button>`; }
+function faceHtml(i, pop){ const c=CAST[i]; return `<button class="fc ${S.oshi[i]?'oshi':''} ${pop===i?'pop':''}" data-i="${i}" data-o="${t('g').o}" style="${pop===undefined?`animation-delay:${i*25}ms`:(pop===i?'':'animation:none')}"><img src="assets/chibi/${c.id}.png" alt=""><span class="nm">${c[lang]}</span><span class="la">${lang==='en'?'':c.en}</span></button>`; }
 function renderBoard(pop){
   const sealed=!!S.sealedAt;
   $('brushes').innerHTML = ['l','d','w','o'].map(g=>{ const n = g==='o'? S.oshi.filter(Boolean).length : members(S,g).length;
     return `<button class="brush ${g===brush&&!sealed?'on':''}" data-b="${g}" style="--c:${GCOL[g]}"><b>${t('g')[g]}</b><span class="tech">${GEN[g]}</span><span class="n">${n}</span></button>`; }).join('');
-  $('say').innerHTML = sealed ? '' : `${t('say')[brush]}　<span style="color:var(--dim);font-weight:500;font-size:12.5px">${t('say_tip')}</span>`;
+  $('say').innerHTML = sealed ? '' : `${t('say')[brush]}　<span style="color:var(--dim);font-weight:500;font-size:12.5px">${t(COARSE?'say_tip_touch':'say_tip')}</span>`;
   const pool = S.grp.map((g,i)=>g?-1:i).filter(i=>i>=0);
   $('pool').innerHTML = CAST.map((c,i)=>S.grp[i]?slotHtml(i):faceHtml(i,pop)).join(''); $('pool').dataset.empty='';
   $('poolCnt').textContent = t('left')(pool.length);
@@ -922,19 +930,46 @@ function assign(i, g){ // g: 'l' 'd' 'w' または null（未定に戻す）
 }
 $('brushes').addEventListener('click',e=>{ if(S.sealedAt) return; const b=e.target.closest('.brush'); if(!b) return; brush=b.dataset.b; renderBoard(-1); });
 $('bench').addEventListener('click',e=>{
-  if(S.sealedAt) return; const f=e.target.closest('.fc:not(.slot)'); if(!f) return; const i=+f.dataset.i;
+  if(S.sealedAt||eatClick) return; const f=e.target.closest('.fc:not(.slot)'); if(!f) return; const i=+f.dataset.i;
   if(brush==='o'){ S.oshi[i]=!S.oshi[i]; save(); renderBoard(i); queueCard(); return; }
-  assign(i, S.grp[i]===brush ? null : brush);
+  const g = S.grp[i]===brush ? null : brush; assign(i, g);
+  // スマホでは送り先の枠が画面の外になりやすいので、どこへ行ったかを出す
+  if(COARSE) toast(`${CAST[i][lang]} → ${g ? t('g')[g] : t('pool')}`);
 });
 // 画像を作ったあとに動かそうとしたら、作り直しのボタンを案内する
 $('bench').addEventListener('pointerdown',e=>{ if(S.sealedAt && e.target.closest('.zone,.brushes')) toast(t('locked_tip')); });
-// つかんで動かす（パソコン向け）
-let dragI = null;
-$('bench').addEventListener('dragstart',e=>{ const f=e.target.closest('.fc:not(.slot)'); if(!f||S.sealedAt) return e.preventDefault(); dragI=+f.dataset.i; e.dataTransfer.effectAllowed='move'; try{e.dataTransfer.setData('text/plain',String(dragI));}catch(_){} });
-$('bench').addEventListener('dragover',e=>{ const z=e.target.closest('.zone'); if(!z||dragI===null) return; e.preventDefault(); document.querySelectorAll('.zone.over').forEach(x=>x!==z&&x.classList.remove('over')); z.classList.add('over'); });
-$('bench').addEventListener('dragleave',e=>{ const z=e.target.closest('.zone'); if(z && !z.contains(e.relatedTarget)) z.classList.remove('over'); });
-$('bench').addEventListener('drop',e=>{ const z=e.target.closest('.zone'); if(!z||dragI===null) return; e.preventDefault(); const i=dragI; dragI=null; assign(i, z.dataset.g||null); });
-$('bench').addEventListener('dragend',()=>{ dragI=null; document.querySelectorAll('.zone.over').forEach(x=>x.classList.remove('over')); });
+// つかんで動かす。マウスは少し動かしたら、指は長押ししてから動かすとつかめる（そのまま動かすと画面が流れる）
+const COARSE = matchMedia('(pointer:coarse)').matches;
+let drag = null, eatClick = false;
+function zoneAt(x,y){ const el=document.elementFromPoint(x,y); return el && el.closest('#bench .zone'); }
+function dragStart(){ const d=drag; if(!d||d.on) return; d.on=true; clearTimeout(d.timer);
+  const r=d.src.getBoundingClientRect(); d.ox=d.x-r.left; d.oy=d.y-r.top;
+  d.ghost=d.src.cloneNode(true); d.ghost.classList.add('ghost'); d.ghost.classList.remove('pop'); d.ghost.style.width=r.width+'px'; document.body.appendChild(d.ghost);
+  d.src.classList.add('lifting'); try{ navigator.vibrate && navigator.vibrate(12); }catch(_){}
+  dragMove(); dragScroll(); }
+function dragMove(){ const d=drag; if(!d||!d.on) return; d.ghost.style.transform=`translate(${d.x-d.ox}px,${d.y-d.oy}px) scale(1.06)`;
+  const z=zoneAt(d.x,d.y); document.querySelectorAll('.zone.over').forEach(x=>x!==z&&x.classList.remove('over')); if(z) z.classList.add('over'); }
+// 画面の上下の端に持っていくと、そのまま流れる（スマホでは枠が画面の外にあることが多い）
+function dragScroll(){ const d=drag; if(!d||!d.on) return; const m=70, h=innerHeight;
+  const v = d.y<m ? -Math.ceil((m-d.y)/5) : d.y>h-m ? Math.ceil((d.y-(h-m))/5) : 0;
+  if(v){ scrollBy(0,v); dragMove(); } requestAnimationFrame(dragScroll); }
+function dragEnd(drop){ const d=drag; if(!d) return; drag=null; clearTimeout(d.timer);
+  document.querySelectorAll('.zone.over').forEach(x=>x.classList.remove('over'));
+  if(!d.on) return; d.ghost.remove(); d.src.classList.remove('lifting'); eatClick=true; setTimeout(()=>eatClick=false,0);
+  if(!drop) return; const z=zoneAt(d.x,d.y); if(!z) return; const g=z.dataset.g||null; if(S.grp[d.i]!==g) assign(d.i,g); }
+$('bench').addEventListener('pointerdown',e=>{ if(S.sealedAt||drag||(e.pointerType==='mouse'&&e.button!==0)) return;
+  const f=e.target.closest('.fc:not(.slot)'); if(!f) return;
+  drag={i:+f.dataset.i, src:f, sx:e.clientX, sy:e.clientY, x:e.clientX, y:e.clientY, pid:e.pointerId, mouse:e.pointerType==='mouse', on:false};
+  if(!drag.mouse) drag.timer=setTimeout(dragStart,280); });
+addEventListener('pointermove',e=>{ const d=drag; if(!d||e.pointerId!==d.pid) return; d.x=e.clientX; d.y=e.clientY;
+  if(!d.on){ const dist=Math.hypot(d.x-d.sx,d.y-d.sy); if(d.mouse){ if(dist>6) dragStart(); } else if(dist>10) dragEnd(false); return; }
+  dragMove(); });
+addEventListener('pointerup',e=>{ if(drag&&e.pointerId===drag.pid) dragEnd(true); });
+addEventListener('pointercancel',e=>{ if(drag&&e.pointerId===drag.pid) dragEnd(false); });
+// つかんでいる間は画面を流さない
+addEventListener('touchmove',e=>{ if(drag&&drag.on) e.preventDefault(); },{passive:false});
+$('bench').addEventListener('contextmenu',e=>{ if(e.target.closest('.fc')) e.preventDefault(); });
+$('bench').addEventListener('dragstart',e=>e.preventDefault());
 function rnd(n){ const a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n; }
 // おまかせ：狼の人数は3〜5人（3人がいちばん出やすい）。本編の人数を当てにいかないための幅
 function diceFill(grp){ const free=grp.map((g,i)=>g?-1:i).filter(i=>i>=0); if(!free.length) return grp;
@@ -952,6 +987,8 @@ $('btnClear').onclick=()=>{ S.grp.fill(null); S.oshi.fill(false); auto.fill(fals
 function renderSide(){
   const sealed=!!S.sealedAt;
   $('inName').value=S.name; $('inNote').value=S.note;
+  $('inStage').innerHTML=t('stages').map((v,k)=>`<option value="${k}"${S.stage===k?' selected':''}>${v}</option>`).join('');
+  $('inStageNote').hidden=S.stage!==3; $('inStageNote').value=S.stageNote;
   $('form').hidden=sealed; $('sealed').hidden=!sealed;
   if(sealed){ $('sealTime').textContent=fmtDate(S.sealedAt); }
   $('shNative').hidden=!navigator.share;
@@ -974,6 +1011,12 @@ let aggJustOff = false;
 try{ const q=new URLSearchParams(location.search).get('agg');
   if(q==='off'){ localStorage.setItem(LS+'-noagg','1'); aggJustOff=true; } if(q==='on') localStorage.removeItem(LS+'-noagg');
   aggOn = localStorage.getItem(LS+'-noagg')!=='1'; }catch(e){}
+// 開いた数を数える。画面には出さない。端末ごとに1日1回だけ、言語・入ってきた先・共有リンクからかどうかを送る（端末を見分ける情報は送らない）
+function countVisit(){ if(!API_URL||!aggOn) return;
+  const day=new Date(Date.now()+9*3600e3).toISOString().slice(0,10); let first=0;
+  try{ const last=localStorage.getItem(LS+'-seen'); if(last===day) return; first=last?0:1; localStorage.setItem(LS+'-seen',day); }catch(e){ return; }
+  let r=''; try{ if(document.referrer){ const h=new URL(document.referrer).hostname; if(h!==location.hostname) r=h.replace(/^www\./,''); } }catch(e){}
+  fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({hit:1,l:lang,f:first,s:/^#s=/.test(location.hash)?1:0,r}),keepalive:true}).catch(()=>{}); }
 // ランキングは、自分の予測を作ったあと（または「見てみる」を押したあと）にだけ出す
 let rankOpen = false; try{ rankOpen = localStorage.getItem(LS+'-rank')==='1'; }catch(e){}
 function openRank(){ rankOpen=true; try{ localStorage.setItem(LS+'-rank','1'); }catch(e){} }
@@ -984,7 +1027,7 @@ function token(){ if(memTok) return memTok; let v=null; try{ v=localStorage.getI
 async function apiPost(body){ const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}); const j=await r.json(); if(j&&j.ok&&j.stats){ STATS=j.stats; statsState='ok'; renderStats(); } return j; }
 // 画像を作ったときに呼ぶ。参加しない設定なら、前に送った分を取り消す
 function submitAgg(){ if(!API_URL) return; let sent=false; try{ sent=localStorage.getItem(TOK+'-sent')==='1'; }catch(e){}
-  if(aggOn){ apiPost({t:token(), g:grpStr(S), o:oshiStr(S)}).then(()=>{ try{localStorage.setItem(TOK+'-sent','1');}catch(e){} }).catch(()=>{}); }
+  if(aggOn){ apiPost({t:token(), g:grpStr(S), o:oshiStr(S), p:S.stage, px:S.stage===3?S.stageNote:''}).then(()=>{ try{localStorage.setItem(TOK+'-sent','1');}catch(e){} }).catch(()=>{}); }
   else if(sent){ apiPost({t:token(), del:1}).then(()=>{ try{localStorage.removeItem(TOK+'-sent');}catch(e){} }).catch(()=>{}); } }
 async function loadStats(){ if(!API_URL||!SHOW_STATS) return; $('statsSec').hidden=false; statsState='loading';
   try{ const r=await fetch(API_URL,{cache:'no-store'}); const j=await r.json(); if(!j.ok) throw 0; STATS=j.stats; statsState='ok'; }catch(e){ statsState='err'; }
@@ -1047,6 +1090,8 @@ function renderTags(){ const alt = lang==='en'?TAG.game.ja:TAG.game.en;
 $('tagsel').onclick=e=>{ const b=e.target.closest('[data-tag]'); if(!b) return; e.preventDefault(); tagOn[b.dataset.tag]=!tagOn[b.dataset.tag]; renderTags(); };
 $('inName').oninput=e=>{ S.name=e.target.value.trim(); save(); queueCard(); };
 $('inNote').oninput=e=>{ S.note=e.target.value.trim(); save(); queueCard(); };
+$('inStage').onchange=e=>{ S.stage=+e.target.value||0; save(); $('inStageNote').hidden=S.stage!==3; if(S.stage===3) $('inStageNote').focus(); };
+$('inStageNote').oninput=e=>{ S.stageNote=e.target.value.trim(); save(); };
 $('btnSeal').onclick=async()=>{
   if(placed(S)<3){ $('sealMsg').textContent=t('need_pick'); $('bench').scrollIntoView({behavior:'smooth'}); return; }
   if(!S.name){ $('sealMsg').textContent=t('need_name'); $('inName').focus(); return; }
@@ -1265,7 +1310,7 @@ window.addEventListener('hashchange',()=>route());
   lang=pickLang(); load(); applyLang();
   if(SHOW_STATS) $('infoNo').textContent='04';
   $('btnRank').hidden=!(SHOW_STATS&&API_URL);
-  await loadIcons(); route(true); await loadStats();
+  countVisit(); await loadIcons(); route(true); await loadStats();
   if(!aggOn){
     if(aggJustOff && API_URL){ apiPost({t:token(), del:1}).then(()=>{ try{localStorage.removeItem(TOK+'-sent');}catch(e){} }).catch(()=>{}); toast(t('agg_off')); }
     else submitAgg();
